@@ -1,0 +1,3998 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-16T13:55:00+08:00",
+  "report": {
+    "period": "2026-11",
+    "label": "2026年11月",
+    "type": "月度更新",
+    "dataSource": "supercharge.info",
+    "totals": {
+      "countries_regions": 58,
+      "sites": 10879,
+      "openSites": 7131,
+      "stalls": 100700,
+      "openStalls": 73828,
+      "openSitePct": 65.5,
+      "openStallPct": 73.31
+    }
+  },
+  "publicDcMeta": {
+    "updated": "2026-12-16",
+    "note": "分母为当地公共直流充电桩（枪/端口/连接位）数量，包含特斯拉；来源优先级：官方统计 > 行业/第三方统计 > IEA GEVO 2026（2025年底）。quality：official=官方统计，industry=行业协会/第三方/IEA，estimate=估算。",
+    "sourcePriority": [
+      "official",
+      "industry",
+      "estimate"
+    ],
+    "qualityLegend": {
+      "official": "官方统计",
+      "industry": "行业/第三方统计（含 IEA）",
+      "estimate": "估算"
+    }
+  },
+  "unitLegend": {
+    "port": "端口",
+    "charging_point": "充电点",
+    "connector": "连接器/连接位",
+    "gun": "枪",
+    "pile": "桩",
+    "station": "站",
+    "outlet": "口",
+    "device": "台",
+    "unit": "支"
+  },
+  "markets": [
+    {
+      "id": "americas",
+      "label": "美洲",
+      "icon": "🌎",
+      "countries_regions": [
+        "US",
+        "CA",
+        "MX",
+        "CL",
+        "CO",
+        "UY"
+      ]
+    },
+    {
+      "id": "europe",
+      "label": "欧洲",
+      "icon": "🌍",
+      "countries_regions": [
+        "SE",
+        "AT",
+        "NL",
+        "TR",
+        "HU",
+        "RO",
+        "IS",
+        "PT",
+        "CZ",
+        "SK",
+        "EE",
+        "LT",
+        "LU",
+        "DE",
+        "NO",
+        "DK",
+        "CH",
+        "BE",
+        "FR",
+        "ES",
+        "IT",
+        "FI",
+        "IE",
+        "HR",
+        "PL",
+        "SI",
+        "GB",
+        "GR",
+        "IL",
+        "BG",
+        "LV",
+        "RS",
+        "KZ",
+        "LI"
+      ]
+    },
+    {
+      "id": "asia_pacific",
+      "label": "亚太",
+      "icon": "🌏",
+      "countries_regions": [
+        "NZ",
+        "KR",
+        "AU",
+        "IN",
+        "CN",
+        "HK",
+        "MY",
+        "TW",
+        "SG",
+        "JP",
+        "TH",
+        "MO",
+        "PH"
+      ]
+    },
+    {
+      "id": "middle_east_africa",
+      "label": "中东及非洲",
+      "icon": "🌍",
+      "countries_regions": [
+        "AE",
+        "SA",
+        "MA",
+        "JO",
+        "QA"
+      ]
+    }
+  ],
+  "countries_regions": {
+    "US": {
+      "iso2": "US",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 4290,
+          "open": 3198
+        },
+        "stalls": {
+          "total": 49492,
+          "open": 37598
+        },
+        "plugTypes": {
+          "nacs": {
+            "total": 39131,
+            "open": 37586
+          },
+          "tpc": {
+            "total": 10337,
+            "open": 0
+          },
+          "ccs1": {
+            "total": 4998,
+            "open": 4966
+          },
+          "other": {
+            "total": 24,
+            "open": 12
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 594,
+              "stalls": 5377
+            },
+            "v3": {
+              "sites": 1700,
+              "stalls": 20419
+            },
+            "v4": {
+              "sites": 1526,
+              "stalls": 21683
+            },
+            "urban": {
+              "sites": 151,
+              "stalls": 1913
+            },
+            "other": {
+              "sites": 9,
+              "stalls": 100
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1450,
+              "stalls": 17225
+            },
+            "v4": {
+              "sites": 1446,
+              "stalls": 20361
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 12
+            }
+          },
+          "zeroStall": {
+            "sites": 415,
+            "openSites": 338
+          }
+        }
+      },
+      "publicDc": {
+        "count": 82110,
+        "unit": "port",
+        "unitLabel": "端口",
+        "asOf": "2026-12-16",
+        "quality": "official",
+        "source": "U.S. DOE Alternative Fuels Data Center (AFDC)",
+        "url": "https://afdc.energy.gov/stations/states",
+        "note": "DC Fast 端口 82,110；Level 2 185,685；Level 1 643；总端口 268,450（84,905 个站点，不含住宅充电；AFDC 页面 2026-12-16）"
+      },
+      "ratios": {
+        "openSitePct": 74.55,
+        "openStallPct": 75.97,
+        "openStallToPublicDcPct": 45.79
+      }
+    },
+    "CA": {
+      "iso2": "CA",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 375,
+          "open": 256
+        },
+        "stalls": {
+          "total": 3766,
+          "open": 2560
+        },
+        "plugTypes": {
+          "nacs": {
+            "total": 2716,
+            "open": 2544
+          },
+          "tpc": {
+            "total": 930,
+            "open": 0
+          },
+          "other": {
+            "total": 120,
+            "open": 16
+          },
+          "ccs1": {
+            "total": 36,
+            "open": 36
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 57,
+              "stalls": 630
+            },
+            "v3": {
+              "sites": 171,
+              "stalls": 1620
+            },
+            "v4": {
+              "sites": 97,
+              "stalls": 1240
+            },
+            "urban": {
+              "sites": 8,
+              "stalls": 108
+            },
+            "other": {
+              "sites": 11,
+              "stalls": 168
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 151,
+              "stalls": 1428
+            },
+            "v4": {
+              "sites": 89,
+              "stalls": 1116
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 31,
+            "openSites": 15
+          }
+        }
+      },
+      "publicDc": {
+        "count": 9615,
+        "unit": "port",
+        "unitLabel": "端口",
+        "asOf": "2026-09-30",
+        "quality": "industry",
+        "source": "Paren《Canadian EV Fast Charging Q3 2026》",
+        "url": "https://parenapp.webflow.io/reports/canadian-ev-fast-charging-q3-2026",
+        "note": "公共直流快充端口 9,615，2,740 站；官方 NRCan 充电站定位器截至 2025 年底为 8,431 个 DCFC 端口"
+      },
+      "ratios": {
+        "openSitePct": 68.27,
+        "openStallPct": 67.98,
+        "openStallToPublicDcPct": 26.63
+      }
+    },
+    "MX": {
+      "iso2": "MX",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 52,
+          "open": 30
+        },
+        "stalls": {
+          "total": 214,
+          "open": 108
+        },
+        "plugTypes": {
+          "tpc": {
+            "total": 118,
+            "open": 16
+          },
+          "nacs": {
+            "total": 96,
+            "open": 92
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 13,
+              "stalls": 74
+            },
+            "v3": {
+              "sites": 21,
+              "stalls": 96
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "urban": {
+              "sites": 3,
+              "stalls": 24
+            },
+            "other": {
+              "sites": 4,
+              "stalls": 16
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 20,
+              "stalls": 92
+            },
+            "other": {
+              "sites": 4,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 10,
+            "openSites": 6
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1733,
+        "unit": "connector",
+        "unitLabel": "连接位",
+        "asOf": "2026-09-30",
+        "quality": "industry",
+        "source": "EMA《Electromobility Barometer》Q3 2026",
+        "url": "https://evdancepoint.com/2026/10/26/mexico-62883-charging-connections-q3-2026/",
+        "note": "公共 DC 1,733（497 个站点）；公共 AC 3,150；公共合计 4,883 连接位"
+      },
+      "ratios": {
+        "openSitePct": 57.69,
+        "openStallPct": 50.47,
+        "openStallToPublicDcPct": 6.23
+      }
+    },
+    "CL": {
+      "iso2": "CL",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 14,
+          "open": 0
+        },
+        "stalls": {
+          "total": 12,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 12,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 423,
+        "unit": "connector",
+        "unitLabel": "连接器",
+        "asOf": "2026-12-03",
+        "quality": "industry",
+        "source": "SEC 公共充电平台 / InfoByData 统计",
+        "url": "https://www.cargadorespublicos.cl/",
+        "note": "SEC 公共平台口径：DC 423 个连接器（快充 289 + 超快 134）；全国公共连接器 2,366；ANAC 2026-07 申报口径为 2,257 点中 DC 766，统计对象不同"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "CO": {
+      "iso2": "CO",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 5,
+          "open": 0
+        },
+        "stalls": {
+          "total": 12,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 12,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 130,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2025-12-31",
+        "quality": "industry",
+        "source": "IEA《Global EV Outlook 2026》",
+        "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+        "note": "IEA 2025 年底：fast 130，ultra-fast 无；全国公共充电点 1,330（slow 1,200）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "UY": {
+      "iso2": "UY",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 2,
+          "open": 0
+        },
+        "stalls": {
+          "total": 8,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 8,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 367,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-09",
+        "quality": "official",
+        "source": "UTE（乌拉圭国家电力公司）",
+        "url": "https://www.gub.uy/presidencia/comunicacion/noticias/cargadores-ute-malvin-movilidad-sanchez-cabrera",
+        "note": "UTE 网络活跃公共充电点 531 = DC 367 + AC 164（覆盖 19 省 180 地）；仅 UTE 网络口径，不含私营公共网络"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "SE": {
+      "iso2": "SE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 152,
+          "open": 152
+        },
+        "stalls": {
+          "total": 2063,
+          "open": 2063
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 2063,
+            "open": 2063
+          },
+          "type2": {
+            "total": 54,
+            "open": 54
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 54
+            },
+            "v3": {
+              "sites": 48,
+              "stalls": 686
+            },
+            "v4": {
+              "sites": 101,
+              "stalls": 1323
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 4,
+              "stalls": 54
+            },
+            "v3": {
+              "sites": 48,
+              "stalls": 686
+            },
+            "v4": {
+              "sites": 101,
+              "stalls": 1323
+            }
+          },
+          "zeroStall": {
+            "sites": 12,
+            "openSites": 12
+          }
+        }
+      },
+      "publicDc": {
+        "count": 12096,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/sweden",
+        "note": "DC 充电点 12,096；AC 充电点 55,001（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 17.06
+      }
+    },
+    "AT": {
+      "iso2": "AT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 67,
+          "open": 67
+        },
+        "stalls": {
+          "total": 693,
+          "open": 693
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 693,
+            "open": 693
+          },
+          "type2": {
+            "total": 79,
+            "open": 79
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 7,
+              "stalls": 79
+            },
+            "v4": {
+              "sites": 58,
+              "stalls": 614
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 7,
+              "stalls": 79
+            },
+            "v4": {
+              "sites": 58,
+              "stalls": 614
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": {
+        "count": 9451,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/austria",
+        "note": "DC 充电点 9,451；AC 充电点 21,896（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 7.33
+      }
+    },
+    "NL": {
+      "iso2": "NL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 58,
+          "open": 58
+        },
+        "stalls": {
+          "total": 992,
+          "open": 992
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 992,
+            "open": 992
+          },
+          "type2": {
+            "total": 322,
+            "open": 322
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 21,
+              "stalls": 322
+            },
+            "v3": {
+              "sites": 24,
+              "stalls": 356
+            },
+            "v4": {
+              "sites": 23,
+              "stalls": 314
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 21,
+              "stalls": 322
+            },
+            "v3": {
+              "sites": 24,
+              "stalls": 356
+            },
+            "v4": {
+              "sites": 23,
+              "stalls": 314
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 8261,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/netherlands",
+        "note": "DC 充电点 8,261；AC 充电点 243,991（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 12.01
+      }
+    },
+    "TR": {
+      "iso2": "TR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 54,
+          "open": 54
+        },
+        "stalls": {
+          "total": 406,
+          "open": 406
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 406,
+            "open": 406
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 10,
+              "stalls": 78
+            },
+            "v4": {
+              "sites": 34,
+              "stalls": 328
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 10,
+              "stalls": 78
+            },
+            "v4": {
+              "sites": 34,
+              "stalls": 328
+            }
+          },
+          "zeroStall": {
+            "sites": 13,
+            "openSites": 13
+          }
+        }
+      },
+      "publicDc": {
+        "count": 19024,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/turkey",
+        "note": "DC 充电点 19,024；AC 充电点 22,658（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 2.13
+      }
+    },
+    "HU": {
+      "iso2": "HU",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 31,
+          "open": 31
+        },
+        "stalls": {
+          "total": 262,
+          "open": 262
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 262,
+            "open": 262
+          },
+          "type2": {
+            "total": 36,
+            "open": 36
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 5,
+              "stalls": 36
+            },
+            "v3": {
+              "sites": 6,
+              "stalls": 66
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 160
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 5,
+              "stalls": 36
+            },
+            "v3": {
+              "sites": 6,
+              "stalls": 66
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 160
+            }
+          },
+          "zeroStall": {
+            "sites": 7,
+            "openSites": 7
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1706,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/hungary",
+        "note": "DC 充电点 1,706；AC 充电点 3,162（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 15.36
+      }
+    },
+    "RO": {
+      "iso2": "RO",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 27,
+          "open": 27
+        },
+        "stalls": {
+          "total": 218,
+          "open": 218
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 218,
+            "open": 218
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 8,
+              "stalls": 62
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 156
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 8,
+              "stalls": 62
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 156
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": {
+        "count": 5607,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/romania",
+        "note": "DC 充电点 5,607；AC 充电点 5,965（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 3.89
+      }
+    },
+    "IS": {
+      "iso2": "IS",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 23,
+          "open": 23
+        },
+        "stalls": {
+          "total": 191,
+          "open": 191
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 191,
+            "open": 191
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 6,
+              "stalls": 34
+            },
+            "v4": {
+              "sites": 19,
+              "stalls": 157
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 6,
+              "stalls": 34
+            },
+            "v4": {
+              "sites": 19,
+              "stalls": 157
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 887,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/iceland",
+        "note": "DC 充电点 887；AC 充电点 2,623（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 21.53
+      }
+    },
+    "PT": {
+      "iso2": "PT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 20,
+          "open": 20
+        },
+        "stalls": {
+          "total": 260,
+          "open": 260
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 260,
+            "open": 260
+          },
+          "type2": {
+            "total": 8,
+            "open": 8
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 252
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 252
+            }
+          },
+          "zeroStall": {
+            "sites": 5,
+            "openSites": 5
+          }
+        }
+      },
+      "publicDc": {
+        "count": 6513,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/portugal",
+        "note": "DC 充电点 6,513；AC 充电点 11,440（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 3.99
+      }
+    },
+    "CZ": {
+      "iso2": "CZ",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 19,
+          "open": 19
+        },
+        "stalls": {
+          "total": 220,
+          "open": 220
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 220,
+            "open": 220
+          },
+          "type2": {
+            "total": 12,
+            "open": 12
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 12
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 208
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 2,
+              "stalls": 12
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 208
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2882,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/czech-republic",
+        "note": "DC 充电点 2,882；AC 充电点 4,849（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 7.63
+      }
+    },
+    "SK": {
+      "iso2": "SK",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 10,
+          "open": 10
+        },
+        "stalls": {
+          "total": 66,
+          "open": 66
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 66,
+            "open": 66
+          },
+          "type2": {
+            "total": 14,
+            "open": 14
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 3,
+              "stalls": 14
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 4,
+              "stalls": 44
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 3,
+              "stalls": 14
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 4,
+              "stalls": 44
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1825,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/slovakia",
+        "note": "DC 充电点 1,825；AC 充电点 2,567（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 3.62
+      }
+    },
+    "EE": {
+      "iso2": "EE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 4
+        },
+        "stalls": {
+          "total": 23,
+          "open": 23
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 23,
+            "open": 23
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 23
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 3,
+              "stalls": 23
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1437,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/estonia",
+        "note": "DC 充电点 1,437；AC 充电点 934（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 1.6
+      }
+    },
+    "LT": {
+      "iso2": "LT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 3
+        },
+        "stalls": {
+          "total": 28,
+          "open": 28
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 28,
+            "open": 28
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 28
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 3,
+              "stalls": 28
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2519,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/lithuania",
+        "note": "DC 充电点 2,519；AC 充电点 4,139（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 1.11
+      }
+    },
+    "LU": {
+      "iso2": "LU",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 1,
+          "open": 1
+        },
+        "stalls": {
+          "total": 16,
+          "open": 16
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 16,
+            "open": 16
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 626,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/luxembourg",
+        "note": "DC 充电点 626；AC 充电点 3,487（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 2.56
+      }
+    },
+    "DE": {
+      "iso2": "DE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 417,
+          "open": 416
+        },
+        "stalls": {
+          "total": 4849,
+          "open": 4837
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 4849,
+            "open": 4837
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 132,
+              "stalls": 1825
+            },
+            "v4": {
+              "sites": 299,
+              "stalls": 3024
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 131,
+              "stalls": 1813
+            },
+            "v4": {
+              "sites": 299,
+              "stalls": 3024
+            }
+          },
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 11
+          }
+        }
+      },
+      "publicDc": {
+        "count": 60292,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/germany",
+        "note": "DC 充电点 60,292；AC 充电点 166,405（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 99.76,
+        "openStallPct": 99.75,
+        "openStallToPublicDcPct": 8.02
+      }
+    },
+    "NO": {
+      "iso2": "NO",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 202,
+          "open": 199
+        },
+        "stalls": {
+          "total": 3133,
+          "open": 3077
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 3133,
+            "open": 3077
+          },
+          "type2": {
+            "total": 550,
+            "open": 494
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 41,
+              "stalls": 550
+            },
+            "v3": {
+              "sites": 68,
+              "stalls": 957
+            },
+            "v4": {
+              "sites": 119,
+              "stalls": 1626
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 38,
+              "stalls": 494
+            },
+            "v3": {
+              "sites": 68,
+              "stalls": 957
+            },
+            "v4": {
+              "sites": 119,
+              "stalls": 1626
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": {
+        "count": 12573,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/norway",
+        "note": "DC 充电点 12,573；AC 充电点 15,625（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 98.51,
+        "openStallPct": 98.21,
+        "openStallToPublicDcPct": 24.47
+      }
+    },
+    "DK": {
+      "iso2": "DK",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 53,
+          "open": 52
+        },
+        "stalls": {
+          "total": 904,
+          "open": 898
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 904,
+            "open": 898
+          },
+          "type2": {
+            "total": 80,
+            "open": 74
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 8,
+              "stalls": 80
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 340
+            },
+            "v4": {
+              "sites": 30,
+              "stalls": 484
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 7,
+              "stalls": 74
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 340
+            },
+            "v4": {
+              "sites": 30,
+              "stalls": 484
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": {
+        "count": 10259,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/denmark",
+        "note": "DC 充电点 10,259；AC 充电点 43,824（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 98.11,
+        "openStallPct": 99.34,
+        "openStallToPublicDcPct": 8.75
+      }
+    },
+    "CH": {
+      "iso2": "CH",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 47,
+          "open": 46
+        },
+        "stalls": {
+          "total": 548,
+          "open": 528
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 548,
+            "open": 528
+          },
+          "type2": {
+            "total": 206,
+            "open": 198
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 19,
+              "stalls": 206
+            },
+            "v3": {
+              "sites": 15,
+              "stalls": 203
+            },
+            "v4": {
+              "sites": 13,
+              "stalls": 139
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 18,
+              "stalls": 198
+            },
+            "v3": {
+              "sites": 14,
+              "stalls": 191
+            },
+            "v4": {
+              "sites": 13,
+              "stalls": 139
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 5219,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/switzerland",
+        "note": "DC 充电点 5,219；AC 充电点 15,811（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 97.87,
+        "openStallPct": 96.35,
+        "openStallToPublicDcPct": 10.12
+      }
+    },
+    "BE": {
+      "iso2": "BE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 30,
+          "open": 29
+        },
+        "stalls": {
+          "total": 458,
+          "open": 450
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 458,
+            "open": 450
+          },
+          "type2": {
+            "total": 94,
+            "open": 94
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 9,
+              "stalls": 94
+            },
+            "v3": {
+              "sites": 14,
+              "stalls": 143
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 221
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 9,
+              "stalls": 94
+            },
+            "v3": {
+              "sites": 13,
+              "stalls": 135
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 221
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 9142,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/belgium",
+        "note": "DC 充电点 9,142；AC 充电点 112,750（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 96.67,
+        "openStallPct": 98.25,
+        "openStallToPublicDcPct": 4.92
+      }
+    },
+    "FR": {
+      "iso2": "FR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 329,
+          "open": 317
+        },
+        "stalls": {
+          "total": 4575,
+          "open": 4458
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 4575,
+            "open": 4458
+          },
+          "type2": {
+            "total": 350,
+            "open": 280
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 45,
+              "stalls": 350
+            },
+            "v3": {
+              "sites": 89,
+              "stalls": 1385
+            },
+            "v4": {
+              "sites": 220,
+              "stalls": 2840
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 36,
+              "stalls": 280
+            },
+            "v3": {
+              "sites": 85,
+              "stalls": 1338
+            },
+            "v4": {
+              "sites": 220,
+              "stalls": 2840
+            }
+          },
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 11
+          }
+        }
+      },
+      "publicDc": {
+        "count": 47981,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/france",
+        "note": "DC 充电点 47,981；AC 充电点 161,190（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 96.35,
+        "openStallPct": 97.44,
+        "openStallToPublicDcPct": 9.29
+      }
+    },
+    "ES": {
+      "iso2": "ES",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 144,
+          "open": 138
+        },
+        "stalls": {
+          "total": 1512,
+          "open": 1468
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 1512,
+            "open": 1468
+          },
+          "type2": {
+            "total": 87,
+            "open": 77
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 16,
+              "stalls": 87
+            },
+            "v3": {
+              "sites": 32,
+              "stalls": 300
+            },
+            "v4": {
+              "sites": 110,
+              "stalls": 1125
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 12,
+              "stalls": 77
+            },
+            "v3": {
+              "sites": 29,
+              "stalls": 274
+            },
+            "v4": {
+              "sites": 109,
+              "stalls": 1117
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": {
+        "count": 14166,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/spain",
+        "note": "DC 充电点 14,166；AC 充电点 36,372（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 95.83,
+        "openStallPct": 97.09,
+        "openStallToPublicDcPct": 10.36
+      }
+    },
+    "IT": {
+      "iso2": "IT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 146,
+          "open": 135
+        },
+        "stalls": {
+          "total": 1552,
+          "open": 1414
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 1552,
+            "open": 1414
+          },
+          "type2": {
+            "total": 188,
+            "open": 126
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 22,
+              "stalls": 196
+            },
+            "v3": {
+              "sites": 49,
+              "stalls": 462
+            },
+            "v4": {
+              "sites": 93,
+              "stalls": 894
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 16,
+              "stalls": 134
+            },
+            "v3": {
+              "sites": 43,
+              "stalls": 410
+            },
+            "v4": {
+              "sites": 92,
+              "stalls": 870
+            }
+          },
+          "zeroStall": {
+            "sites": 9,
+            "openSites": 9
+          }
+        }
+      },
+      "publicDc": {
+        "count": 19332,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/italy",
+        "note": "DC 充电点 19,332；AC 充电点 58,978（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 92.47,
+        "openStallPct": 91.11,
+        "openStallToPublicDcPct": 7.31
+      }
+    },
+    "FI": {
+      "iso2": "FI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 61,
+          "open": 55
+        },
+        "stalls": {
+          "total": 494,
+          "open": 458
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 494,
+            "open": 458
+          },
+          "type2": {
+            "total": 36,
+            "open": 8
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 7,
+              "stalls": 36
+            },
+            "v3": {
+              "sites": 23,
+              "stalls": 188
+            },
+            "v4": {
+              "sites": 34,
+              "stalls": 270
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v3": {
+              "sites": 21,
+              "stalls": 180
+            },
+            "v4": {
+              "sites": 34,
+              "stalls": 270
+            }
+          },
+          "zeroStall": {
+            "sites": 4,
+            "openSites": 4
+          }
+        }
+      },
+      "publicDc": {
+        "count": 5465,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/finland",
+        "note": "DC 充电点 5,465；AC 充电点 12,223（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 90.16,
+        "openStallPct": 92.71,
+        "openStallToPublicDcPct": 8.38
+      }
+    },
+    "IE": {
+      "iso2": "IE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 25,
+          "open": 22
+        },
+        "stalls": {
+          "total": 186,
+          "open": 164
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 186,
+            "open": 164
+          },
+          "type2": {
+            "total": 30,
+            "open": 8
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 30
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 22
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 134
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 22
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 134
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1708,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/ireland",
+        "note": "DC 充电点 1,708；AC 充电点 2,829（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 88.0,
+        "openStallPct": 88.17,
+        "openStallToPublicDcPct": 9.6
+      }
+    },
+    "HR": {
+      "iso2": "HR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 27,
+          "open": 22
+        },
+        "stalls": {
+          "total": 200,
+          "open": 166
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 200,
+            "open": 166
+          },
+          "type2": {
+            "total": 32,
+            "open": 6
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 5,
+              "stalls": 32
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 168
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 21,
+              "stalls": 160
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1134,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/croatia",
+        "note": "DC 充电点 1,134；AC 充电点 1,508（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 81.48,
+        "openStallPct": 83.0,
+        "openStallToPublicDcPct": 14.64
+      }
+    },
+    "PL": {
+      "iso2": "PL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 35,
+          "open": 26
+        },
+        "stalls": {
+          "total": 345,
+          "open": 291
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 345,
+            "open": 291
+          },
+          "type2": {
+            "total": 30,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 7,
+              "stalls": 30
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 40
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 275
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1,
+              "stalls": 16
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 275
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": {
+        "count": 7345,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/poland",
+        "note": "DC 充电点 7,345；AC 充电点 8,317（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 74.29,
+        "openStallPct": 84.35,
+        "openStallToPublicDcPct": 3.96
+      }
+    },
+    "SI": {
+      "iso2": "SI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 11,
+          "open": 8
+        },
+        "stalls": {
+          "total": 106,
+          "open": 84
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 106,
+            "open": 84
+          },
+          "type2": {
+            "total": 12,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 12
+            },
+            "v3": {
+              "sites": 3,
+              "stalls": 26
+            },
+            "v4": {
+              "sites": 6,
+              "stalls": 68
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 2,
+              "stalls": 16
+            },
+            "v4": {
+              "sites": 6,
+              "stalls": 68
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 664,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/slovenia",
+        "note": "DC 充电点 664；AC 充电点 2,534（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 72.73,
+        "openStallPct": 79.25,
+        "openStallToPublicDcPct": 12.65
+      }
+    },
+    "GB": {
+      "iso2": "GB",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 324,
+          "open": 221
+        },
+        "stalls": {
+          "total": 3250,
+          "open": 2030
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 3250,
+            "open": 2030
+          },
+          "type2": {
+            "total": 430,
+            "open": 123
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 52,
+              "stalls": 430
+            },
+            "v3": {
+              "sites": 89,
+              "stalls": 1065
+            },
+            "v4": {
+              "sites": 177,
+              "stalls": 1731
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 24
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 14,
+              "stalls": 123
+            },
+            "v3": {
+              "sites": 33,
+              "stalls": 339
+            },
+            "v4": {
+              "sites": 165,
+              "stalls": 1552
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 16,
+            "openSites": 12
+          }
+        }
+      },
+      "publicDc": {
+        "count": 25594,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/united-kingdom",
+        "note": "DC 充电点 25,594；AC 充电点 89,095（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 68.21,
+        "openStallPct": 62.46,
+        "openStallToPublicDcPct": 7.93
+      }
+    },
+    "GR": {
+      "iso2": "GR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 9,
+          "open": 5
+        },
+        "stalls": {
+          "total": 52,
+          "open": 36
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 52,
+            "open": 36
+          },
+          "type2": {
+            "total": 6,
+            "open": 6
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 24
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 22
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 22
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2025,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/greece",
+        "note": "DC 充电点 2,025；AC 充电点 6,212（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 55.56,
+        "openStallPct": 69.23,
+        "openStallToPublicDcPct": 1.78
+      }
+    },
+    "IL": {
+      "iso2": "IL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 26,
+          "open": 1
+        },
+        "stalls": {
+          "total": 230,
+          "open": 8
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 230,
+            "open": 8
+          },
+          "type2": {
+            "total": 4,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 23,
+              "stalls": 198
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 28
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1600,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026",
+        "quality": "official",
+        "source": "以色列交通部公开数据集（GovIL 整理）",
+        "url": "https://govil.ai/datasets/%D7%A2%D7%9E%D7%93%D7%95%D7%AA-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%9C%D7%A8%D7%9B%D7%91-%D7%97%D7%A9%D7%9E%D7%9C%D7%99-6910f861/",
+        "note": "公共站点 2,261 个；充电点 8,460 = 快充 1,600 + 常规 6,860"
+      },
+      "ratios": {
+        "openSitePct": 3.85,
+        "openStallPct": 3.48,
+        "openStallToPublicDcPct": 0.5
+      }
+    },
+    "BG": {
+      "iso2": "BG",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 5,
+          "open": 0
+        },
+        "stalls": {
+          "total": 34,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 34,
+            "open": 0
+          },
+          "type2": {
+            "total": 4,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 24
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2166,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/bulgaria",
+        "note": "DC 充电点 2,166；AC 充电点 2,420（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "LV": {
+      "iso2": "LV",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 0
+        },
+        "stalls": {
+          "total": 16,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 16,
+            "open": 0
+          },
+          "type2": {
+            "total": 4,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1434,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/latvia",
+        "note": "DC 充电点 1,434；AC 充电点 955（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "RS": {
+      "iso2": "RS",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 0
+        },
+        "stalls": {
+          "total": 24,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 24,
+            "open": 0
+          },
+          "type2": {
+            "total": 4,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 120,
+        "unit": "pile",
+        "unitLabel": "桩",
+        "asOf": "2026",
+        "quality": "estimate",
+        "source": "BlokVolt 充电地图（塞尔维亚）",
+        "url": "https://www.blokvolt.rs/mapa/",
+        "note": "约 400 个公共充电桩，未拆分交直流；按 30% 估算 DC≈120"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "KZ": {
+      "iso2": "KZ",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 2,
+          "open": 0
+        },
+        "stalls": {
+          "total": 10,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 10,
+            "open": 0
+          },
+          "type2": {
+            "total": 10,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 10
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 62,
+        "unit": "station",
+        "unitLabel": "站",
+        "asOf": "2026-09",
+        "quality": "official",
+        "source": "哈萨克斯坦交通部",
+        "url": "https://ortcom.kz/ru/novosti/1788844825",
+        "note": "主要公路沿线 62 座 EV 充电站（13 地区，60–320kW）；仅国道/干线口径，不含城市公共站；第三方地图 eDrive.kz 约 295 站"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "LI": {
+      "iso2": "LI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 1,
+          "open": 0
+        },
+        "stalls": {
+          "total": 10,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 10,
+            "open": 0
+          },
+          "type2": {
+            "total": 10,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 10
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 33,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/liechtenstein",
+        "note": "DC 充电点 33；AC 充电点 96（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "NZ": {
+      "iso2": "NZ",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 36,
+          "open": 30
+        },
+        "stalls": {
+          "total": 196,
+          "open": 170
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 196,
+            "open": 170
+          },
+          "type2": {
+            "total": 50,
+            "open": 46
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 11,
+              "stalls": 50
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 100
+            },
+            "v4": {
+              "sites": 8,
+              "stalls": 46
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 10,
+              "stalls": 46
+            },
+            "v3": {
+              "sites": 15,
+              "stalls": 91
+            },
+            "v4": {
+              "sites": 5,
+              "stalls": 33
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1180,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2025-12-31",
+        "quality": "industry",
+        "source": "IEA《Global EV Outlook 2026》",
+        "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+        "note": "IEA 2025 年底：fast 910 + ultra-fast 270 = 1,180；公共充电点合计 1,470（slow 290）"
+      },
+      "ratios": {
+        "openSitePct": 83.33,
+        "openStallPct": 86.73,
+        "openStallToPublicDcPct": 14.41
+      }
+    },
+    "KR": {
+      "iso2": "KR",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 211,
+          "open": 159
+        },
+        "stalls": {
+          "total": 1385,
+          "open": 1042
+        },
+        "plugTypes": {
+          "tpc": {
+            "total": 1079,
+            "open": 760
+          },
+          "ccs1": {
+            "total": 1074,
+            "open": 1038
+          },
+          "nacs": {
+            "total": 306,
+            "open": 282
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 24,
+              "stalls": 129
+            },
+            "v3": {
+              "sites": 145,
+              "stalls": 1001
+            },
+            "v4": {
+              "sites": 44,
+              "stalls": 243
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 116,
+              "stalls": 799
+            },
+            "v4": {
+              "sites": 42,
+              "stalls": 227
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 56599,
+        "unit": "device",
+        "unitLabel": "台",
+        "asOf": "2026-11",
+        "quality": "official",
+        "source": "韩国气候能源环境部 / 无公害车综合门户（etnews 2026-11-10 引）",
+        "url": "https://m.etnews.com/20261110000317",
+        "note": "全国已安装快充（≥50kW）56,599 台，含少量非公共；充电器总数 543,037 台；公共快充约 53,153 台（evplace 2026-08 第三方）"
+      },
+      "ratios": {
+        "openSitePct": 75.36,
+        "openStallPct": 75.23,
+        "openStallToPublicDcPct": 1.84
+      }
+    },
+    "AU": {
+      "iso2": "AU",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 186,
+          "open": 122
+        },
+        "stalls": {
+          "total": 1312,
+          "open": 866
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 1312,
+            "open": 866
+          },
+          "type2": {
+            "total": 180,
+            "open": 58
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 33,
+              "stalls": 180
+            },
+            "v3": {
+              "sites": 66,
+              "stalls": 425
+            },
+            "v4": {
+              "sites": 86,
+              "stalls": 707
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 12,
+              "stalls": 58
+            },
+            "v3": {
+              "sites": 42,
+              "stalls": 261
+            },
+            "v4": {
+              "sites": 68,
+              "stalls": 547
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 5417,
+        "unit": "connector",
+        "unitLabel": "连接器",
+        "asOf": "2026-06-30",
+        "quality": "industry",
+        "source": "Electric Vehicle Council《Australia’s EV Transition at a Glance》",
+        "url": "https://electricvehiclecouncil.com.au/wp-content/uploads/2026/09/1-Summary_FINAL.pdf",
+        "note": "公共 DC 连接器 5,417，DC 地点 1,562；全国公共连接器 11,602"
+      },
+      "ratios": {
+        "openSitePct": 65.59,
+        "openStallPct": 66.01,
+        "openStallToPublicDcPct": 15.99
+      }
+    },
+    "IN": {
+      "iso2": "IN",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 10,
+          "open": 6
+        },
+        "stalls": {
+          "total": 36,
+          "open": 20
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 36,
+            "open": 20
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 9,
+              "stalls": 36
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 5,
+              "stalls": 20
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 33000,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2025-12-31",
+        "quality": "industry",
+        "source": "IEA《Global EV Outlook 2026》",
+        "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+        "note": "IEA 2025 年底：fast 3.1 万 + ultra-fast 0.2 万 = 3.3 万充电点；印度重工业部 2026-07 另称 52,718 个公共站中 16,561 个配快充（单位为站）"
+      },
+      "ratios": {
+        "openSitePct": 60.0,
+        "openStallPct": 55.56,
+        "openStallToPublicDcPct": 0.06
+      }
+    },
+    "CN": {
+      "iso2": "CN",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 2728,
+          "open": 1125
+        },
+        "stalls": {
+          "total": 13228,
+          "open": 5388
+        },
+        "plugTypes": {
+          "gbt": {
+            "total": 13228,
+            "open": 5388
+          },
+          "ccs2": {
+            "total": 12,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 700,
+              "stalls": 4164
+            },
+            "v3": {
+              "sites": 1514,
+              "stalls": 7256
+            },
+            "v4": {
+              "sites": 530,
+              "stalls": 1808
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 590,
+              "stalls": 3542
+            },
+            "v3": {
+              "sites": 9,
+              "stalls": 38
+            },
+            "v4": {
+              "sites": 530,
+              "stalls": 1808
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2377350,
+        "unit": "gun",
+        "unitLabel": "枪",
+        "asOf": "2026-10-31",
+        "quality": "estimate",
+        "source": "国家能源局（2026-10 全国充电设施数据）",
+        "url": "http://www.nea.gov.cn/20261120/b5c5d572988c4171982367855f9a1b26/c.html",
+        "note": "公共充电枪 528.3 万（NEA 2026-10），官方未拆分交直流；按约 45% 为公共直流枪估算 DC≈237.7 万"
+      },
+      "ratios": {
+        "openSitePct": 41.24,
+        "openStallPct": 40.73,
+        "openStallToPublicDcPct": 0.23
+      }
+    },
+    "HK": {
+      "iso2": "HK",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 93,
+          "open": 21
+        },
+        "stalls": {
+          "total": 479,
+          "open": 120
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 479,
+            "open": 120
+          },
+          "other": {
+            "total": 48,
+            "open": 20
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 26,
+              "stalls": 142
+            },
+            "v3": {
+              "sites": 50,
+              "stalls": 233
+            },
+            "v4": {
+              "sites": 18,
+              "stalls": 79
+            },
+            "other": {
+              "sites": 6,
+              "stalls": 25
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 20
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 31
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 65
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 4
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 3590,
+        "unit": "unit",
+        "unitLabel": "支",
+        "asOf": "2026-09-30",
+        "quality": "official",
+        "source": "香港环境及生态局 / 环保署（立法会答复）",
+        "url": "https://www.info.gov.hk/gia/general/202610/28/P2026102800312.htm",
+        "note": "快速 3,291 + 高速 299 = 3,590；公共充电桩共 18,090（含中速 11,666）"
+      },
+      "ratios": {
+        "openSitePct": 22.58,
+        "openStallPct": 25.05,
+        "openStallToPublicDcPct": 3.34
+      }
+    },
+    "MY": {
+      "iso2": "MY",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 30,
+          "open": 4
+        },
+        "stalls": {
+          "total": 126,
+          "open": 22
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 126,
+            "open": 22
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 9,
+              "stalls": 44
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 74
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 8
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 2,
+              "stalls": 14
+            },
+            "v4": {
+              "sites": 2,
+              "stalls": 8
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 2349,
+        "unit": "gun",
+        "unitLabel": "枪",
+        "asOf": "2026-09-30",
+        "quality": "official",
+        "source": "MITI（The Star / Bernama 2026-11-16 报道）",
+        "url": "https://www.thestar.com.my/business/business-news/2026/11/16/govt-looking-at-various-ways-to-expedite-ev-charging-infrastructure-development",
+        "note": "公共充电站 7,341 个 = AC 4,992 + DC 2,349"
+      },
+      "ratios": {
+        "openSitePct": 13.33,
+        "openStallPct": 17.46,
+        "openStallToPublicDcPct": 0.94
+      }
+    },
+    "TW": {
+      "iso2": "TW",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 141,
+          "open": 18
+        },
+        "stalls": {
+          "total": 807,
+          "open": 125
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 439,
+            "open": 77
+          },
+          "tpc": {
+            "total": 366,
+            "open": 46
+          },
+          "other": {
+            "total": 164,
+            "open": 6
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 28,
+              "stalls": 158
+            },
+            "v3": {
+              "sites": 86,
+              "stalls": 482
+            },
+            "v4": {
+              "sites": 18,
+              "stalls": 129
+            },
+            "other": {
+              "sites": 6,
+              "stalls": 38
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 16,
+              "stalls": 119
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 6
+            }
+          },
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": {
+        "count": 4188,
+        "unit": "gun",
+        "unitLabel": "枪",
+        "asOf": "2026-07-31",
+        "quality": "official",
+        "source": "台湾交通部统计（TVBS 报道）",
+        "url": "https://cars.tvbs.com.tw/car-news/341830",
+        "note": "公共充电枪 16,280 = AC 12,092 + DC 4,188"
+      },
+      "ratios": {
+        "openSitePct": 12.77,
+        "openStallPct": 15.49,
+        "openStallToPublicDcPct": 2.98
+      }
+    },
+    "SG": {
+      "iso2": "SG",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 22,
+          "open": 1
+        },
+        "stalls": {
+          "total": 66,
+          "open": 4
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 66,
+            "open": 4
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 9,
+              "stalls": 27
+            },
+            "v4": {
+              "sites": 10,
+              "stalls": 39
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 1,
+              "stalls": 4
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 3200,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-02-03",
+        "quality": "official",
+        "source": "新加坡交通部（MOT）议会书面答复",
+        "url": "https://www.mot.gov.sg/news-resources/newsroom/electric-vehicle-charger-breakdown-by-ac-versus-dc-type-and-kilowatt-rating/",
+        "note": "约 28,300 个充电点 = AC 24,900 + DC 3,200 + 换电 200；90%+ 的 DC 为 50kW 及以上"
+      },
+      "ratios": {
+        "openSitePct": 4.55,
+        "openStallPct": 6.06,
+        "openStallToPublicDcPct": 0.12
+      }
+    },
+    "JP": {
+      "iso2": "JP",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 164,
+          "open": 0
+        },
+        "stalls": {
+          "total": 802,
+          "open": 0
+        },
+        "plugTypes": {
+          "tpc": {
+            "total": 660,
+            "open": 0
+          },
+          "nacs": {
+            "total": 142,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 23,
+              "stalls": 110
+            },
+            "v3": {
+              "sites": 99,
+              "stalls": 494
+            },
+            "v4": {
+              "sites": 32,
+              "stalls": 151
+            },
+            "urban": {
+              "sites": 9,
+              "stalls": 47
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 12000,
+        "unit": "outlet",
+        "unitLabel": "口",
+        "asOf": "2025-03-31",
+        "quality": "official",
+        "source": "日本经济产业省统计（ISEP 2026 指南引）",
+        "url": "https://ev.isep.or.jp/wp-content/uploads/2026/10/LGEVGuideline2026.pdf",
+        "note": "2024 年度末急速充电器约 1.2 万口；普通充电器约 5.6 万口（含基础/目的地充电）；IEA 2025 年底 fast 11,000"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "TH": {
+      "iso2": "TH",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 58,
+          "open": 0
+        },
+        "stalls": {
+          "total": 305,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 305,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 35,
+              "stalls": 205
+            },
+            "v4": {
+              "sites": 23,
+              "stalls": 100
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 9753,
+        "unit": "gun",
+        "unitLabel": "枪",
+        "asOf": "2026-09-30",
+        "quality": "industry",
+        "source": "泰国电动车协会 EVAT（thai.news 报道）",
+        "url": "https://thai.news/news/economy/evat-20-partners-ev-charging-roaming",
+        "note": "公共充电 15,290 枪，其中 DC 9,753 枪；共 5,021 个站点"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "MO": {
+      "iso2": "MO",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 7,
+          "open": 0
+        },
+        "stalls": {
+          "total": 27,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 27,
+            "open": 0
+          },
+          "gbt": {
+            "total": 4,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 8
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 15
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 4
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 246,
+        "unit": "pile",
+        "unitLabel": "桩",
+        "asOf": "2026-11-25",
+        "quality": "official",
+        "source": "澳门电力（CEM）官网 FAQ",
+        "url": "https://ev.cem-macau.com/en/News",
+        "note": "公共停车场及街道 1,622 桩 = 快充 246 + 中充 10 + 慢充 1,366（CEM 英文页面 2026-11-25；中文页 2026-08-05 为 1,578/217）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "PH": {
+      "iso2": "PH",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 7,
+          "open": 0
+        },
+        "stalls": {
+          "total": 28,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 28,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 7,
+              "stalls": 28
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 340,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-12-14",
+        "quality": "industry",
+        "source": "RideNetwork.ph（基于 DOE 注册表）",
+        "url": "https://ridenetwork.ph/ridenetwork-ph-expands-national-ev-directory/",
+        "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "AE": {
+      "iso2": "AE",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 44,
+          "open": 0
+        },
+        "stalls": {
+          "total": 327,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 327,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 16
+            },
+            "v3": {
+              "sites": 21,
+              "stalls": 167
+            },
+            "v4": {
+              "sites": 10,
+              "stalls": 88
+            },
+            "other": {
+              "sites": 5,
+              "stalls": 56
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 4,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 1250,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-09",
+        "quality": "industry",
+        "source": "Arthur D. Little《GEMRIX 2026》（WAM 报道）",
+        "url": "https://www.wam.ae/en/article/c2epfg5-uae-tops-gcc-electric-mobility-readiness-report",
+        "note": "约 2,800 个公共充电点，其中约 1,250 个 DC；DEWA 迪拜 1,860+ 个（2026-01）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "SA": {
+      "iso2": "SA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 14,
+          "open": 0
+        },
+        "stalls": {
+          "total": 80,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 80,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 10,
+              "stalls": 80
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 4,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 260,
+        "unit": "gun",
+        "unitLabel": "快充枪",
+        "asOf": "2026-12",
+        "quality": "industry",
+        "source": "EVIQ 官网",
+        "url": "https://eviq.sa/en",
+        "note": "EVIQ 网络 11 城市/56 地点/134 充电器/260 枪；仅为 EVIQ 单一运营商口径，沙特全国公共点第三方估计约 2,800"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "MA": {
+      "iso2": "MA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 13,
+          "open": 0
+        },
+        "stalls": {
+          "total": 24,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 24,
+            "open": 0
+          },
+          "type2": {
+            "total": 24,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 6,
+              "stalls": 24
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 7,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 100,
+        "unit": "pile",
+        "unitLabel": "桩",
+        "asOf": "2026-12-07",
+        "quality": "industry",
+        "source": "Atlas Recharge（摩洛哥充电地图）",
+        "url": "https://atlasrecharge.com/bornes/recharge-rapide",
+        "note": "在运营 297 桩中 100 个为 ≥50kW（DC）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "JO": {
+      "iso2": "JO",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 0
+        },
+        "stalls": {
+          "total": 14,
+          "open": 0
+        },
+        "plugTypes": {
+          "type2": {
+            "total": 14,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 14
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 242,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2025-12-31",
+        "quality": "industry",
+        "source": "IEA《Global EV Outlook 2026》",
+        "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+        "note": "IEA 2025 年底：fast 230 + ultra-fast 12 = 242；公共充电点合计 892（slow 650）"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "QA": {
+      "iso2": "QA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 0
+        },
+        "stalls": {
+          "total": 28,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 28,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 2,
+              "stalls": 16
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 300,
+        "unit": "pile",
+        "unitLabel": "快充桩",
+        "asOf": "2025-08",
+        "quality": "official",
+        "source": "卡塔尔 KAHRAMAA / Tarsheed（QatarSteps 引官方）",
+        "url": "https://qatarsteps.com/en/guides/ev-charging",
+        "note": "2025-08 已超过 300 个快充桩；2030 年目标 1,000"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    }
+  },
+  "changes": [
+    {
+      "type": "📋 方法论说明",
+      "flag": "📋",
+      "items": [
+        "总站点 = Status(Open/Expanding/Construction/Permit/Plan)的所有站点",
+        "开放站点 = 上述站点中 otherEVs=True 的站点",
+        "开放率 = 开放站点 / 总站点",
+        "本月新增追踪: 中国内地, 中国香港, 中国台湾, 中国澳门（+2969站，其中1164个开放）",
+        "剔除新增后可比口径（开放站点）: 上月7,121 → 本月5,967（净增-1154站）"
+      ]
+    },
+    {
+      "type": "🆕 新增追踪国家/地区",
+      "flag": "🆕",
+      "items": [
+        "中国内地 新增（开放1125/2728）",
+        "中国台湾 新增（开放18/141）",
+        "中国澳门 新增（开放0/7）",
+        "中国香港 新增（开放21/93）"
+      ]
+    },
+    {
+      "type": "📈 开放站点增加",
+      "flag": "📈",
+      "items": [
+        "墨西哥 +2站（开放28→30）",
+        "美国 +1站（开放3197→3198）",
+        "英国 +2站（开放219→221）"
+      ]
+    },
+    {
+      "type": "📉 开放站点减少",
+      "flag": "📉",
+      "items": [
+        "中国 -1139站",
+        "台湾地区 -18站",
+        "澳大利亚 -1站（开放123→122）",
+        "罗马尼亚 -1站（开放28→27）"
+      ]
+    },
+    {
+      "type": "🏗️ 总站点增加",
+      "flag": "🏗️",
+      "items": [
+        "中国内地 +2728站",
+        "中国台湾 +141站",
+        "中国澳门 +7站",
+        "中国香港 +93站",
+        "墨西哥 +2站",
+        "英国 +3站"
+      ]
+    },
+    {
+      "type": "📉 总站点减少",
+      "flag": "📉",
+      "items": [
+        "中国 -2824站",
+        "台湾地区 -141站",
+        "澳大利亚 -1站",
+        "罗马尼亚 -1站",
+        "美国 -1站"
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "label": "2026年11月",
+      "stats": "58个国家/地区 · 10,879站 · 开放率65.5%",
+      "ym": "202611",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年10月",
+      "stats": "56个国家/地区 · 10,873站 · 开放率65.5%",
+      "ym": "202610",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年9月",
+      "stats": "55个国家/地区 · 10,521站 · 开放率64.0%",
+      "ym": "202609",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年8月",
+      "stats": "55个国家/地区 · 10,421站 · 开放率63.5%",
+      "ym": "202608",
+      "url": "https://tesla.gann.ing"
+    }
+  ]
+}
