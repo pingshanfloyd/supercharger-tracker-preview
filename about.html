@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于本站 | 超充开放追踪</title>
+<meta name="description" content="关于超充开放追踪：建立网站的宗旨、计算逻辑、法律声明与数据来源致谢。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="subpage.css">
+</head>
+<body data-page="about" data-root="./">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <main class="site-content">
+        <div class="page-head">
+            <p class="eyebrow">ABOUT</p>
+            <h1>关于本站</h1>
+            <p class="lede">一个独立维护的特斯拉超充站开放情况追踪项目：把公开数据整理成可读、可比较的月度报告。</p>
+        </div>
+
+        <section class="section">
+            <h2>建立网站的宗旨</h2>
+            <div class="placeholder">
+                <span class="placeholder-tag">站长撰写</span>
+                <p>这一部分由站长补充：为什么建立这个网站、希望解决什么问题，以及希望给读者带来什么。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>计算逻辑</h2>
+            <p>本站不重新判断站点状态，而是直接聚合 <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a> 的公开字段。核心口径如下：</p>
+            <ul>
+                <li><strong>全部站点：</strong>Status 为 Open、Expanding、Construction、Permit 或 Plan 的站点都计入全部站点。</li>
+                <li><strong>开放站点：</strong>上述站点中 <code>otherEVs = True</code> 的站点，即 supercharge.info 标记为向其他品牌电动车开放的站点。</li>
+                <li><strong>站点开放率：</strong>开放站点 ÷ 全部站点 × 100%。</li>
+                <li><strong>开放充电桩：</strong>开放站点内的开放充电桩数量；<strong>桩开放率</strong> = 开放充电桩 ÷ 特斯拉全部充电桩 × 100%。</li>
+                <li><strong>区域划分：</strong>按美洲、欧洲、亚太、中东及非洲四个区域汇总；中国内地、中国香港、中国台湾、中国澳门分别列示。</li>
+                <li><strong>月度变化：</strong>与上月同一字段比较。若本月新增覆盖国家/地区，总量变化会包含新增地区；本站会单独标注，并提供剔除新增后的可比口径供参考。</li>
+                <li><strong>数据更新：</strong>每月初同步一次 supercharge.info 的上月数据。受原始数据更新节奏影响，统计结果可能存在滞后。</li>
+            </ul>
+            <h3>如何理解“开放”</h3>
+            <p>“开放”仅表示 supercharge.info 的 <code>otherEVs</code> 标记，不等于每个充电桩实时可用，也不代表所有非特斯拉车型都能兼容。实际充电可用性、价格与兼容性请以 Tesla 官方及现场信息为准。</p>
+        </section>
+
+        <section class="section">
+            <h2>法律声明</h2>
+            <p><strong>独立声明：</strong>本站是独立的第三方数据追踪项目，与 Tesla, Inc.（特斯拉公司）及其关联公司不存在任何隶属、授权、认可或赞助关系。</p>
+            <p><strong>商标：</strong>“Tesla”“特斯拉”“Supercharger”及相关标识为其各自权利人所有的商标，本站仅为客观说明数据对象而使用。</p>
+            <p><strong>数据与免责：</strong>数据来源于 supercharge.info 的第三方公开数据，每月更新，按“现状”提供，不保证完整性、实时性或准确性；充电信息请以 Tesla 官方为准。本站内容仅供信息参考，不构成出行、投资或任何商业决策建议。</p>
+            <p><strong>隐私：</strong>本站为纯展示型网站，不要求注册、不收集个人身份信息，仅使用无 cookie 的匿名访问统计。</p>
+            <p><strong>外部链接：</strong>本站可能包含指向第三方网站的链接，第三方网站的内容与服务由其各自运营者负责。</p>
+            <p><strong>内容使用：</strong>本站原创内容受著作权保护，引用或转载请注明来源 tesla.gann.ing；第三方数据仍归 supercharge.info 及原权利人所有。</p>
+        </section>
+
+        <section class="section">
+            <h2>感谢数据来源</h2>
+            <p>本站每月使用的全球超充站数据来自 <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a>。感谢 supercharge.info 的项目维护者、数据贡献者和社区志愿者长期维护这份公开数据库。</p>
+            <p>没有他们持续整理和校对站点状态、开放标记与充电桩数量，这个项目无法成立。</p>
+            <p>也感谢 Tesla 官方公开的充电网络信息，以及所有分享充电体验、帮助完善地图数据的车主与社区成员。</p>
+        </section>
+
+        <footer class="site-footer">tesla.gann.ing · 数据来源 supercharge.info · 每月更新</footer>
+    </main>
+</div>
+<script src="site-header.js"></script>
+</body>
+</html>
