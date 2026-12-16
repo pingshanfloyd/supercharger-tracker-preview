@@ -142,7 +142,8 @@ body {
 .data-table tbody tr:hover { background: #1a1a28; }
 .data-table .country { font-weight: 500; color: #fff; white-space: nowrap; }
 .data-table .num { font-variant-numeric: tabular-nums; color: #c0c0d0; text-align: right; }
-.data-table .pct-cell { min-width: 150px; }
+.data-table .pct-cell { width: 190px; min-width: 190px; }
+.data-table th.pct-cell { white-space: normal; }
 .pct-bar-wrap { display: flex; align-items: center; gap: 10px; }
 .pct-bar-bg { flex: 1; height: 8px; background: #1e1e30; border-radius: 4px; overflow: hidden; }
 .pct-bar { height: 100%; border-radius: 4px; }
@@ -150,7 +151,6 @@ body {
 .pct-bar.mid { background: linear-gradient(90deg, #54a0ff, #2e86de); }
 .pct-bar.low { background: linear-gradient(90deg, #feca57, #ff9f43); }
 .pct-bar.very-low { background: linear-gradient(90deg, #ff6b6b, #ee5a24); }
-.data-table .pct-cell.dc-share { min-width: 190px; }
 .detail-expand-content .dc-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: .2px; border: 1px solid #343450; color: #9a9ab8; background: #1a1a2a; }
 .detail-expand-content .dc-badge.official { color: #2ecc71; border-color: rgba(46,204,113,.35); background: rgba(46,204,113,.08); }
 .detail-expand-content .dc-badge.industry { color: #54a0ff; border-color: rgba(84,160,255,.35); background: rgba(84,160,255,.08); }
@@ -342,7 +342,7 @@ body {
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .header h1 { font-size: 22px; }
     .data-table th, .data-table td { padding: 10px 10px; font-size: 13px; }
-    .data-table .pct-cell { min-width: 120px; }
+    .data-table .pct-cell { width: 150px; min-width: 150px; }
     .sub-tooltip { width: 300px; left: 0; transform: none; }
 }
 @media (max-width: 480px) {
@@ -357,7 +357,7 @@ body {
     .stat-card .unit { font-size: 11px; }
     .header { padding: 24px 20px; }
     .data-table th, .data-table td { padding: 8px 6px; font-size: 12px; }
-    .data-table .pct-cell { min-width: 96px; }
+    .data-table .pct-cell { width: 130px; min-width: 130px; }
     .pct-bar-wrap { gap: 4px; }
     .pct-val { min-width: 36px; font-size: 11px; }
 }
@@ -618,7 +618,7 @@ function renderMain() {
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'totalStalls')${ss.col==='totalStalls'?' sort-active':''}">全部充电桩${ss.col==='totalStalls'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'open')${ss.col==='open'?' sort-active':''}">开放站点${ss.col==='open'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'openStalls')${ss.col==='openStalls'?' sort-active':''}">开放充电桩${ss.col==='openStalls'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
-        html += `<th class="sortable pct-cell" title="开放充电桩 ÷ 全部充电桩" onclick="handleSort(${ridx},'stallRate')${ss.col==='stallRate'?' sort-active':''}">桩开放率${ss.col==='stallRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
+        html += `<th class="sortable pct-cell" title="开放充电桩 ÷ 特斯拉全部充电桩" onclick="handleSort(${ridx},'stallRate')${ss.col==='stallRate'?' sort-active':''}">开放桩占特斯拉桩比例${ss.col==='stallRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable pct-cell dc-share" title="开放充电桩 ÷ 当地公共直流充电桩数量" onclick="handleSort(${ridx},'dcRate')${ss.col==='dcRate'?' sort-active':''}">开放桩占公共直流桩比例${ss.col==='dcRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `</tr></thead><tbody>`;
         let countries = [...region.countries];
