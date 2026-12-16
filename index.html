@@ -690,10 +690,9 @@ function renderMain() {
             if (dcInfo) {
                 const qmap = {official:'官方数据', industry:'行业/第三方', estimate:'估算'};
                 const qlabel = qmap[dcInfo.quality] || '数据';
-                html += `<div class="dsec dc-sec"><div class="dsec-hd">当地公共直流充电桩数量</div>`;
+                html += `<div class="dsec dc-sec"><div class="dsec-hd">当地公共直流充电桩数量 <span class="dc-badge ${dcInfo.quality||''}">${qlabel}</span></div>`;
                 html += `<div class="plug-chips"><span class="plug-chip"><span class="pc-name">公共直流桩</span><b>${fmt(dcInfo.dc)}</b><span class="pc-open">单位：${dcInfo.unit||''}</span></span></div>`;
-                html += `<div class="dc-meta">数据来源：<a href="${dcInfo.url}" target="_blank" rel="noopener">${dcInfo.source}</a> · ${qlabel}</div>`;
-                html += `<div class="dc-meta">数据截至：${dcInfo.asOf}</div>`;
+                html += `<div class="dc-meta">数据来源：<a href="${dcInfo.url}" target="_blank" rel="noopener">${dcInfo.source}</a> ｜ 数据截至：${dcInfo.asOf}</div>`;
                 html += `<div class="dc-note">“${dcInfo.note||''}”</div></div>`;
             } else {
                 html += `<div class="dsec dc-sec"><div class="dsec-hd">当地公共直流充电桩数量</div><div class="dc-meta">暂无分母数据</div></div>`;
