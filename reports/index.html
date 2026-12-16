@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>月度报告归档 | 特斯拉超充站全球追踪</title>
+<title>月度报告归档 | 超充开放追踪</title>
 <meta name="description" content="特斯拉超充站全球追踪的月度报告归档，每月一期，含全球站点数、开放率、区域对比与国家排名。数据来源 supercharge.info，口径与主站一致。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tesla.gann.ing/reports/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="月度报告归档 | 特斯拉超充站全球追踪">
+<meta property="og:title" content="月度报告归档 | 超充开放追踪">
 <meta property="og:description" content="每月一期的特斯拉超充站开放情况总结，含全球站点数、开放率、区域对比。">
 <meta property="og:url" content="https://tesla.gann.ing/reports/">
 <meta property="og:image" content="https://tesla.gann.ing/og-image.png">
@@ -66,29 +66,41 @@ footer a { color:#8a8aa8; }
   h1 { font-size:23px; }
   .wrap { padding:20px 16px 56px; }
 }
-@media (prefers-color-scheme: light) {
-  body { background:#f7f8fa; color:#3a3a4a; }
-  h1, .head h2, .big { color:#141420; }
-  .page-head, .body, footer { border-color:#e4e7ec; }
-  .card { background:#fff; border-color:#e4e7ec; }
-  .chart { background:linear-gradient(180deg,#f4f6fa 0%,#fff 100%); }
-  .ctitle { color:#5f6673; }
-  .ctitle em { color:#5f6673; }
-  .blab { color:#5a6070; }
-  .btrack { background:#e8ebf0; }
-  .bref { background:rgba(0,0,0,.22); }
-  .c-eu { background:#00999a; } .c-am { background:#2e7dd6; }
-  .c-ap { background:#c96f12; } .c-me { background:#6b7280; }
-  .bval { color:#141420; }
-  .tag { background:#eef0f3; color:#6b7280; }
-  .sub, .unit, .cnt, .dot { color:#6b7280; }
-  footer, footer a, nav.crumb { color:#6b7280; }
-  .delta.up { color:#00807f; }
-  .delta.down { color:#a8560a; }
-}
+html[data-theme="light"] body { background:#f7f8fa; color:#3a3a4a; }
+html[data-theme="light"] h1,
+html[data-theme="light"] .head h2,
+html[data-theme="light"] .big { color:#141420; }
+html[data-theme="light"] .page-head,
+html[data-theme="light"] .body,
+html[data-theme="light"] footer { border-color:#e4e7ec; }
+html[data-theme="light"] .card { background:#fff; border-color:#e4e7ec; }
+html[data-theme="light"] .chart { background:linear-gradient(180deg,#f4f6fa 0%,#fff 100%); }
+html[data-theme="light"] .ctitle { color:#5f6673; }
+html[data-theme="light"] .ctitle em { color:#5f6673; }
+html[data-theme="light"] .blab { color:#5a6070; }
+html[data-theme="light"] .btrack { background:#e8ebf0; }
+html[data-theme="light"] .bref { background:rgba(0,0,0,.22); }
+html[data-theme="light"] .c-eu { background:#00999a; }
+html[data-theme="light"] .c-am { background:#2e7dd6; }
+html[data-theme="light"] .c-ap { background:#c96f12; }
+html[data-theme="light"] .c-me { background:#6b7280; }
+html[data-theme="light"] .bval { color:#141420; }
+html[data-theme="light"] .tag { background:#eef0f3; color:#6b7280; }
+html[data-theme="light"] .sub,
+html[data-theme="light"] .unit,
+html[data-theme="light"] .cnt,
+html[data-theme="light"] .dot { color:#6b7280; }
+html[data-theme="light"] footer,
+html[data-theme="light"] footer a,
+html[data-theme="light"] nav.crumb { color:#6b7280; }
+html[data-theme="light"] .delta.up { color:#00807f; }
+html[data-theme="light"] .delta.down { color:#a8560a; }
 </style>
+<link rel="stylesheet" href="../site-header.css">
 </head>
-<body>
+<body data-page="reports" data-root="../">
+<div class="site-shell">
+<div id="siteHeaderMount"></div>
 <div class="wrap">
 <nav class="crumb"><a href="../">← 返回主报告</a></nav>
 <div class="page-head">
@@ -216,5 +228,7 @@ footer a { color:#8a8aa8; }
 </div>
 <footer>tesla.gann.ing · 数据每月更新 · <a href="../">查看最新交互式报告</a></footer>
 </div>
+</div>
+<script src="../site-header.js"></script>
 </body>
 </html>
