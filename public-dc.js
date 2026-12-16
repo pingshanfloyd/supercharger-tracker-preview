@@ -2,7 +2,7 @@
 window.PUBLIC_DC = {
   "meta": {
     "updated": "2026-12-16",
-    "note": "分母为当地公共直流充电桩（枪/端口/连接位）数量，包含特斯拉；quality 表示来源等级：official=官方统计，industry=行业协会/第三方统计，estimate=估算。"
+    "note": "分母为当地公共直流充电桩（枪/端口/连接位）数量，包含特斯拉；来源优先级：官方统计 > 行业/第三方统计 > IEA GEVO 2026（2025年底）。quality：official=官方统计，industry=行业协会/第三方/IEA，estimate=估算。"
   },
   "countries": {
     "奥地利": {
@@ -285,13 +285,13 @@ window.PUBLIC_DC = {
       "note": "DC 充电点 33；AC 充电点 96（EAFO 2026年10月口径）"
     },
     "美国": {
-      "dc": 82063,
+      "dc": 82110,
       "unit": "端口",
       "source": "U.S. DOE Alternative Fuels Data Center (AFDC)",
       "url": "https://afdc.energy.gov/stations/states",
       "asOf": "2026-12-16",
       "quality": "official",
-      "note": "DC Fast 端口 82,063；Level 2 185,624；Level 1 643；总端口 268,342（84,893 个站点，不含住宅充电）"
+      "note": "DC Fast 端口 82,110；Level 2 185,685；Level 1 643；总端口 268,450（84,905 个站点，不含住宅充电；AFDC 页面 2026-12-16）"
     },
     "加拿大": {
       "dc": 9615,
@@ -318,34 +318,34 @@ window.PUBLIC_DC = {
       "url": "https://www.cargadorespublicos.cl/",
       "asOf": "2026-12-03",
       "quality": "industry",
-      "note": "公共 DC 423 个连接器（快充 289 + 超快 134）；全国公共连接器 2,366"
+      "note": "SEC 公共平台口径：DC 423 个连接器（快充 289 + 超快 134）；全国公共连接器 2,366；ANAC 2026-07 申报口径为 2,257 点中 DC 766，统计对象不同"
     },
     "哥伦比亚": {
-      "dc": 51,
+      "dc": 130,
       "unit": "充电点",
-      "source": "Exposolar Colombia（引 RUNT / IEA 数据）",
-      "url": "https://exposolarcolombia.com/wp-content/uploads/2026/11/Carga-VE-Colombia-FV-y-BESS-Final.pdf",
-      "asOf": "2026-05",
-      "quality": "estimate",
-      "note": "全国公共充电点 520（RUNT 2026-05）；公共快充占比约 9.8%（2025），据此估算 DC≈51"
+      "source": "IEA《Global EV Outlook 2026》",
+      "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+      "asOf": "2025-12-31",
+      "quality": "industry",
+      "note": "IEA 2025 年底：fast 130，ultra-fast 无；全国公共充电点 1,330（slow 1,200）"
     },
     "乌拉圭": {
       "dc": 367,
       "unit": "充电点",
       "source": "UTE（乌拉圭国家电力公司）",
-      "url": "https://www.ute.com.uy/",
+      "url": "https://www.gub.uy/presidencia/comunicacion/noticias/cargadores-ute-malvin-movilidad-sanchez-cabrera",
       "asOf": "2026-09",
       "quality": "official",
-      "note": "活跃公共充电点 531 = DC 367 + AC 164"
+      "note": "UTE 网络活跃公共充电点 531 = DC 367 + AC 164（覆盖 19 省 180 地）；仅 UTE 网络口径，不含私营公共网络"
     },
     "新西兰": {
-      "dc": 950,
+      "dc": 1180,
       "unit": "充电点",
-      "source": "新西兰政府 Beehive 新闻稿（2026-03-23）",
-      "url": "https://www.beehive.govt.nz/release/charging-ahead-2500-ev-chargers-way",
-      "asOf": "2026-03",
-      "quality": "estimate",
-      "note": "公共充电点约 1,800，官方未拆分交直流；按政府新增计划 2,574 点中 53% 为 DC 估算 DC≈950"
+      "source": "IEA《Global EV Outlook 2026》",
+      "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+      "asOf": "2025-12-31",
+      "quality": "industry",
+      "note": "IEA 2025 年底：fast 910 + ultra-fast 270 = 1,180；公共充电点合计 1,470（slow 290）"
     },
     "韩国": {
       "dc": 56599,
@@ -354,7 +354,7 @@ window.PUBLIC_DC = {
       "url": "https://m.etnews.com/20261110000317",
       "asOf": "2026-11",
       "quality": "official",
-      "note": "全国快充（≥50kW）56,599 台；充电器总数 543,037 台（含少量非公共快充）"
+      "note": "全国已安装快充（≥50kW）56,599 台，含少量非公共；充电器总数 543,037 台；公共快充约 53,153 台（evplace 2026-08 第三方）"
     },
     "澳大利亚": {
       "dc": 5417,
@@ -366,22 +366,22 @@ window.PUBLIC_DC = {
       "note": "公共 DC 连接器 5,417，DC 地点 1,562；全国公共连接器 11,602"
     },
     "印度": {
-      "dc": 25000,
-      "unit": "快充枪",
-      "source": "印度重工业部（Lok Sabha 答复，PIB 发布）",
-      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2294688&reg=48&lang=1",
-      "asOf": "2026-07",
-      "quality": "estimate",
-      "note": "平台地图约 25,000 根快充枪（2026-05）；MHI 2026-07 议会答复：52,718 个公共站，其中 16,561 个配有汽车快充"
+      "dc": 33000,
+      "unit": "充电点",
+      "source": "IEA《Global EV Outlook 2026》",
+      "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+      "asOf": "2025-12-31",
+      "quality": "industry",
+      "note": "IEA 2025 年底：fast 3.1 万 + ultra-fast 0.2 万 = 3.3 万充电点；印度重工业部 2026-07 另称 52,718 个公共站中 16,561 个配快充（单位为站）"
     },
     "中国内地": {
-      "dc": 2640000,
+      "dc": 2377350,
       "unit": "枪",
       "source": "国家能源局（2026-10 全国充电设施数据）",
       "url": "http://www.nea.gov.cn/20261120/b5c5d572988c4171982367855f9a1b26/c.html",
       "asOf": "2026-10-31",
       "quality": "estimate",
-      "note": "公共充电枪 528.3 万，官方未拆分交直流；按 IEA 口径（公共桩约一半为快充/超快）估算 DC≈264 万"
+      "note": "公共充电枪 528.3 万（NEA 2026-10），官方未拆分交直流；按约 45% 为公共直流枪估算 DC≈237.7 万"
     },
     "中国香港": {
       "dc": 3590,
@@ -395,8 +395,8 @@ window.PUBLIC_DC = {
     "马来西亚": {
       "dc": 2349,
       "unit": "枪",
-      "source": "MITI（马来西亚投资、贸易及工业部）",
-      "url": "https://www.miti.gov.my/",
+      "source": "MITI（The Star / Bernama 2026-11-16 报道）",
+      "url": "https://www.thestar.com.my/business/business-news/2026/11/16/govt-looking-at-various-ways-to-expedite-ev-charging-infrastructure-development",
       "asOf": "2026-09-30",
       "quality": "official",
       "note": "公共充电站 7,341 个 = AC 4,992 + DC 2,349"
@@ -414,7 +414,7 @@ window.PUBLIC_DC = {
       "dc": 3200,
       "unit": "充电点",
       "source": "新加坡交通部（MOT）议会书面答复",
-      "url": "https://www.mot.gov.sg/",
+      "url": "https://www.mot.gov.sg/news-resources/newsroom/electric-vehicle-charger-breakdown-by-ac-versus-dc-type-and-kilowatt-rating/",
       "asOf": "2026-02-03",
       "quality": "official",
       "note": "约 28,300 个充电点 = AC 24,900 + DC 3,200 + 换电 200；90%+ 的 DC 为 50kW 及以上"
@@ -426,7 +426,7 @@ window.PUBLIC_DC = {
       "url": "https://ev.isep.or.jp/wp-content/uploads/2026/10/LGEVGuideline2026.pdf",
       "asOf": "2025-03-31",
       "quality": "official",
-      "note": "2024 年度末急速充电器约 1.2 万口；普通充电器约 5.6 万口（含基础/目的地充电）"
+      "note": "2024 年度末急速充电器约 1.2 万口；普通充电器约 5.6 万口（含基础/目的地充电）；IEA 2025 年底 fast 11,000"
     },
     "泰国": {
       "dc": 9753,
@@ -438,40 +438,40 @@ window.PUBLIC_DC = {
       "note": "公共充电 15,290 枪，其中 DC 9,753 枪；共 5,021 个站点"
     },
     "中国澳门": {
-      "dc": 209,
+      "dc": 246,
       "unit": "桩",
-      "source": "澳门环境保护局（媒体引述官方统计）",
-      "url": "https://www.dspa.gov.mo/",
-      "asOf": "2026-03-10",
+      "source": "澳门电力（CEM）官网 FAQ",
+      "url": "https://ev.cem-macau.com/en/News",
+      "asOf": "2026-11-25",
       "quality": "official",
-      "note": "公共停车场及街道 1,565 桩 = 快充 209 + 中充 10 + 慢充 1,346；快充功率定义待向环保局核对"
+      "note": "公共停车场及街道 1,622 桩 = 快充 246 + 中充 10 + 慢充 1,366（CEM 英文页面 2026-11-25；中文页 2026-08-05 为 1,578/217）"
     },
     "菲律宾": {
-      "dc": 260,
+      "dc": 340,
       "unit": "充电点",
-      "source": "菲律宾能源部（DOE）",
-      "url": "https://doe.gov.ph/",
-      "asOf": "2026-03-31",
-      "quality": "official",
-      "note": "公共充电点 1,569 = AC 781 + DC 260 + 换电 528"
+      "source": "RideNetwork.ph（基于 DOE 注册表）",
+      "url": "https://ridenetwork.ph/ridenetwork-ph-expands-national-ev-directory/",
+      "asOf": "2026-12-14",
+      "quality": "industry",
+      "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）"
     },
     "阿联酋": {
       "dc": 1250,
       "unit": "充电点",
       "source": "Arthur D. Little《GEMRIX 2026》（WAM 报道）",
-      "url": "https://www.wam.ae/",
-      "asOf": "2026",
+      "url": "https://www.wam.ae/en/article/c2epfg5-uae-tops-gcc-electric-mobility-readiness-report",
+      "asOf": "2026-09",
       "quality": "industry",
       "note": "约 2,800 个公共充电点，其中约 1,250 个 DC；DEWA 迪拜 1,860+ 个（2026-01）"
     },
     "沙特阿拉伯": {
-      "dc": 254,
+      "dc": 260,
       "unit": "快充枪",
-      "source": "EVIQ（Eagle KSA 引，2026-03）",
-      "url": "https://eagle-ksa.com/article/electric-vehicle-charging-stations-saudi-arabia-2030-strategy",
-      "asOf": "2026-03",
+      "source": "EVIQ 官网",
+      "url": "https://eviq.sa/en",
+      "asOf": "2026-12",
       "quality": "industry",
-      "note": "EVIQ 131 个充电器 / 254 枪（2026-03 第三方引 EVIQ）；EVIQ 官网当前 260 枪；沙特公共连接器约 4,500（Marqstats 2025）"
+      "note": "EVIQ 网络 11 城市/56 地点/134 充电器/260 枪；仅为 EVIQ 单一运营商口径，沙特全国公共点第三方估计约 2,800"
     },
     "摩洛哥": {
       "dc": 100,
@@ -483,13 +483,13 @@ window.PUBLIC_DC = {
       "note": "在运营 297 桩中 100 个为 ≥50kW（DC）"
     },
     "约旦": {
-      "dc": 65,
-      "unit": "快充点",
-      "source": "约旦公共充电统计（2024-06 行业研究）",
-      "url": "https://dooz.com/en/blog/2F39EE7",
-      "asOf": "2024-06",
-      "quality": "estimate",
-      "note": "247 个公共点 = AC 182 + DC 65（2024-06）；2026 地图 204 个充电点未拆分，沿用 65 作为 DC 估算"
+      "dc": 242,
+      "unit": "充电点",
+      "source": "IEA《Global EV Outlook 2026》",
+      "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+      "asOf": "2025-12-31",
+      "quality": "industry",
+      "note": "IEA 2025 年底：fast 230 + ultra-fast 12 = 242；公共充电点合计 892（slow 650）"
     },
     "卡塔尔": {
       "dc": 300,
@@ -513,10 +513,10 @@ window.PUBLIC_DC = {
       "dc": 62,
       "unit": "站",
       "source": "哈萨克斯坦交通部",
-      "url": "https://www.gov.kz/",
+      "url": "https://ortcom.kz/ru/novosti/1788844825",
       "asOf": "2026-09",
       "quality": "official",
-      "note": "国道沿线 62 座 EV 充电站（60–320kW，直流）；仅公路沿线口径"
+      "note": "主要公路沿线 62 座 EV 充电站（13 地区，60–320kW）；仅国道/干线口径，不含城市公共站；第三方地图 eDrive.kz 约 295 站"
     },
     "以色列": {
       "dc": 1600,
