@@ -118,20 +118,30 @@ footer { margin-top:56px; padding-top:24px; border-top:1px solid #1e1e30; }
   table { font-size:13px; }
   th, td { padding:8px 6px; }
 }
-@media (prefers-color-scheme: light) {
-  body { background:#f7f8fa; color:#3a3a4a; }
-  h1, h2, h3, td.num { color:#141420; }
-  .lede, .lede strong { color:#2a2a3a; }
-  .card, .box, .note { background:#fff; border-color:#e4e7ec; }
-  .card .v { color:#141420; }
-  .meta, nav.crumb, .muted, .foot { color:#6b7280; }
-  td { border-bottom-color:#eef0f3; }
-  th { border-bottom-color:#e4e7ec; }
-  footer { border-top-color:#e4e7ec; }
-}
+html[data-theme="light"] body { background:#f7f8fa; color:#3a3a4a; }
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] td.num { color:#141420; }
+html[data-theme="light"] .lede,
+html[data-theme="light"] .lede strong { color:#2a2a3a; }
+html[data-theme="light"] .card,
+html[data-theme="light"] .box,
+html[data-theme="light"] .note { background:#fff; border-color:#e4e7ec; }
+html[data-theme="light"] .card .v { color:#141420; }
+html[data-theme="light"] .meta,
+html[data-theme="light"] nav.crumb,
+html[data-theme="light"] .muted,
+html[data-theme="light"] .foot { color:#6b7280; }
+html[data-theme="light"] td { border-bottom-color:#eef0f3; }
+html[data-theme="light"] th { border-bottom-color:#e4e7ec; }
+html[data-theme="light"] footer { border-top-color:#e4e7ec; }
 </style>
+<link rel="stylesheet" href="../../site-header.css">
 </head>
-<body>
+<body data-page="reports" data-root="../../">
+<div class="site-shell">
+<div id="siteHeaderMount"></div>
 <div class="wrap">
 
 <nav class="crumb"><a href="../">首页</a> › <a href="./">月度报告</a> › 2026年11月</nav>
@@ -228,5 +238,7 @@ footer { margin-top:56px; padding-top:24px; border-top:1px solid #1e1e30; }
 </footer>
 
 </div>
+</div>
+<script src="../../site-header.js"></script>
 </body>
 </html>
