@@ -919,6 +919,44 @@ body {
             border-radius: 0 0 28px 28px;
         }
     }
+    /* Summary tooltip + compact changes */
+    .site-header .summary-strip { overflow: visible; }
+    .site-header .summary-strip .sub-wrapper { cursor: help; }
+    .site-header .summary-strip .sub-tooltip {
+        top: calc(100% + 10px);
+        left: auto;
+        right: -6px;
+        transform: none;
+        width: 340px;
+        padding: 12px 14px;
+        font-size: 12px;
+        line-height: 1.7;
+        white-space: normal;
+        text-align: left;
+    }
+    .site-header .summary-strip .sub-tooltip::before {
+        left: auto;
+        right: 10px;
+        transform: none;
+    }
+    .site-header .summary-strip .sub-wrapper:hover .sub-tooltip,
+    .site-header .summary-strip .sub-wrapper:focus .sub-tooltip { display: block; }
+    .change-line {
+        font-size: 14px;
+        line-height: 1.75;
+        color: #b8b8d0;
+        padding: 8px 0;
+        border-bottom: 1px dashed #1e1e30;
+    }
+    .change-line:first-child { padding-top: 0; }
+    .change-line:last-child { border-bottom: 0; padding-bottom: 0; }
+    .change-label { color: #ffffff; font-weight: 600; }
+    [data-theme="light"] .change-line { color: #4b5563; border-bottom-color: #e5e7eb; }
+    [data-theme="light"] .change-label { color: #111827; }
+    @media (max-width: 860px) {
+        .site-header .summary-strip { overflow-x: auto; }
+        .site-header .summary-strip .sub-tooltip { display: none !important; }
+    }
     </style>
 </head>
 <body>
@@ -1008,17 +1046,35 @@ function renderMain() {
             <span>开放 <b>${fmt(D.openSites)}</b> 站 / <b>${fmt(D.openStalls)}</b> 桩</span>
             <span class="sep">·</span>
             <span>桩开放率 <b>${stallOpenRate.toFixed(1)}%</b></span>
-            <button class="info-btn" id="infoBtn" type="button" aria-label="查看统计口径" aria-haspopup="dialog">ⓘ</button>
+            <span class="sub-wrapper" tabindex="0" aria-label="查看统计口径">
+                <span class="info-btn" aria-hidden="true">ⓘ</span>
+                <span class="sub-tooltip" role="tooltip">
+                    <span class="sub-tooltip-title">统计口径说明</span>
+                    <ul>
+                        <li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li>
+                        <li>开放站点 = 上述站点中 otherEVs=True 的站点</li>
+                        <li>站点开放率 = 开放站点 / 全部站点</li>
+                        <li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩</li>
+                    </ul>
+                </span>
+            </span>
         </div>
     </div>`;
     if (D.changes && D.changes.length > 0) {
         html += `<div class="changes-section"><details open><summary>
             <span class="icon">📊</span><h2>本月变化</h2><span class="toggle-hint">▾</span>
         </summary><div class="changes-body">`;
-        D.changes.forEach(c => {
-            html += `<div class="change-group"><div class="change-group-title">${c.type}</div>`;
-            c.items.forEach(item => { html += `<div class="change-item"><span class="flag">${c.flag}</span>${item}</div>`; });
-            html += `</div>`;
+        D.changes.filter(c => !c.type.includes('方法论')).forEach(c => {
+            const title = c.type.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '').trim();
+            const isNewTracking = title.includes('新增追踪');
+            const items = c.items.map(item => {
+                let text = item.trim();
+                if (!isNewTracking) {
+                    text = text.replace(/（[^）]*）/g, '').replace(/([+-]\d[\d,]*)站/g, '$1 站').trim();
+                }
+                return text;
+            });
+            html += `<div class="change-line"><span class="change-label">${title}：</span><span class="change-items">${items.join('，')}</span></div>`;
         });
         html += `</div></details></div>`;
     }
@@ -1190,7 +1246,7 @@ const MODULE_CONTENT = {
     },
     about: {
         title: '关于本站',
-        body: `<p>本站是独立第三方数据追踪项目，与 Tesla, Inc. 及其关联公司不存在任何隶属、授权、认可或赞助关系。</p><p>数据来源：<a href="https://supercharge.info/" target="_blank" rel="noopener">supercharge.info</a>，每月更新。</p><p>统计口径：开放站点为 otherEVs=True 的站点；桩开放率 = 开放充电桩 / 特斯拉全部充电桩。</p>`
+        body: `<p>本站是独立第三方数据追踪项目，与 Tesla, Inc. 及其关联公司不存在任何隶属、授权、认可或赞助关系。</p><p>数据来源：<a href="https://supercharge.info/" target="_blank" rel="noopener">supercharge.info</a>，每月更新。</p><p><strong>统计口径</strong></p><ul><li>总站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li><li>开放站点 = 上述站点中 otherEVs=True 的站点</li><li>站点开放率 = 开放站点 / 全部站点</li><li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩</li></ul>`
     },
     info: {
         title: '统计口径说明',
@@ -1254,10 +1310,6 @@ document.addEventListener('click', function(e) {
     const moduleBtn = e.target.closest('[data-module]');
     if (moduleBtn) {
         openModule(moduleBtn.getAttribute('data-module'));
-        return;
-    }
-    if (e.target.closest('#infoBtn')) {
-        openModule('info');
         return;
     }
     if (e.target.closest('#menuBtn')) {
