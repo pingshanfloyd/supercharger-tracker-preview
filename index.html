@@ -4,39 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>超充开放追踪 - 2026年11月</title>
-    <meta name="description" content="特斯拉超充站全球追踪报告，截至2026年11月，覆盖全球58个国家/地区，10879座超充站。">
-    <meta name="keywords" content="特斯拉超充站,Tesla Supercharger,第三方开放,otherEVs,电动车充电,EV charging,超充追踪,开放率,新能源充电,supercharger tracker,EV accessibility,充电枪,supercharger info">
+    <meta name="description" content="超充站全球追踪报告，截至2026年11月，覆盖全球58个国家/地区，10879座超充站。">
+    <meta name="keywords" content="超充站,Supercharger,第三方开放,otherEVs,电动车充电,EV charging,超充追踪,开放率,新能源充电,supercharger tracker,EV accessibility,充电枪,supercharger info">
     <meta name="author" content="tesla.gann.ing">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="canonical" href="https://pingshanfloyd.github.io/tesla-supercharger-preview/">
+    <link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pingshanfloyd.github.io/tesla-supercharger-preview/">
-    <meta property="og:title" content="超充开放追踪 | Tesla Supercharger EV Accessibility Tracker - 2026年11月">
-    <meta property="og:description" content="全球58个国家/地区、10,879个特斯拉超充站开放追踪。本月开放率65.5%，开放站点7,131个。">
-    <meta property="og:image" content="https://pingshanfloyd.github.io/tesla-supercharger-preview/og-image.png">
+    <meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/">
+    <meta property="og:title" content="超充开放追踪 | Supercharger EV Accessibility Tracker - 2026年11月">
+    <meta property="og:description" content="全球58个国家/地区、10,879个超充站开放追踪。本月开放率65.5%，开放站点7,131个。">
+    <meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Tesla Supercharger Tracker">
+    <meta property="og:site_name" content="超充开放追踪">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="超充开放追踪 | Tesla Supercharger Tracker - 2026年11月">
-    <meta name="twitter:description" content="全球58个国家/地区、10,879个特斯拉超充站开放追踪。本月开放率65.5%。">
-    <meta name="twitter:image" content="https://pingshanfloyd.github.io/tesla-supercharger-preview/og-image.png">
+    <meta name="twitter:title" content="超充开放追踪 | Supercharger Tracker - 2026年11月">
+    <meta name="twitter:description" content="全球58个国家/地区、10,879个超充站开放追踪。本月开放率65.5%。">
+    <meta name="twitter:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": "特斯拉超充站全球追踪 - 2026年11月",
-        "alternateName": "特斯拉超充开放追踪",
-        "description": "Monthly tracking of Tesla Supercharger station accessibility for non-Tesla electric vehicles across 58 countries and regions.",
-        "url": "https://pingshanfloyd.github.io/tesla-supercharger-preview/",
-        "keywords": ["Tesla Supercharger", "EV charging", "third-party access", "otherEVs", "特斯拉超充", "电动车充电"],
+        "name": "超充站全球追踪 - 2026年11月",
+        "alternateName": "超充开放追踪",
+        "description": "Monthly tracking of Supercharger station accessibility for other-brand electric vehicles across 58 countries and regions.",
+        "url": "https://pingshanfloyd.github.io/supercharger-tracker-preview/",
+        "keywords": ["Supercharger", "EV charging", "third-party access", "otherEVs", "超充", "电动车充电"],
         "creator": {
             "@type": "Organization",
             "name": "tesla.gann.ing",
-            "url": "https://pingshanfloyd.github.io/tesla-supercharger-preview/"
+            "url": "https://pingshanfloyd.github.io/supercharger-tracker-preview/"
         },
         "dateModified": "2026-11-02",
         "temporalCoverage": "2026-10",
@@ -44,7 +44,7 @@
         "distribution": {
             "@type": "DataDownload",
             "encodingFormat": "text/html",
-            "contentUrl": "https://pingshanfloyd.github.io/tesla-supercharger-preview/"
+            "contentUrl": "https://pingshanfloyd.github.io/supercharger-tracker-preview/"
         },
         "variableMeasured": [
             {"@type": "PropertyValue", "name": "totalSites", "value": 10879},
@@ -1090,7 +1090,7 @@ function renderMain() {
                         <li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li>
                         <li>开放站点 = 上述站点中 otherEVs=True 的站点</li>
                         <li>站点开放率 = 开放站点 / 全部站点</li>
-                        <li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩</li>
+                        <li>桩开放率 = 开放充电桩 / 全部超充桩</li>
                     </ul>
                 </span>
             </span>
@@ -1129,7 +1129,7 @@ function renderMain() {
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'totalStalls')${ss.col==='totalStalls'?' sort-active':''}">全部充电桩${ss.col==='totalStalls'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'open')${ss.col==='open'?' sort-active':''}">开放站点${ss.col==='open'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable" style="text-align:right" onclick="handleSort(${ridx},'openStalls')${ss.col==='openStalls'?' sort-active':''}">开放充电桩${ss.col==='openStalls'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
-        html += `<th class="sortable pct-cell" title="开放充电桩 ÷ 特斯拉全部充电桩" onclick="handleSort(${ridx},'stallRate')${ss.col==='stallRate'?' sort-active':''}">开放桩占特斯拉桩比例${ss.col==='stallRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
+        html += `<th class="sortable pct-cell" title="开放充电桩 ÷ 全部超充桩" onclick="handleSort(${ridx},'stallRate')${ss.col==='stallRate'?' sort-active':''}">开放桩占超充桩比例${ss.col==='stallRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `<th class="sortable pct-cell dc-share" title="开放充电桩 ÷ 当地公共直流充电桩数量" onclick="handleSort(${ridx},'dcRate')${ss.col==='dcRate'?' sort-active':''}">开放桩占公共直流桩比例${ss.col==='dcRate'?`<span class="sort-arrow">${ss.asc?'↑':'↓'}</span>`:''}</th>`;
         html += `</tr></thead><tbody>`;
         let countries = [...region.countries];
@@ -1274,11 +1274,11 @@ const MODULE_CONTENT = {
     },
     about: {
         title: '关于本站',
-        body: `<p>本站是独立第三方数据追踪项目，与 Tesla, Inc. 及其关联公司不存在任何隶属、授权、认可或赞助关系。</p><p>数据来源：<a href="https://supercharge.info/" target="_blank" rel="noopener">supercharge.info</a>，每月更新。</p><p><strong>统计口径</strong></p><ul><li>总站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li><li>开放站点 = 上述站点中 otherEVs=True 的站点</li><li>站点开放率 = 开放站点 / 全部站点</li><li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩</li></ul>`
+        body: `<p>本站是独立第三方数据追踪项目，与 Tesla, Inc. 及其关联公司不存在任何隶属、授权、认可或赞助关系。</p><p>数据来源：<a href="https://supercharge.info/" target="_blank" rel="noopener">supercharge.info</a>，每月更新。</p><p><strong>统计口径</strong></p><ul><li>总站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li><li>开放站点 = 上述站点中 otherEVs=True 的站点</li><li>站点开放率 = 开放站点 / 全部站点</li><li>桩开放率 = 开放充电桩 / 全部超充桩</li></ul>`
     },
     info: {
         title: '统计口径说明',
-        body: '<ul><li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点。</li><li>开放站点 = 上述站点中 otherEVs=True 的站点。</li><li>站点开放率 = 开放站点 / 全部站点。</li><li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩。</li><li>开放桩占公共直流桩比例 = 开放充电桩 / 当地公共直流充电桩数量（含特斯拉）。</li></ul>'
+        body: '<ul><li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点。</li><li>开放站点 = 上述站点中 otherEVs=True 的站点。</li><li>站点开放率 = 开放站点 / 全部站点。</li><li>桩开放率 = 开放充电桩 / 全部超充桩。</li><li>开放桩占公共直流桩比例 = 开放充电桩 / 当地公共直流充电桩数量（含全部品牌）。</li></ul>'
     }
 };
 

@@ -18,7 +18,7 @@
   },
   "publicDcMeta": {
     "updated": "2026-12-16",
-    "note": "分母为当地公共直流充电桩（枪/端口/连接位）数量，包含特斯拉；来源优先级：官方统计 > 行业/第三方统计 > IEA GEVO 2026（2025年底）。quality：official=官方统计，industry=行业协会/第三方/IEA，estimate=估算。",
+    "note": "分母为当地公共直流充电桩（枪/端口/连接位）数量，包含全部品牌；来源优先级：官方统计 > 行业/第三方统计 > IEA GEVO 2026（2025年底）。quality：official=官方统计，industry=行业协会/第三方/IEA，estimate=估算。",
     "sourcePriority": [
       "official",
       "industry",

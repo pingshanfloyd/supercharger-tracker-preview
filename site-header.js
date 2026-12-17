@@ -109,7 +109,7 @@
                         <li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点</li>
                         <li>开放站点 = 上述站点中 otherEVs=True 的站点</li>
                         <li>站点开放率 = 开放站点 / 全部站点</li>
-                        <li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩</li>
+                        <li>桩开放率 = 开放充电桩 / 全部超充桩</li>
                     </ul>
                 </span>
             </span>

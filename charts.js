@@ -15,25 +15,25 @@
     const METRICS = {
         totalStalls: {
             label: '超充桩总数',
-            desc: '特斯拉超充桩总数量',
+            desc: '超充桩总数量',
             type: 'count',
             get: (r) => r.totalStalls
         },
         openStalls: {
             label: '开放桩数量',
-            desc: '向非特斯拉车型开放的超充桩数量',
+            desc: '向其他品牌车型开放的超充桩数量',
             type: 'count',
             get: (r) => r.openStalls
         },
         stallOpenPct: {
             label: '桩开放率',
-            desc: '开放桩 ÷ 特斯拉桩总数',
+            desc: '开放桩 ÷ 超充桩总数',
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
             label: '开放桩占公共直流桩比例',
-            desc: '开放桩 ÷ 当地公共直流桩数量（含特斯拉）',
+            desc: '开放桩 ÷ 当地公共直流桩数量（含全部品牌）',
             type: 'pct',
             get: (r) => r.publicDcSharePct
         }
@@ -395,7 +395,7 @@
                 `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${r.color}"></span>${r.label}</span>` +
                 `<span class="tt-val">${r.value}${r.delta ? `<span class="tt-delta">${r.delta}</span>` : ''}</span></div>`
             )).join('') +
-            `<div class="tt-sub">特斯拉超充桩月度快照</div>`;
+            `<div class="tt-sub">超充桩月度快照</div>`;
         tip.hidden = false;
 
         const [px, py] = d3.pointer(event, stage);
@@ -691,7 +691,7 @@
 
             ctx.drawImage(img, pad, headerH, width * scale, height * scale);
         }).then((blob) => {
-            downloadBlob(blob, `tesla-supercharger-trend-${state.report.period}.png`);
+            downloadBlob(blob, `supercharger-trend-${state.report.period}.png`);
         }).catch((err) => {
             console.error(err);
             alert('PNG 导出失败，请稍后重试');
@@ -699,11 +699,11 @@
     }
 
     function exportTrendCsv() {
-        const rows = [['月份', '特斯拉超充桩总数', '开放桩数量', '开放率(%)']];
+        const rows = [['月份', '超充桩总数', '开放桩数量', '开放率(%)']];
         state.months.forEach((m) => {
             rows.push([m.label, m.totalStalls, m.openStalls, m.openRatePct]);
         });
-        downloadCsv(rows, `tesla-supercharger-global-trend-${state.report.period}.csv`);
+        downloadCsv(rows, `supercharger-global-trend-${state.report.period}.csv`);
     }
 
     function exportRankPng() {
@@ -740,7 +740,7 @@
             ctx.fillText(subtitle, pad, 70);
             ctx.drawImage(img, pad, headerH, width * scale, height * scale);
         }).then((blob) => {
-            downloadBlob(blob, `tesla-supercharger-rank-${state.report.period}-${state.metric}.png`);
+            downloadBlob(blob, `supercharger-rank-${state.report.period}-${state.metric}.png`);
         }).catch((err) => {
             console.error(err);
             alert('PNG 导出失败，请稍后重试');
@@ -766,7 +766,7 @@
                 state.qualityLabels[r.publicDcQuality] || r.publicDcQuality || ''
             ]);
         });
-        downloadCsv(csvRows, `tesla-supercharger-rank-${state.report.period}-${state.metric}.csv`);
+        downloadCsv(csvRows, `supercharger-rank-${state.report.period}-${state.metric}.csv`);
     }
 
     async function init() {

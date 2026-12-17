@@ -25,7 +25,7 @@
                     </svg>
                     <span>超充<span class="grad">开放</span>追踪</span>
                 </a>
-                <p class="site-footer-tagline">每月追踪特斯拉超充站开放情况</p>
+                <p class="site-footer-tagline">每月追踪超充站开放情况</p>
             </div>
             <nav class="site-footer-nav" aria-label="页脚导航">${nav}</nav>
         </div>

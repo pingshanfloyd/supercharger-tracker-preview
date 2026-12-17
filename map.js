@@ -15,25 +15,25 @@
     const METRICS = {
         totalStalls: {
             label: '超充桩总数',
-            desc: '特斯拉超充桩总数量',
+            desc: '超充桩总数量',
             type: 'count',
             get: (r) => r.totalStalls
         },
         openStalls: {
             label: '开放桩数量',
-            desc: '向非特斯拉车型开放的超充桩数量',
+            desc: '向其他品牌车型开放的超充桩数量',
             type: 'count',
             get: (r) => r.openStalls
         },
         stallOpenPct: {
             label: '桩开放率',
-            desc: '开放桩 ÷ 特斯拉桩总数',
+            desc: '开放桩 ÷ 超充桩总数',
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
             label: '开放桩占公共直流桩比例',
-            desc: '开放桩 ÷ 当地公共直流桩数量（含特斯拉）',
+            desc: '开放桩 ÷ 当地公共直流桩数量（含全部品牌）',
             type: 'pct',
             get: (r) => r.publicDcSharePct
         }
@@ -602,7 +602,7 @@
         });
 
         const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-        downloadBlob(blob, 'tesla-supercharger-map-' + periodKey() + '.csv');
+        downloadBlob(blob, 'supercharger-map-' + periodKey() + '.csv');
     }
 
     function loadImage(src) {
@@ -645,7 +645,7 @@
             ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = text;
             ctx.font = '700 34px ' + FONT;
-            ctx.fillText('特斯拉超充站开放地图 · ' + reportLabel, 64, 82);
+            ctx.fillText('超充站开放地图 · ' + reportLabel, 64, 82);
 
             ctx.fillStyle = muted;
             ctx.font = '500 20px ' + FONT;
@@ -712,7 +712,7 @@
 
             const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error('PNG 生成失败');
-            downloadBlob(blob, 'tesla-supercharger-map-' + periodKey() + '-' + state.metric + '.png');
+            downloadBlob(blob, 'supercharger-map-' + periodKey() + '-' + state.metric + '.png');
         } catch (error) {
             console.error(error);
             alert('导出 PNG 失败，请重试。');

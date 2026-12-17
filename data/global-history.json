@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedAt": "2026-12-17",
-  "source": "monthly supercharger_all_sites snapshots",
+  "source": "monthly all_sites snapshots",
   "months": [
     {
       "period": "2026-09",
