@@ -21,7 +21,7 @@
             <p class="sub">全球月度趋势、国家/地区历史与指标排名</p>
         </div>
 
-        <div class="charts-meta" aria-label="数据时间">
+        <div class="charts-meta" role="group" aria-label="数据时间">
             <span class="meta-chip">数据截至 <b id="periodLabel">—</b></span>
             <span class="meta-chip">公共直流桩数量更新 <b id="dcUpdated">—</b></span>
         </div>
@@ -37,7 +37,7 @@
                     <button type="button" class="chart-btn" id="trendCsv">导出 CSV</button>
                 </div>
             </div>
-            <div class="chart-legend" id="trendLegend" aria-label="图例"></div>
+            <div class="chart-legend" id="trendLegend" role="group" aria-label="图例"></div>
             <div class="chart-stage" id="trendStage">
                 <svg id="trendChart" role="img" aria-label="全球超充桩总数、开放桩数量与开放率月度趋势折线图"></svg>
                 <div class="chart-tooltip" id="trendTooltip" hidden></div>
