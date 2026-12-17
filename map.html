@@ -27,15 +27,17 @@
         </div>
 
         <section class="map-toolbar" aria-label="地图控制">
-            <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="选择指标">
-                <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">超充桩总数</button>
-                <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">开放桩数</button>
-                <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">桩开放率</button>
-                <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">占公共直流桩</button>
+            <div class="map-toolbar-left">
+                <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="选择指标">
+                    <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">超充桩总数</button>
+                    <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">开放桩数</button>
+                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">桩开放率</button>
+                    <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">占公共直流桩</button>
+                </div>
+                <button type="button" class="map-btn map-reset" id="resetView" title="重置地图缩放">重置视图</button>
             </div>
             <div class="map-actions">
-                <button type="button" class="map-btn" id="resetView" title="重置地图缩放">重置视图</button>
-                <button type="button" class="map-btn primary" id="exportPng">导出 PNG</button>
+                <button type="button" class="map-btn" id="exportPng">导出 PNG</button>
                 <button type="button" class="map-btn" id="exportCsv">导出 CSV</button>
             </div>
         </section>
