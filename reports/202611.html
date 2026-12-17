@@ -67,83 +67,7 @@
   ]
 }
 </script>
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-  background:#0a0a0f; color:#c8c8d8; line-height:1.8; -webkit-text-size-adjust:100%; }
-.wrap { max-width:780px; margin:0 auto; padding:32px 20px 80px; }
-nav.crumb { font-size:13px; color:#8a8aa8; margin-bottom:24px; }
-nav.crumb a { color:#54a0ff; text-decoration:none; }
-nav.crumb a:hover { text-decoration:underline; }
-h1 { font-size:30px; line-height:1.35; color:#fff; font-weight:700; margin-bottom:12px; letter-spacing:-0.3px; }
-.meta { font-size:13px; color:#8a8aa8; padding-bottom:20px; border-bottom:1px solid #1e1e30; margin-bottom:28px; }
-.lede { font-size:16px; color:#d8d8e8; line-height:1.9; margin-bottom:32px; }
-.lede strong { color:#fff; }
-h2 { font-size:21px; color:#fff; font-weight:600; margin:40px 0 14px; padding-left:12px; border-left:3px solid #e84118; }
-h3 { font-size:16px; color:#e0e0f0; margin:24px 0 10px; font-weight:600; }
-p { margin-bottom:16px; font-size:15px; }
-.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0 24px; }
-.card { background:#141420; border:1px solid #1e1e30; border-radius:10px; padding:16px 12px; text-align:center; }
-.card .k { font-size:12px; color:#8a8aa8; margin-bottom:8px; }
-.card .v { font-size:22px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.3px; }
-.card .v.red { color:#e84118; } .card .v.blue { color:#54a0ff; } .card .v.green { color:#00d2d3; }
-table { width:100%; border-collapse:collapse; margin:18px 0 22px; font-size:14px; }
-th { text-align:left; padding:10px 12px; font-size:12px; color:#8a8aa8; font-weight:600;
-  text-transform:uppercase; letter-spacing:.5px; border-bottom:1px solid #1e1e30; white-space:nowrap; }
-td { padding:9px 12px; border-bottom:1px solid #16161f; }
-td.num { text-align:right; font-variant-numeric:tabular-nums; color:#e0e0f0; }
-td.hi { color:#00d2d3; font-weight:600; } td.lo { color:#ff9f43; font-weight:600; }
-tr:last-child td { border-bottom:none; }
-.two { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:18px 0; }
-.box { background:#141420; border:1px solid #1e1e30; border-radius:10px; padding:16px 18px; }
-.box h4 { font-size:14px; margin-bottom:10px; color:#00d2d3; }
-.box.warn h4 { color:#ff9f43; }
-.box ul { list-style:none; font-size:13px; }
-.box li { padding:3px 0; display:flex; justify-content:space-between; gap:10px; color:#c8c8d8; }
-.muted { color:#8a8aa8; font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.note { background:#141420; border-left:3px solid #54a0ff; border-radius:0 8px 8px 0;
-  padding:14px 18px; font-size:14px; color:#b8b8cc; margin:18px 0; }
-footer { margin-top:56px; padding-top:24px; border-top:1px solid #1e1e30; }
-.pager { display:flex; justify-content:space-between; gap:16px; font-size:14px; margin-bottom:24px; flex-wrap:wrap; }
-.pager a { color:#54a0ff; text-decoration:none; }
-.pager a:hover { text-decoration:underline; }
-.pager .disabled { color:#5a5a7a; }
-a.geo-link { color:#54a0ff; text-decoration:none; }
-a.geo-link:hover { text-decoration:underline; }
-.hint { font-size:13px; color:#8a8aa8; margin:-8px 0 14px; }
-.foot { font-size:12px; color:#8a8aa8; }
-.foot a { color:#8a8aa8; }
-@media (max-width:640px) {
-  h1 { font-size:23px; }
-  h2 { font-size:18px; }
-  .cards { grid-template-columns:repeat(2,1fr); }
-  .two { grid-template-columns:1fr; }
-  .wrap { padding:20px 16px 60px; }
-  table { font-size:13px; }
-  th, td { padding:8px 6px; }
-}
-html[data-theme="light"] body { background:#f7f8fa; color:#3a3a4a; }
-html[data-theme="light"] h1,
-html[data-theme="light"] h2,
-html[data-theme="light"] h3,
-html[data-theme="light"] td.num { color:#141420; }
-html[data-theme="light"] .lede,
-html[data-theme="light"] .lede strong { color:#2a2a3a; }
-html[data-theme="light"] .card,
-html[data-theme="light"] .box,
-html[data-theme="light"] .note { background:#fff; border-color:#e4e7ec; }
-html[data-theme="light"] .card .v { color:#141420; }
-html[data-theme="light"] .meta,
-html[data-theme="light"] nav.crumb,
-html[data-theme="light"] .muted,
-html[data-theme="light"] .foot { color:#6b7280; }
-html[data-theme="light"] td { border-bottom-color:#eef0f3; }
-html[data-theme="light"] th { border-bottom-color:#e4e7ec; }
-html[data-theme="light"] footer { border-top-color:#e4e7ec; }
-html[data-theme="light"] .pager .disabled { color:#9ca3af; }
-html[data-theme="light"] a.geo-link { color:#2e6cdb; }
-html[data-theme="light"] .hint { color:#6b7280; }
-</style>
+<link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="../../site-header.css">
 </head>
 <body data-page="reports" data-root="../../">
@@ -154,10 +78,16 @@ html[data-theme="light"] .hint { color:#6b7280; }
 <nav class="crumb"><a href="../">主报告</a> › <a href="./">月度报告</a> › 2026年11月</nav>
 
 <article>
+<header class="report-hero">
+<div class="eyebrow">月度报告 · 2026年11月</div>
 <h1>2026年11月特斯拉超充站开放报告：10,879 座站中 65.5% 向第三方开放</h1>
-<div class="meta">数据截至 2026-11-02 · 来源 supercharge.info · 统计口径：otherEVs 标记</div>
-
+<div class="meta-chips">
+  <span class="meta-chip">数据截至 2026-11-02</span>
+  <span class="meta-chip">来源 supercharge.info</span>
+  <span class="meta-chip">口径 otherEVs 标记</span>
+</div>
 <p class="lede">截至 2026 年 11 月，全球 <strong>58 个国家/地区</strong>共有 <strong>10,879 座</strong>特斯拉超充站，其中 <strong>7,131 座</strong>已向非特斯拉车型开放，站点开放率 <strong>65.5%</strong>，与上月持平。按充电桩计算，开放率更高达 <strong>73.3%</strong>——开放站点的平均规模明显大于未开放站点。区域分化进一步固化：欧洲开放率 91.2%，亚太仅 40.2%，中东及非洲 5 个国家的全部站点均未开放。</p>
+</header>
 
 <section>
 <h2>一、核心数据</h2>
@@ -172,10 +102,10 @@ html[data-theme="light"] .hint { color:#6b7280; }
 
 <section>
 <h2>二、区域对比：欧洲最开放，亚太不到一半</h2>
-<table>
+<div class="table-wrap"><table>
 <thead><tr><th>区域</th><th style="text-align:right">国家/地区</th><th style="text-align:right">总站点</th><th style="text-align:right">开放站点</th><th style="text-align:right">开放率</th></tr></thead>
 <tbody><tr><td><a class="geo-link" href="../#region-1">欧洲</a></td><td class='num'>34</td><td class='num'>2,370</td><td class='num'>2,161</td><td class='num hi'>91.2%</td></tr><tr><td><a class="geo-link" href="../#region-0">美洲</a></td><td class='num'>6</td><td class='num'>4,738</td><td class='num'>3,484</td><td class='num '>73.5%</td></tr><tr><td><a class="geo-link" href="../#region-2">亚太</a></td><td class='num'>13</td><td class='num'>3,693</td><td class='num'>1,486</td><td class='num lo'>40.2%</td></tr><tr><td><a class="geo-link" href="../#region-3">中东及非洲</a></td><td class='num'>5</td><td class='num'>78</td><td class='num'>0</td><td class='num lo'>0.0%</td></tr></tbody>
-</table>
+</table></div>
 <p><strong>欧洲是全球最开放的市场。</strong>34 个国家共 2,370 座超充站，2,161 座已开放，开放率 91.2%。业内普遍将这一差异归因于欧洲对充电设施互操作性的监管要求，以及多运营商竞争格局下特斯拉以开放换取流量（此为分析判断，非统计数据）。</p>
 <p><strong>美洲靠美国单点支撑。</strong>6 个国家共 4,738 座站，开放率 73.5%，其中<a class="geo-link" href="../?q=美国">美国</a>一国就占 4,290 座（开放 3,198 座，74.5%）。<a class="geo-link" href="../?q=加拿大">加拿大</a>开放率 68.3%，低于美国。</p>
 <p><strong>亚太是最大的洼地。</strong>13 个国家共 3,693 座站，仅 1,486 座开放，开放率 40.2%。<a class="geo-link" href="../?q=中国内地">中国内地</a> 2,728 座站中 1,125 座开放（41.2%），<a class="geo-link" href="../?q=日本">日本</a>全部站点未开放，是拉低整体水平的主因。</p>
@@ -185,10 +115,10 @@ html[data-theme="light"] .hint { color:#6b7280; }
 <section>
 <h2>三、国家排名：开放站点数 TOP 10</h2>
 <p class="hint">点击国家/地区名，可跳到主报告并自动筛选对应明细。</p>
-<table>
+<div class="table-wrap"><table>
 <thead><tr><th style="text-align:right">#</th><th>国家/地区</th><th style="text-align:right">开放站点</th><th style="text-align:right">总站点</th><th style="text-align:right">开放率</th></tr></thead>
 <tbody><tr><td class='num'>1</td><td><a class="geo-link" href="../?q=美国">美国</a></td><td class='num'>3,198</td><td class='num'>4,290</td><td class='num'>74.5%</td></tr><tr><td class='num'>2</td><td><a class="geo-link" href="../?q=中国内地">中国内地</a></td><td class='num'>1,125</td><td class='num'>2,728</td><td class='num'>41.2%</td></tr><tr><td class='num'>3</td><td><a class="geo-link" href="../?q=德国">德国</a></td><td class='num'>416</td><td class='num'>417</td><td class='num'>99.8%</td></tr><tr><td class='num'>4</td><td><a class="geo-link" href="../?q=法国">法国</a></td><td class='num'>317</td><td class='num'>329</td><td class='num'>96.4%</td></tr><tr><td class='num'>5</td><td><a class="geo-link" href="../?q=加拿大">加拿大</a></td><td class='num'>256</td><td class='num'>375</td><td class='num'>68.3%</td></tr><tr><td class='num'>6</td><td><a class="geo-link" href="../?q=英国">英国</a></td><td class='num'>221</td><td class='num'>324</td><td class='num'>68.2%</td></tr><tr><td class='num'>7</td><td><a class="geo-link" href="../?q=挪威">挪威</a></td><td class='num'>199</td><td class='num'>202</td><td class='num'>98.5%</td></tr><tr><td class='num'>8</td><td><a class="geo-link" href="../?q=韩国">韩国</a></td><td class='num'>159</td><td class='num'>211</td><td class='num'>75.4%</td></tr><tr><td class='num'>9</td><td><a class="geo-link" href="../?q=瑞典">瑞典</a></td><td class='num'>152</td><td class='num'>152</td><td class='num'>100.0%</td></tr><tr><td class='num'>10</td><td><a class="geo-link" href="../?q=西班牙">西班牙</a></td><td class='num'>138</td><td class='num'>144</td><td class='num'>95.8%</td></tr></tbody>
-</table>
+</table></div>
 <p><a class="geo-link" href="../?q=美国">美国</a>以 3,198 座开放站遥遥领先，是第二名中国内地（1,125 座）的 2.8 倍。但按开放率看，榜单里<a class="geo-link" href="../?q=德国">德国</a>（99.8%）、<a class="geo-link" href="../?q=瑞典">瑞典</a>（100%）、<a class="geo-link" href="../?q=挪威">挪威</a>（98.5%）、<a class="geo-link" href="../?q=西班牙">西班牙</a>（95.8%）、<a class="geo-link" href="../?q=法国">法国</a>（96.4%）明显高于<a class="geo-link" href="../?q=美国">美国</a>（74.5%）——欧洲国家体量小但几乎全开，美国体量大但仍有四分之一站点未开放。</p>
 </section>
 
@@ -209,10 +139,10 @@ html[data-theme="light"] .hint { color:#6b7280; }
 
 <section>
 <h2>五、接口类型：新接口几乎全开，老接口几乎不开</h2>
-<table>
+<div class="table-wrap"><table>
 <thead><tr><th>接口类型</th><th style="text-align:right">总接口数</th><th style="text-align:right">开放接口数</th><th style="text-align:right">开放率</th></tr></thead>
 <tbody><tr><td>NACS</td><td class='num'>42,391</td><td class='num'>40,504</td><td class='num hi'>95.5%</td></tr><tr><td>CCS2</td><td class='num'>31,443</td><td class='num'>27,084</td><td class='num hi'>86.1%</td></tr><tr><td>TPC</td><td class='num'>13,490</td><td class='num'>822</td><td class='num lo'>6.1%</td></tr><tr><td>GB/T</td><td class='num'>13,232</td><td class='num'>5,388</td><td class='num lo'>40.7%</td></tr><tr><td>CCS1</td><td class='num'>6,108</td><td class='num'>6,040</td><td class='num hi'>98.9%</td></tr><tr><td>Type 2</td><td class='num'>2,960</td><td class='num'>2,123</td><td class='num lo'>71.7%</td></tr><tr><td>其他</td><td class='num'>356</td><td class='num'>54</td><td class='num lo'>15.2%</td></tr></tbody>
-</table>
+</table></div>
 <p>接口类型几乎决定了开放率。<strong>CCS1（98.9%）和 NACS（95.5%）开放率接近满值</strong>，这两类是近年新建站点的主流接口；<strong>TPC（特斯拉旧专有接口）开放率仅 6.1%</strong>，全部是历史遗留桩，硬件上不支持非特斯拉车型。<strong>GB/T 国标接口开放率 40.7%</strong>，主要由中国内地市场策略决定。Type 2（欧洲交流标准）开放率 71.7%，处于中间水平。</p>
 <div class="note">口径说明：接口数按"充电枪"统计，一个充电桩可能包含多个接口，因此各类型接口数之和大于充电桩总数。</div>
 </section>
