@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>月度报告归档 | 超充开放追踪</title>
-<meta name="description" content="特斯拉超充站全球追踪的月度报告归档，每月一期，含全球站点数、开放率、区域对比与国家排名。数据来源 supercharge.info，口径与主站一致。">
+<meta name="description" content="特斯拉超充站全球追踪的月度报告归档，每月一期，含全球站点数、开放率、区域对比与国家排名。数据来源 supercharge.info，口径与主报告一致。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tesla.gann.ing/reports/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -31,6 +31,9 @@ h1 { font-size:28px; color:#fff; font-weight:700; margin-bottom:10px; letter-spa
 .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
 .card { display:block; background:#141420; border:1px solid #1e1e30; border-radius:14px;
   overflow:hidden; text-decoration:none; color:inherit; transition:border-color .18s, transform .18s, box-shadow .18s; }
+.card[id] { scroll-margin-top: 120px; }
+.card.disabled { opacity:.58; cursor:default; }
+.card.disabled:hover { border-color:#1e1e30; transform:none; box-shadow:none; }
 .card.linkable:hover { border-color:#2f2f4a; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.35); }
 .chart { padding:18px 20px 16px; background:linear-gradient(180deg,#171728 0%,#141420 100%); }
 .ctitle { font-size:10.5px; color:#6a6a8a; letter-spacing:.5px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
@@ -105,10 +108,10 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
 <nav class="crumb"><a href="../">← 返回主报告</a></nav>
 <div class="page-head">
   <h1>月度报告归档</h1>
-  <p class="sub">每月一期，共 <b>4</b> 期 · 数据来源 supercharge.info · 统计口径与主站一致</p>
+  <p class="sub">每月一期，共 <b>4</b> 期 · 其中 <b>1</b> 期已生成全文 · 数据来源 supercharge.info · 统计口径与主报告一致</p>
 </div>
 <div class="grid">
-  <a class="card linkable" href="202611.html">
+  <a class="card linkable" id="month-202611" href="202611.html">
     <div class="chart">
       <div class="ctitle"><span>区域开放率</span><em>竖线 = 全球 65.5%</em></div>
       <div class="brow">
@@ -137,7 +140,7 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
       <div class="nums"><span class="big">10,879</span><span class="unit">站</span><span class="dot">·</span><span class="cnt">58 国/地区</span><span class="dot">·</span><span class="cnt">全球 65.5%</span></div>
       <div class="foot"><span class="delta flat">+0.0pt 较上月</span><span class="go">查看报告 →</span></div>
     </div>
-  </a><div class="card">
+  </a><div class="card disabled" id="month-202610" aria-disabled="true">
     <div class="chart">
       <div class="ctitle"><span>区域开放率</span><em>竖线 = 全球 65.5%</em></div>
       <div class="brow">
@@ -164,9 +167,9 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
     <div class="body">
       <div class="head"><h2>2026年10月</h2><span class="tag">仅摘要</span></div>
       <div class="nums"><span class="big">10,873</span><span class="unit">站</span><span class="dot">·</span><span class="cnt">56 国/地区</span><span class="dot">·</span><span class="cnt">全球 65.5%</span></div>
-      <div class="foot"><span class="delta up">+1.5pt 较上月</span><span class="go disabled">博文待补</span></div>
+      <div class="foot"><span class="delta up">+1.5pt 较上月</span><span class="go disabled" title="报告正文尚未生成">未生成</span></div>
     </div>
-  </div><div class="card">
+  </div><div class="card disabled" id="month-202609" aria-disabled="true">
     <div class="chart">
       <div class="ctitle"><span>区域开放率</span><em>竖线 = 全球 64.0%</em></div>
       <div class="brow">
@@ -193,9 +196,9 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
     <div class="body">
       <div class="head"><h2>2026年9月</h2><span class="tag">仅摘要</span></div>
       <div class="nums"><span class="big">10,521</span><span class="unit">站</span><span class="dot">·</span><span class="cnt">55 国/地区</span><span class="dot">·</span><span class="cnt">全球 64.0%</span></div>
-      <div class="foot"><span class="delta up">+0.5pt 较上月</span><span class="go disabled">博文待补</span></div>
+      <div class="foot"><span class="delta up">+0.5pt 较上月</span><span class="go disabled" title="报告正文尚未生成">未生成</span></div>
     </div>
-  </div><div class="card">
+  </div><div class="card disabled" id="month-202608" aria-disabled="true">
     <div class="chart">
       <div class="ctitle"><span>区域开放率</span><em>竖线 = 全球 63.5%</em></div>
       <div class="brow">
@@ -222,11 +225,11 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
     <div class="body">
       <div class="head"><h2>2026年8月</h2><span class="tag">仅摘要</span></div>
       <div class="nums"><span class="big">10,421</span><span class="unit">站</span><span class="dot">·</span><span class="cnt">55 国/地区</span><span class="dot">·</span><span class="cnt">全球 63.5%</span></div>
-      <div class="foot"><span class="delta flat">首期归档</span><span class="go disabled">博文待补</span></div>
+      <div class="foot"><span class="delta flat">首期归档</span><span class="go disabled" title="报告正文尚未生成">未生成</span></div>
     </div>
   </div>
 </div>
-<footer>tesla.gann.ing · 数据每月更新 · <a href="../">查看最新交互式报告</a></footer>
+<footer>tesla.gann.ing · 数据每月更新 · <a href="../">主报告</a></footer>
 </div>
 </div>
 <script src="../site-header.js"></script>
