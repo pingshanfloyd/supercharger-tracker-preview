@@ -643,6 +643,19 @@ body {
         background: var(--sh-accent2);
         box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
     }
+    .site-header .date-chip .live-label {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: var(--sh-accent2);
+    }
+    .site-header .date-chip .chip-sep {
+        width: 1px;
+        height: 10px;
+        background: rgba(106, 169, 255, 0.28);
+        flex: 0 0 auto;
+    }
     .site-header .nav {
         margin-left: auto;
         display: flex;
@@ -1017,7 +1030,7 @@ function renderMain() {
                         <span>超充<span class="grad">开放</span>追踪</span>
                     </a>
                 </h1>
-                <span class="date-chip"><span class="dot"></span>${D.reportDate}</span>
+                <span class="date-chip"><span class="dot"></span><span class="live-label">LIVE DATA</span><span class="chip-sep" aria-hidden="true"></span>${D.reportDate}</span>
                 <nav class="nav" aria-label="主导航">
                     <a class="nav-link" href="reports/">报告</a>
                     <a class="nav-link" href="map.html">地图</a>

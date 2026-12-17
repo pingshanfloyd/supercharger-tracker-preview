@@ -4,32 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>图表 | 超充开放追踪</title>
-<meta name="description" content="特斯拉超充站月度数据图表页面，开发中。">
+<meta name="description" content="特斯拉超充桩全球月度趋势与国家/地区指标排名图表。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="site-header.css">
 <link rel="stylesheet" href="subpage.css">
 <link rel="stylesheet" href="site-footer.css">
+<link rel="stylesheet" href="charts.css">
 </head>
 <body data-page="charts" data-root="./">
 <div class="site-shell">
     <div id="siteHeaderMount"></div>
-    <main class="site-content">
+    <main class="charts-wrap">
         <div class="page-head">
             <h1>图表</h1>
-            <p class="sub">站点数、充电桩数与开放率的月度趋势</p>
+            <p class="sub">全球月度趋势与国家/地区指标排名</p>
         </div>
-        <section class="placeholder-card">
-            <div class="placeholder-icon" aria-hidden="true">📊</div>
-            <h2>开发中</h2>
-            <p>图表页面正在开发中。</p>
-            <p class="muted">后续会在这里展示全球及区域的月度趋势图，支持站点数、充电桩数、开放率等指标切换。</p>
-            <a class="back-link" href="./">← 返回主页</a>
+
+        <div class="charts-meta" aria-label="数据时间">
+            <span class="meta-chip">数据截至 <b id="periodLabel">—</b></span>
+            <span class="meta-chip">公共直流桩分母更新 <b id="dcUpdated">—</b></span>
+        </div>
+
+        <section class="chart-card" id="trendCard">
+            <div class="chart-head">
+                <div>
+                    <h2>全球超充桩与开放趋势</h2>
+                    <p class="chart-sub">特斯拉超充桩总数、开放桩数量与开放率</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="trendPng">导出 PNG</button>
+                    <button type="button" class="chart-btn" id="trendCsv">导出 CSV</button>
+                </div>
+            </div>
+            <div class="chart-legend" id="trendLegend" aria-label="图例"></div>
+            <div class="chart-stage" id="trendStage">
+                <svg id="trendChart" role="img" aria-label="全球超充桩总数、开放桩数量与开放率月度趋势折线图"></svg>
+                <div class="chart-tooltip" id="trendTooltip" hidden></div>
+                <div class="chart-loading" id="trendLoading">加载图表数据…</div>
+                <div class="chart-error" id="trendError" hidden></div>
+            </div>
+            <div class="chart-foot" id="trendFoot"></div>
         </section>
+
+        <section class="chart-card" id="rankCard">
+            <div class="chart-head">
+                <div>
+                    <h2>国家/地区指标排名</h2>
+                    <p class="chart-sub" id="rankSub">按桩开放率从高到低排序</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="rankPng">导出 PNG</button>
+                    <button type="button" class="chart-btn" id="rankCsv">导出 CSV</button>
+                </div>
+            </div>
+
+            <div class="rank-toolbar">
+                <div class="metric-tabs" id="rankMetrics" role="tablist" aria-label="排名指标">
+                    <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">超充桩总数</button>
+                    <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">开放桩数量</button>
+                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">桩开放率</button>
+                    <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">占公共直流桩</button>
+                </div>
+                <div class="rank-filters">
+                    <select id="rankMarket" class="chart-select" aria-label="按市场筛选">
+                        <option value="all">全部市场</option>
+                    </select>
+                    <input id="rankSearch" class="chart-input" type="search" placeholder="搜索国家/地区…" aria-label="搜索国家或地区" autocomplete="off">
+                    <select id="rankTopN" class="chart-select" aria-label="显示数量">
+                        <option value="10">Top 10</option>
+                        <option value="20" selected>Top 20</option>
+                        <option value="all">全部</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-legend" id="rankLegend"></div>
+            <div class="chart-stage rank-stage" id="rankStage">
+                <svg id="rankChart" role="img" aria-label="国家/地区指标排名横向条形图"></svg>
+                <div class="chart-tooltip" id="rankTooltip" hidden></div>
+            </div>
+            <div class="chart-foot" id="rankFoot"></div>
+        </section>
+
         <div id="siteFooterMount"></div>
     </main>
 </div>
+<script src="vendor/d3.min.js"></script>
 <script src="site-header.js"></script>
 <script src="site-footer.js"></script>
+<script src="charts.js"></script>
 </body>
 </html>

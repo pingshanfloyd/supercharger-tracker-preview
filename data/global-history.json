@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-17",
+  "source": "monthly supercharger_all_sites snapshots",
+  "months": [
+    {
+      "period": "2026-09",
+      "label": "2026年9月",
+      "totalStalls": 98126,
+      "openStalls": 71188,
+      "openRatePct": 72.55
+    },
+    {
+      "period": "2026-10",
+      "label": "2026年10月",
+      "totalStalls": 100621,
+      "openStalls": 73732,
+      "openRatePct": 73.28
+    },
+    {
+      "period": "2026-11",
+      "label": "2026年11月",
+      "totalStalls": 100700,
+      "openStalls": 73828,
+      "openRatePct": 73.31
+    },
+    {
+      "period": "2026-12",
+      "label": "2026年12月",
+      "totalStalls": 101249,
+      "openStalls": 74459,
+      "openRatePct": 73.54
+    }
+  ]
+}

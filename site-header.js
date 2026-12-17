@@ -57,7 +57,7 @@
                         <span>超充<span class="grad">开放</span>追踪</span>
                     </a>
                 </h1>
-                <span class="date-chip"><span class="dot"></span>${D.reportDate}</span>
+                <span class="date-chip"><span class="dot"></span><span class="live-label">LIVE DATA</span><span class="chip-sep" aria-hidden="true"></span>${D.reportDate}</span>
                 <nav class="nav" aria-label="主导航">${navHtml}</nav>
                 <div class="search-wrap">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

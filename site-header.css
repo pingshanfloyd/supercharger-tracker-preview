@@ -111,6 +111,19 @@
         background: var(--sh-accent2);
         box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
     }
+    .site-header .date-chip .live-label {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: var(--sh-accent2);
+    }
+    .site-header .date-chip .chip-sep {
+        width: 1px;
+        height: 10px;
+        background: rgba(106, 169, 255, 0.28);
+        flex: 0 0 auto;
+    }
     .site-header .nav {
         margin-left: auto;
         display: flex;
