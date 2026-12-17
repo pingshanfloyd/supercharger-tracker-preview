@@ -977,9 +977,11 @@ body {
         .site-header .lang-btn { min-width: 32px; padding: 0 6px; font-size: 10.5px; }
     }
     </style>
+<link rel="stylesheet" href="site-footer.css">
 </head>
-<body>
+<body data-page="home" data-root="./">
 <div class="container" id="app"></div>
+<div id="siteFooterMount"></div>
 <noscript><p>截至2026年11月，全球共有10879座第三方开放超充站，覆盖58个国家/地区。数据来源：supercharge.info</p></noscript>
 <script src="public-dc.js"></script>
 <script>
@@ -1204,14 +1206,6 @@ function renderMain() {
         });
         html += `</ul></div>`;
     }
-    html += `<div class="footer">
-        <div class="footer-legal">
-            <p><strong>独立声明：</strong>tesla.gann.ing 是独立的第三方数据追踪项目，与 Tesla, Inc.（特斯拉公司）及其关联公司不存在任何隶属、授权、认可或赞助关系。“Tesla”“特斯拉”“Supercharger”及相关标识为其各自权利人所有的商标，本站仅为客观说明数据对象而使用。</p>
-            <p><strong>数据与免责：</strong>数据来源于 <a href="https://supercharge.info/service/supercharge/allSites" target="_blank" rel="noopener">supercharge.info</a>（第三方公开数据），每月更新，按“现状”提供，不保证完整性、实时性或准确性，充电信息请以 Tesla 官方为准；内容仅供信息参考，不构成出行、投资或任何商业决策建议。</p>
-            <p><strong>隐私：</strong>本站为纯展示型网站，不要求注册、不收集个人身份信息，仅使用无 cookie 的匿名访问统计。</p>
-        </div>
-        <div class="footer-base"><a href="https://tesla.gann.ing">tesla.gann.ing</a> · 数据来源 supercharge.info · 每月更新</div>
-    </div>`;
     html += `<dialog class="module-dialog" id="moduleDialog" aria-labelledby="dialogTitle">
         <div class="dialog-head">
             <h2 id="dialogTitle">报告</h2>
@@ -1457,5 +1451,6 @@ renderMain();
     }
 })();
 </script>
+<script src="site-footer.js"></script>
 </body>
 </html>
