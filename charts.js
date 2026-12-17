@@ -238,7 +238,7 @@
         $('#countryPng').addEventListener('click', () => exportCountryPng());
         $('#countryCsv').addEventListener('click', () => exportCountryCsv());
 
-        const countrySearch = $('#countrySearch');
+        const countrySearch = $('#countryPickSearch');
         const countryDropdown = $('#countryDropdown');
         countrySearch.addEventListener('focus', () => {
             renderCountryDropdown();
