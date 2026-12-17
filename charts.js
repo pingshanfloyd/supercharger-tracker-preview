@@ -440,7 +440,7 @@
             `${state.search ? ` · 搜索“${state.search}”` : ''}` +
             ` · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`;
         $('#rankLegend').innerHTML = `<span class="legend-note">${metric.desc}${metric.type === 'pct' ? '（单位：%）' : '（单位：桩）'}</span>`;
-        $('#rankFoot').textContent = `数据截至 ${state.report.label} · 悬停条形查看四项指标与公共直流桩分母`;
+        $('#rankFoot').textContent = `数据截至 ${state.report.label} · 悬停条形查看四项指标与公共直流桩数量`;
 
         const width = Math.max(320, stage.clientWidth || 760);
         const compact = width < 620;
@@ -567,8 +567,8 @@
             `<div class="tt-title"><span>#${r.rank} ${r.name}</span><span class="tt-tag">${r.marketLabel}</span></div>` +
             metricRows +
             `<div class="tt-sep"></div>` +
-            `<div class="tt-row"><span class="tt-label">公共直流桩分母</span><span class="tt-val">${denominator}</span></div>` +
-            `<div class="tt-row"><span class="tt-label">分母更新</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
+            `<div class="tt-row"><span class="tt-label">公共直流桩数量</span><span class="tt-val">${denominator}</span></div>` +
+            `<div class="tt-row"><span class="tt-label">数量更新</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
             `<div class="tt-row"><span class="tt-label">数据质量</span><span class="tt-val">${quality}</span></div>`;
         tip.hidden = false;
 

@@ -1206,7 +1206,7 @@ function renderMain() {
                 html += `<div class="dc-meta">数据来源：<a href="${dcInfo.url}" target="_blank" rel="noopener">${dcInfo.source}</a> <span class="dc-badge ${dcInfo.quality||''}">${qlabel}</span> ｜ 数据截至：${dcInfo.asOf}</div>`;
                 html += `<div class="dc-note">“${dcInfo.note||''}”</div></div>`;
             } else {
-                html += `<div class="dsec dc-sec"><div class="dsec-hd">当地公共直流充电桩数量</div><div class="dc-meta">暂无分母数据</div></div>`;
+                html += `<div class="dsec dc-sec"><div class="dsec-hd">当地公共直流充电桩数量</div><div class="dc-meta">暂无数据</div></div>`;
             }
             html += `</div></td></tr>`;
         });
@@ -1278,7 +1278,7 @@ const MODULE_CONTENT = {
     },
     info: {
         title: '统计口径说明',
-        body: '<ul><li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点。</li><li>开放站点 = 上述站点中 otherEVs=True 的站点。</li><li>站点开放率 = 开放站点 / 全部站点。</li><li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩。</li><li>开放桩占公共直流桩比例 = 开放充电桩 / 当地公共直流充电桩数量（分母含特斯拉）。</li></ul>'
+        body: '<ul><li>全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点。</li><li>开放站点 = 上述站点中 otherEVs=True 的站点。</li><li>站点开放率 = 开放站点 / 全部站点。</li><li>桩开放率 = 开放充电桩 / 特斯拉全部充电桩。</li><li>开放桩占公共直流桩比例 = 开放充电桩 / 当地公共直流充电桩数量（含特斯拉）。</li></ul>'
     }
 };
 

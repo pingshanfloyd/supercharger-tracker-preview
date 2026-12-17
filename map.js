@@ -705,7 +705,7 @@
             ctx.fillStyle = faint;
             ctx.font = '500 16px ' + FONT;
             ctx.textAlign = 'right';
-            ctx.fillText('数据截至 ' + reportLabel + ' · 公共直流桩分母更新 ' + dcUpdated, W - 64, legendY + 10);
+            ctx.fillText('数据截至 ' + reportLabel + ' · 公共直流桩数量更新 ' + dcUpdated, W - 64, legendY + 10);
 
             ctx.textAlign = 'left';
             ctx.fillText(def.type === 'count' ? '对数色阶' : '线性色阶', 64, H - 40);
