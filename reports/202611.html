@@ -59,7 +59,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "主报告", "item": "https://tesla.gann.ing/"},
+        {"@type": "ListItem", "position": 1, "name": "主页", "item": "https://tesla.gann.ing/"},
         {"@type": "ListItem", "position": 2, "name": "月度报告", "item": "https://tesla.gann.ing/reports/"},
         {"@type": "ListItem", "position": 3, "name": "2026年11月"}
       ]
@@ -69,13 +69,14 @@
 </script>
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="../site-header.css">
+<link rel="stylesheet" href="../site-footer.css">
 </head>
 <body data-page="reports" data-root="../">
 <div class="site-shell">
 <div id="siteHeaderMount"></div>
 <div class="wrap">
 
-<nav class="crumb"><a href="../">主报告</a> › <a href="./">月度报告</a> › 2026年11月</nav>
+<nav class="crumb"><a href="../">主页</a> › <a href="./">月度报告</a> › 2026年11月</nav>
 
 <article>
 <header class="report-hero">
@@ -83,8 +84,6 @@
 <h1>2026年11月特斯拉超充站开放报告：10,879 座站中 65.5% 向第三方开放</h1>
 <div class="meta-chips">
   <span class="meta-chip">数据截至 2026-11-02</span>
-  <span class="meta-chip">来源 supercharge.info</span>
-  <span class="meta-chip">口径 otherEVs 标记</span>
 </div>
 <p class="lede">截至 2026 年 11 月，全球 <strong>58 个国家/地区</strong>共有 <strong>10,879 座</strong>特斯拉超充站，其中 <strong>7,131 座</strong>已向非特斯拉车型开放，站点开放率 <strong>65.5%</strong>，与上月持平。按充电桩计算，开放率更高达 <strong>73.3%</strong>——开放站点的平均规模明显大于未开放站点。区域分化进一步固化：欧洲开放率 91.2%，亚太仅 40.2%，中东及非洲 5 个国家的全部站点均未开放。</p>
 </header>
@@ -114,7 +113,7 @@
 
 <section>
 <h2>三、国家排名：开放站点数 TOP 10</h2>
-<p class="hint">点击国家/地区名，可跳到主报告并自动筛选对应明细。</p>
+<p class="hint">点击国家/地区名，可跳到主页并自动筛选对应明细。</p>
 <div class="table-wrap"><table>
 <thead><tr><th style="text-align:right">#</th><th>国家/地区</th><th style="text-align:right">开放站点</th><th style="text-align:right">总站点</th><th style="text-align:right">开放率</th></tr></thead>
 <tbody><tr><td class='num'>1</td><td><a class="geo-link" href="../?q=美国">美国</a></td><td class='num'>3,198</td><td class='num'>4,290</td><td class='num'>74.5%</td></tr><tr><td class='num'>2</td><td><a class="geo-link" href="../?q=中国内地">中国内地</a></td><td class='num'>1,125</td><td class='num'>2,728</td><td class='num'>41.2%</td></tr><tr><td class='num'>3</td><td><a class="geo-link" href="../?q=德国">德国</a></td><td class='num'>416</td><td class='num'>417</td><td class='num'>99.8%</td></tr><tr><td class='num'>4</td><td><a class="geo-link" href="../?q=法国">法国</a></td><td class='num'>317</td><td class='num'>329</td><td class='num'>96.4%</td></tr><tr><td class='num'>5</td><td><a class="geo-link" href="../?q=加拿大">加拿大</a></td><td class='num'>256</td><td class='num'>375</td><td class='num'>68.3%</td></tr><tr><td class='num'>6</td><td><a class="geo-link" href="../?q=英国">英国</a></td><td class='num'>221</td><td class='num'>324</td><td class='num'>68.2%</td></tr><tr><td class='num'>7</td><td><a class="geo-link" href="../?q=挪威">挪威</a></td><td class='num'>199</td><td class='num'>202</td><td class='num'>98.5%</td></tr><tr><td class='num'>8</td><td><a class="geo-link" href="../?q=韩国">韩国</a></td><td class='num'>159</td><td class='num'>211</td><td class='num'>75.4%</td></tr><tr><td class='num'>9</td><td><a class="geo-link" href="../?q=瑞典">瑞典</a></td><td class='num'>152</td><td class='num'>152</td><td class='num'>100.0%</td></tr><tr><td class='num'>10</td><td><a class="geo-link" href="../?q=西班牙">西班牙</a></td><td class='num'>138</td><td class='num'>144</td><td class='num'>95.8%</td></tr></tbody>
@@ -154,30 +153,18 @@
 <p>剔除新增地区后的 1,154 座下降，具体来自哪些国家，现有统计未提供分国家环比明细，无法拆分。</p>
 </section>
 
-<section>
-<h2>七、数据说明与统计口径</h2>
-<p><strong>数据来源：</strong>supercharge.info 公开数据库，抓取时间 2026-11-02。该数据库通过社区众包维护，站点状态更新存在滞后，实际开放情况可能领先于统计。</p>
-<p><strong>统计口径：</strong></p>
-<p>· <strong>总站点</strong> = Status 为 Open / Expanding / Construction / Permit / Plan 的全部站点<br>
-· <strong>开放站点</strong> = 上述站点中 otherEVs 标记为 True 的站点<br>
-· <strong>站点开放率</strong> = 开放站点 ÷ 总站点<br>
-· <strong>桩开放率</strong> = 开放站点的充电桩数 ÷ 全部站点充电桩数</p>
-<p><strong>已知局限：</strong>otherEVs 标记反映的是站点是否允许非特斯拉车辆充电，不区分是否免费、是否需要 App 适配或是否有功率限制。部分站点虽标记开放，实际使用可能受当地运营商限制。</p>
-<p>完整交互式数据（含按国家、按代际、按接口类型的明细）见<a class="geo-link" href="../">主报告</a>。</p>
-</section>
 </article>
 
-<footer>
 <nav class="pager" aria-label="报告期次导航">
   <a href="./#month-202610" title="2026年10月报告正文尚未生成，跳到归档摘要">← 上一期：2026年10月（摘要）</a>
   <a href="./">月度报告归档</a>
   <span class="disabled" aria-disabled="true">下一期：待更新</span>
 </nav>
-<div class="foot">数据来源 <a href="https://supercharge.info">supercharge.info</a> · 每月更新 · <a href="../">主报告</a></div>
-</footer>
+<div id="siteFooterMount"></div>
 
 </div>
 </div>
 <script src="../site-header.js"></script>
+<script src="../site-footer.js"></script>
 </body>
 </html>
