@@ -39,6 +39,39 @@
         }
     };
 
+    const MAX_COUNTRIES = 6;
+
+    const COUNTRY_METRICS = {
+        totalStalls: {
+            label: '超充桩总数',
+            type: 'count',
+            svg: '#countryTotalChart',
+            stage: '#countryTotalStage',
+            tip: '#countryTotalTooltip'
+        },
+        openStalls: {
+            label: '开放桩数量',
+            type: 'count',
+            svg: '#countryOpenChart',
+            stage: '#countryOpenStage',
+            tip: '#countryOpenTooltip'
+        },
+        stallOpenPct: {
+            label: '桩开放率',
+            type: 'pct',
+            svg: '#countryRateChart',
+            stage: '#countryRateStage',
+            tip: '#countryRateTooltip'
+        },
+        publicDcSharePct: {
+            label: '开放桩占公共直流桩比例',
+            type: 'pct',
+            svg: '#countryShareChart',
+            stage: '#countryShareStage',
+            tip: '#countryShareTooltip'
+        }
+    };
+
     const state = {
         history: null,
         report: null,
@@ -52,7 +85,15 @@
         search: '',
         topN: '20',
         trendHidden: new Set(),
-        colors: null
+        colors: null,
+        countryHistory: null,
+        countryList: [],
+        countryMonths: [],
+        countrySelected: [],
+        countrySlots: {},
+        countryHidden: new Set(),
+        countrySearch: '',
+        countryNoticeTimer: null
     };
 
     function isLight() {
@@ -73,7 +114,8 @@
             barHigh: cssVar('--chart-bar-high', '#6aa9ff'),
             grid: cssVar('--chart-grid', 'rgba(255,255,255,.075)'),
             axis: cssVar('--chart-axis', '#8a8aa8'),
-            text: cssVar('--chart-text', '#c8d4ea')
+            text: cssVar('--chart-text', '#c8d4ea'),
+            series: [1, 2, 3, 4, 5, 6].map((n) => cssVar(`--chart-series-${n}`, '#6aa9ff'))
         };
     }
 
@@ -193,6 +235,57 @@
         $('#trendCsv').addEventListener('click', () => exportTrendCsv());
         $('#rankPng').addEventListener('click', () => exportRankPng());
         $('#rankCsv').addEventListener('click', () => exportRankCsv());
+        $('#countryPng').addEventListener('click', () => exportCountryPng());
+        $('#countryCsv').addEventListener('click', () => exportCountryCsv());
+
+        const countrySearch = $('#countrySearch');
+        const countryDropdown = $('#countryDropdown');
+        countrySearch.addEventListener('focus', () => {
+            renderCountryDropdown();
+            countryDropdown.hidden = false;
+        });
+        countrySearch.addEventListener('input', (event) => {
+            state.countrySearch = event.target.value.trim();
+            renderCountryDropdown();
+            countryDropdown.hidden = false;
+        });
+        countrySearch.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                countryDropdown.hidden = true;
+                countrySearch.blur();
+            }
+        });
+        countryDropdown.addEventListener('click', (event) => {
+            const opt = event.target.closest('.country-option');
+            if (!opt) return;
+            toggleCountry(opt.dataset.iso);
+        });
+        document.addEventListener('mousedown', (event) => {
+            if (!event.target.closest('#countryPicker')) countryDropdown.hidden = true;
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !countryDropdown.hidden) countryDropdown.hidden = true;
+        });
+        $('#countrySelected').addEventListener('click', (event) => {
+            const btn = event.target.closest('.chip-remove');
+            if (!btn) return;
+            toggleCountry(btn.dataset.iso, true);
+        });
+        $('#countryLegend').addEventListener('click', (event) => {
+            const btn = event.target.closest('.legend-item');
+            if (!btn) return;
+            const iso = btn.dataset.iso;
+            if (state.countryHidden.has(iso)) state.countryHidden.delete(iso);
+            else state.countryHidden.add(iso);
+            renderCountry();
+        });
+        $('#countryClear').addEventListener('click', () => {
+            state.countrySelected = [];
+            state.countryHidden.clear();
+            assignCountrySlots();
+            renderCountry();
+            renderCountryDropdown();
+        });
 
         const themeObserver = new MutationObserver(() => {
             state.colors = getColors();
@@ -211,6 +304,7 @@
         state.colors = getColors();
         renderTrend();
         renderRank();
+        renderCountry();
     }
 
     function renderTrend() {
@@ -584,6 +678,385 @@
         tip.style.top = `${top}px`;
     }
 
+    /* ---------- 国家/地区历史 ---------- */
+
+    function monthLabel(period) {
+        if (!period) return '—';
+        const parts = String(period).split('-');
+        return `${parts[0]}年${Number(parts[1])}月`;
+    }
+
+    function initCountryHistory(data) {
+        if (!data || !data.countries) {
+            state.countryHistory = null;
+            state.countryList = [];
+            state.countryMonths = [];
+            return;
+        }
+        const period = (state.report && state.report.period) || '';
+        state.countryHistory = data;
+        state.countryMonths = (data.months || [])
+            .filter((m) => !period || m <= period)
+            .sort((a, b) => a.localeCompare(b));
+
+        const marketOrder = ((state.meta && state.meta.markets) || []).map((m) => m.id);
+        const list = Object.values(data.countries).map((c) => ({
+            iso2: c.iso2,
+            name: c.name || c.nameEn || c.iso2,
+            nameEn: c.nameEn || '',
+            market: c.market || '',
+            marketLabel: state.marketLabels[c.market] || c.market || '其他'
+        }));
+        list.sort((a, b) => {
+            const ia = marketOrder.indexOf(a.market);
+            const ib = marketOrder.indexOf(b.market);
+            const sa = ia < 0 ? 99 : ia;
+            const sb = ib < 0 ? 99 : ib;
+            if (sa !== sb) return sa - sb;
+            return a.name.localeCompare(b.name, 'zh-CN');
+        });
+        state.countryList = list;
+        if (!state.countrySelected.length && list.some((c) => c.iso2 === 'US')) {
+            state.countrySelected = ['US'];
+        }
+        assignCountrySlots();
+    }
+
+    function assignCountrySlots() {
+        const next = {};
+        state.countrySelected.forEach((iso) => {
+            next[iso] = state.countrySlots[iso] !== undefined ? state.countrySlots[iso] : -1;
+        });
+        const used = new Set(Object.values(next).filter((s) => s >= 0));
+        Object.keys(next).forEach((iso) => {
+            if (next[iso] >= 0) return;
+            let slot = 0;
+            for (let i = 0; i < 6; i++) {
+                if (!used.has(i)) { slot = i; used.add(i); break; }
+            }
+            next[iso] = slot;
+        });
+        state.countrySlots = next;
+    }
+
+    function countryColor(iso) {
+        const slot = state.countrySlots[iso] === undefined ? 0 : state.countrySlots[iso];
+        return state.colors.series[slot % state.colors.series.length];
+    }
+
+    function showCountryNotice(msg) {
+        const el = $('#countryNotice');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(state.countryNoticeTimer);
+        state.countryNoticeTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function toggleCountry(iso, forceRemove) {
+        const idx = state.countrySelected.indexOf(iso);
+        if (idx >= 0) {
+            state.countrySelected.splice(idx, 1);
+            state.countryHidden.delete(iso);
+        } else {
+            if (forceRemove) return;
+            if (state.countrySelected.length >= MAX_COUNTRIES) {
+                showCountryNotice(`最多同时选择 ${MAX_COUNTRIES} 个国家/地区`);
+                return;
+            }
+            state.countrySelected.push(iso);
+            state.countryHidden.delete(iso);
+        }
+        assignCountrySlots();
+        renderCountry();
+        renderCountryDropdown();
+    }
+
+    function renderCountryChips() {
+        const box = $('#countrySelected');
+        const countries = state.countryHistory ? state.countryHistory.countries : {};
+        if (!state.countrySelected.length) {
+            box.innerHTML = '<span class="country-empty-option" style="padding:0;text-align:left">未选择国家/地区</span>';
+            return;
+        }
+        box.innerHTML = state.countrySelected.map((iso) => {
+            const c = countries[iso] || { name: iso };
+            const name = c.name || iso;
+            return `<span class="country-chip"><span class="chip-dot" style="background:${countryColor(iso)}"></span>${name}` +
+                `<button type="button" class="chip-remove" data-iso="${iso}" aria-label="移除 ${name}">×</button></span>`;
+        }).join('');
+    }
+
+    function renderCountryLegend() {
+        const legend = $('#countryLegend');
+        const countries = state.countryHistory ? state.countryHistory.countries : {};
+        legend.innerHTML = state.countrySelected.filter((iso) => countries[iso]).map((iso) => {
+            const c = countries[iso];
+            const hidden = state.countryHidden.has(iso);
+            return `<button type="button" class="legend-item" data-iso="${iso}" aria-pressed="${hidden ? 'false' : 'true'}"` +
+                `${hidden ? ' style="opacity:.45"' : ''}>` +
+                `<span class="chip-dot" style="background:${countryColor(iso)}"></span>${c.name || iso}</button>`;
+        }).join('');
+    }
+
+    function renderCountryDropdown() {
+        const dropdown = $('#countryDropdown');
+        if (!state.countryList.length) {
+            dropdown.innerHTML = '<div class="country-empty-option">暂无国家/地区数据</div>';
+            return;
+        }
+        const q = state.countrySearch.trim().toLowerCase();
+        const list = state.countryList.filter((c) => {
+            if (!q) return true;
+            return c.name.toLowerCase().includes(q) ||
+                (c.nameEn || '').toLowerCase().includes(q) ||
+                c.iso2.toLowerCase().includes(q);
+        });
+        if (!list.length) {
+            dropdown.innerHTML = '<div class="country-empty-option">没有匹配的国家/地区</div>';
+            return;
+        }
+        const groups = [];
+        const map = new Map();
+        list.forEach((c) => {
+            const key = c.marketLabel || '其他';
+            if (!map.has(key)) {
+                const g = { label: key, items: [] };
+                map.set(key, g);
+                groups.push(g);
+            }
+            map.get(key).items.push(c);
+        });
+        dropdown.innerHTML = groups.map((g) => (
+            `<div class="country-group-label">${g.label}</div>` +
+            g.items.map((c) => {
+                const on = state.countrySelected.includes(c.iso2);
+                const sub = c.nameEn ? `${c.iso2} · ${c.nameEn}` : c.iso2;
+                return `<button type="button" class="country-option" data-iso="${c.iso2}" role="option" aria-selected="${on}">` +
+                    `<span class="country-check">${on ? '✓' : ''}</span>` +
+                    `<span class="country-option-name">${c.name}</span>` +
+                    `<span class="country-option-en">${sub}</span></button>`;
+            }).join('')
+        )).join('');
+    }
+
+    function renderCountryFoot() {
+        const countries = state.countryHistory.countries;
+        const missing = state.countrySelected.filter((iso) => {
+            const h = (countries[iso] && countries[iso].history) || {};
+            return !state.countryMonths.some((m) => toNum(h[m] && h[m].totalStalls) !== null);
+        }).map((iso) => (countries[iso] && countries[iso].name) || iso);
+        let text = `数据截至 ${state.report.label} · 共 ${state.countryMonths.length} 个月 · 缺失月份断线不补值`;
+        if (missing.length) text += ` · ${missing.join('、')} 暂无历史数据`;
+        $('#countryFoot').textContent = text;
+    }
+
+    function showCountryTooltip(event, stage, tip, idx, series, metricType) {
+        const month = state.countryMonths[idx];
+        const rows = series.map((s) => {
+            const v = s.values[idx];
+            const text = v === null || v === undefined ? '—' : (metricType === 'pct' ? fmtPct(v) : fmtInt(v));
+            return `<div class="tt-row"><span class="tt-label"><span class="chip-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${s.color}"></span>${s.name}</span>` +
+                `<span class="tt-val">${text}</span></div>`;
+        }).join('');
+        tip.innerHTML = `<div class="tt-title"><span>${monthLabel(month)}</span></div>` + rows;
+        tip.hidden = false;
+
+        const [px, py] = d3.pointer(event, stage);
+        const tw = tip.offsetWidth;
+        const th = tip.offsetHeight;
+        let left = px + 16;
+        let top = py - th / 2;
+        if (left + tw > stage.clientWidth - 8) left = px - tw - 16;
+        left = Math.max(8, Math.min(left, stage.clientWidth - tw - 8));
+        top = Math.max(8, Math.min(top, stage.clientHeight - th - 8));
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+    }
+
+    function renderCountryMetric(key) {
+        const meta = COUNTRY_METRICS[key];
+        const svg = d3.select(meta.svg);
+        const stage = $(meta.stage);
+        const tip = $(meta.tip);
+        const colors = state.colors;
+        const months = state.countryMonths;
+        const width = Math.max(240, stage.clientWidth || 420);
+        const compact = width < 420;
+        const height = compact ? 190 : 230;
+        const margin = {
+            top: 12,
+            right: 14,
+            bottom: 28,
+            left: meta.type === 'pct' ? (compact ? 38 : 44) : (compact ? 44 : 54)
+        };
+        const innerW = Math.max(60, width - margin.left - margin.right);
+        const innerH = height - margin.top - margin.bottom;
+
+        svg.attr('viewBox', `0 0 ${width} ${height}`)
+            .attr('width', width)
+            .attr('height', height)
+            .attr('font-family', FONT);
+        svg.selectAll('*').remove();
+        tip.hidden = true;
+
+        const x = d3.scalePoint()
+            .domain(months)
+            .range([margin.left, width - margin.right])
+            .padding(0.35);
+
+        const countries = state.countryHistory.countries;
+        const selected = state.countrySelected.filter((iso) => countries[iso]);
+        const visible = selected.filter((iso) => !state.countryHidden.has(iso));
+        const series = visible.map((iso) => {
+            const c = countries[iso];
+            const hist = c.history || {};
+            return {
+                iso,
+                name: c.name || iso,
+                color: countryColor(iso),
+                values: months.map((m) => toNum(hist[m] && hist[m][key]))
+            };
+        });
+        const allValues = series.flatMap((s) => s.values).filter((v) => v !== null);
+
+        if (!series.length || !allValues.length) {
+            svg.append('text')
+                .attr('x', width / 2).attr('y', height / 2)
+                .attr('text-anchor', 'middle')
+                .attr('fill', colors.axis)
+                .attr('font-size', 12)
+                .text(selected.length ? '暂无该指标历史数据' : '请选择国家/地区');
+            return;
+        }
+
+        let y;
+        if (meta.type === 'pct') {
+            y = d3.scaleLinear().domain([0, 100]).range([height - margin.bottom, margin.top]);
+        } else {
+            const max = d3.max(allValues) || 1;
+            y = d3.scaleLinear().domain([0, max * 1.08]).range([height - margin.bottom, margin.top]).nice(4);
+        }
+
+        y.ticks(4).forEach((tick) => {
+            svg.append('line')
+                .attr('x1', margin.left).attr('x2', width - margin.right)
+                .attr('y1', y(tick)).attr('y2', y(tick))
+                .attr('stroke', colors.grid)
+                .attr('stroke-width', 1);
+        });
+
+        const step = Math.max(1, Math.ceil(months.length / (compact ? 4 : 6)));
+        const tickSet = new Set();
+        months.forEach((m, i) => {
+            if (i % step === 0 || i === months.length - 1) tickSet.add(m);
+        });
+        const tickValues = months.filter((m) => tickSet.has(m));
+        const xAxis = d3.axisBottom(x).tickValues(tickValues).tickSizeOuter(0).tickFormat((p) => `${Number(p.slice(5))}月`);
+        const yAxis = d3.axisLeft(y).ticks(4).tickFormat((d) => {
+            if (meta.type === 'pct') return `${Math.round(d)}%`;
+            if (d >= 1000) return `${(d / 1000).toFixed(d >= 10000 ? 0 : 1)}k`;
+            return fmtInt(Math.round(d));
+        });
+
+        const gx = svg.append('g').attr('transform', `translate(0,${height - margin.bottom})`).call(xAxis);
+        const gy = svg.append('g').attr('transform', `translate(${margin.left},0)`).call(yAxis);
+        [gx, gy].forEach((g) => {
+            g.selectAll('path,line').attr('stroke', colors.axis).attr('stroke-width', 1);
+            g.selectAll('text')
+                .attr('fill', colors.axis)
+                .attr('font-size', compact ? 10 : 10.5)
+                .attr('font-family', FONT);
+        });
+
+        const line = d3.line()
+            .defined((v) => v !== null)
+            .x((v, i) => x(months[i]))
+            .y((v) => y(v));
+
+        series.forEach((s) => {
+            const definedCount = s.values.filter((v) => v !== null).length;
+            if (definedCount > 1) {
+                svg.append('path')
+                    .datum(s.values)
+                    .attr('fill', 'none')
+                    .attr('stroke', s.color)
+                    .attr('stroke-width', 2)
+                    .attr('stroke-linejoin', 'round')
+                    .attr('stroke-linecap', 'round')
+                    .attr('d', line);
+            }
+            s.values.forEach((v, i) => {
+                if (v === null) return;
+                svg.append('circle')
+                    .attr('cx', x(months[i]))
+                    .attr('cy', y(v))
+                    .attr('r', definedCount === 1 ? 5 : 3.2)
+                    .attr('fill', s.color)
+                    .attr('stroke', isLight() ? '#ffffff' : '#12121e')
+                    .attr('stroke-width', 1.2);
+            });
+        });
+
+        const xs = months.map((m) => x(m));
+        const hoverLine = svg.append('line')
+            .attr('class', 'country-hover')
+            .attr('y1', margin.top).attr('y2', height - margin.bottom)
+            .attr('stroke', colors.axis)
+            .attr('stroke-width', 1)
+            .attr('stroke-dasharray', '3 3')
+            .attr('opacity', 0);
+
+        svg.append('rect')
+            .attr('x', margin.left).attr('y', margin.top)
+            .attr('width', innerW).attr('height', innerH)
+            .attr('fill', 'transparent')
+            .style('cursor', 'crosshair')
+            .on('mousemove', (event) => {
+                const [px] = d3.pointer(event, stage);
+                let idx = 0;
+                let best = Infinity;
+                xs.forEach((v, i) => {
+                    const d = Math.abs(v - px);
+                    if (d < best) { best = d; idx = i; }
+                });
+                hoverLine.attr('x1', xs[idx]).attr('x2', xs[idx]).attr('opacity', 1);
+                showCountryTooltip(event, stage, tip, idx, series, meta.type);
+            })
+            .on('mouseleave', () => {
+                hoverLine.attr('opacity', 0);
+                tip.hidden = true;
+            });
+    }
+
+    function renderCountry() {
+        const empty = $('#countryEmpty');
+        const grid = $('#countryGrid');
+        if (!state.countryHistory || !state.countryMonths.length) {
+            grid.hidden = true;
+            empty.hidden = false;
+            empty.textContent = '暂无国家/地区历史数据';
+            $('#countryLegend').innerHTML = '';
+            $('#countryFoot').textContent = '';
+            renderCountryChips();
+            return;
+        }
+        if (!state.countrySelected.length) {
+            grid.hidden = true;
+            empty.hidden = false;
+            empty.textContent = '请选择至少一个国家/地区';
+            $('#countryLegend').innerHTML = '';
+            $('#countryFoot').textContent = '';
+            renderCountryChips();
+            return;
+        }
+        empty.hidden = true;
+        grid.hidden = false;
+        renderCountryChips();
+        renderCountryLegend();
+        Object.keys(COUNTRY_METRICS).forEach((key) => renderCountryMetric(key));
+        renderCountryFoot();
+    }
+
     function downloadBlob(blob, filename) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -769,9 +1242,134 @@
         downloadCsv(csvRows, `supercharger-rank-${state.report.period}-${state.metric}.csv`);
     }
 
+    function svgToImage(svgEl) {
+        return new Promise((resolve, reject) => {
+            const clone = svgEl.cloneNode(true);
+            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            clone.querySelectorAll('.country-hover, .trend-hover-layer').forEach((n) => n.remove());
+            clone.querySelectorAll('rect[fill="transparent"]').forEach((n) => n.remove());
+            const width = Number(clone.getAttribute('width'));
+            const height = Number(clone.getAttribute('height'));
+            clone.setAttribute('width', width);
+            clone.setAttribute('height', height);
+            const xml = new XMLSerializer().serializeToString(clone);
+            const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+            const img = new Image();
+            img.onload = () => resolve({ img, width, height, url });
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                reject(new Error('SVG 转图片失败'));
+            };
+            img.src = url;
+        });
+    }
+
+    function exportCountryPng() {
+        if (!state.countrySelected.length) {
+            alert('请先选择国家/地区');
+            return;
+        }
+        const keys = Object.keys(COUNTRY_METRICS);
+        const els = keys.map((k) => $(COUNTRY_METRICS[k].svg));
+        const colors = state.colors;
+        const bg = isLight() ? '#ffffff' : '#141420';
+        const titleColor = isLight() ? '#141420' : '#ffffff';
+
+        Promise.all(els.map(svgToImage)).then((imgs) => {
+            const scale = 2;
+            const pad = 36;
+            const gap = 24;
+            const cellTitleH = 26;
+            const headerH = 124;
+            const colW = Math.max.apply(null, imgs.map((it) => it.width));
+            const rowH = Math.max.apply(null, imgs.map((it) => it.height));
+            const cellW = colW * scale;
+            const cellH = cellTitleH + rowH * scale;
+            const canvas = document.createElement('canvas');
+            canvas.width = pad * 2 + cellW * 2 + gap;
+            canvas.height = headerH + cellH * 2 + gap + pad;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = titleColor;
+            ctx.font = `700 26px ${FONT}`;
+            ctx.fillText('国家/地区历史', pad, 46);
+            const names = state.countrySelected
+                .map((iso) => (state.countryHistory.countries[iso] || {}).name || iso)
+                .join('、');
+            ctx.fillStyle = colors.axis;
+            ctx.font = `13px ${FONT}`;
+            ctx.fillText(`数据截至 ${state.report.label} · ${names}`, pad, 72);
+
+            let lx = pad;
+            const ly = 100;
+            state.countrySelected.forEach((iso) => {
+                const c = state.countryHistory.countries[iso] || { name: iso };
+                const label = c.name || iso;
+                const hidden = state.countryHidden.has(iso);
+                ctx.globalAlpha = hidden ? 0.4 : 1;
+                ctx.fillStyle = countryColor(iso);
+                ctx.beginPath();
+                ctx.arc(lx + 5, ly - 4, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = isLight() ? '#475467' : '#b8c4dc';
+                ctx.font = `12px ${FONT}`;
+                ctx.fillText(label, lx + 16, ly);
+                lx += 16 + ctx.measureText(label).width + 18;
+                ctx.globalAlpha = 1;
+            });
+
+            keys.forEach((key, i) => {
+                const col = i % 2;
+                const row = Math.floor(i / 2);
+                const x0 = pad + col * (cellW + gap);
+                const y0 = headerH + row * (cellH + gap);
+                ctx.fillStyle = titleColor;
+                ctx.font = `600 15px ${FONT}`;
+                ctx.fillText(COUNTRY_METRICS[key].label, x0 + 2, y0 + 16);
+                const it = imgs[i];
+                ctx.drawImage(it.img, x0, y0 + cellTitleH, it.width * scale, it.height * scale);
+            });
+            imgs.forEach((it) => URL.revokeObjectURL(it.url));
+            canvas.toBlob((blob) => {
+                if (blob) downloadBlob(blob, `supercharger-country-history-${state.report.period}.png`);
+                else alert('PNG 导出失败，请稍后重试');
+            }, 'image/png');
+        }).catch((err) => {
+            console.error(err);
+            alert('PNG 导出失败，请稍后重试');
+        });
+    }
+
+    function exportCountryCsv() {
+        if (!state.countrySelected.length) {
+            alert('请先选择国家/地区');
+            return;
+        }
+        const countries = state.countryHistory.countries;
+        const cell = (v) => (v === null || v === undefined ? '' : v);
+        const rows = [['月份', '国家/地区', '超充桩总数', '开放桩数量', '桩开放率(%)', '开放桩占公共直流桩比例(%)']];
+        state.countryMonths.forEach((m) => {
+            state.countrySelected.forEach((iso) => {
+                const c = countries[iso] || { name: iso };
+                const h = (c.history && c.history[m]) || {};
+                rows.push([
+                    m,
+                    c.name || iso,
+                    cell(toNum(h.totalStalls)),
+                    cell(toNum(h.openStalls)),
+                    cell(toNum(h.stallOpenPct)),
+                    cell(toNum(h.publicDcSharePct))
+                ]);
+            });
+        });
+        downloadCsv(rows, `supercharger-country-history-${state.report.period}.csv`);
+    }
+
     async function init() {
         try {
-            const [history, data, meta] = await Promise.all([
+            const [history, data, meta, countryHistory] = await Promise.all([
                 fetch('data/global-history.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) throw new Error(`global-history.json ${r.status}`);
                     return r.json();
@@ -783,7 +1381,11 @@
                 fetch('data/country-meta.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) throw new Error(`country-meta.json ${r.status}`);
                     return r.json();
-                })
+                }),
+                fetch('data/country-history.json', { cache: 'no-store' }).then((r) => {
+                    if (!r.ok) return null;
+                    return r.json();
+                }).catch(() => null)
             ]);
             state.history = history;
             state.report = data.report || { period: 'unknown', label: '—' };
@@ -796,6 +1398,7 @@
 
             initMeta(data);
             initTrendLegend();
+            initCountryHistory(countryHistory);
             bindEvents();
             renderAll();
             $('#trendLoading').hidden = true;

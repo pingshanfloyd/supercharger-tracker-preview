@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>图表 | 超充开放追踪</title>
-<meta name="description" content="超充桩全球月度趋势与国家/地区指标排名图表。">
+<meta name="description" content="超充桩全球月度趋势、国家/地区历史与指标排名图表。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="site-header.css">
@@ -18,7 +18,7 @@
     <main class="charts-wrap">
         <div class="page-head">
             <h1>图表</h1>
-            <p class="sub">全球月度趋势与国家/地区指标排名</p>
+            <p class="sub">全球月度趋势、国家/地区历史与指标排名</p>
         </div>
 
         <div class="charts-meta" aria-label="数据时间">
@@ -45,6 +45,63 @@
                 <div class="chart-error" id="trendError" hidden></div>
             </div>
             <div class="chart-foot" id="trendFoot"></div>
+        </section>
+
+        <section class="chart-card" id="countryCard">
+            <div class="chart-head">
+                <div>
+                    <h2>国家/地区历史</h2>
+                    <p class="chart-sub">选择国家/地区，查看四项指标的历史变化</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="countryPng">导出 PNG</button>
+                    <button type="button" class="chart-btn" id="countryCsv">导出 CSV</button>
+                </div>
+            </div>
+
+            <div class="country-toolbar">
+                <div class="country-picker" id="countryPicker">
+                    <input id="countrySearch" class="chart-input country-search" type="search" placeholder="搜索国家/地区，可多选…" aria-label="搜索国家或地区" autocomplete="off">
+                    <div class="country-dropdown" id="countryDropdown" hidden></div>
+                </div>
+                <div class="country-selected" id="countrySelected"></div>
+                <button type="button" class="chart-btn country-clear" id="countryClear">清除</button>
+                <span class="country-notice" id="countryNotice" hidden></span>
+            </div>
+
+            <div class="chart-legend" id="countryLegend"></div>
+            <div class="country-empty" id="countryEmpty" hidden></div>
+            <div class="country-grid" id="countryGrid">
+                <div class="country-mini" data-metric="totalStalls">
+                    <div class="mini-head"><h3>超充桩总数</h3><span>桩</span></div>
+                    <div class="mini-stage" id="countryTotalStage">
+                        <svg id="countryTotalChart" role="img" aria-label="所选国家/地区超充桩总数历史折线图"></svg>
+                        <div class="chart-tooltip" id="countryTotalTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="openStalls">
+                    <div class="mini-head"><h3>开放桩数量</h3><span>桩</span></div>
+                    <div class="mini-stage" id="countryOpenStage">
+                        <svg id="countryOpenChart" role="img" aria-label="所选国家/地区开放桩数量历史折线图"></svg>
+                        <div class="chart-tooltip" id="countryOpenTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="stallOpenPct">
+                    <div class="mini-head"><h3>桩开放率</h3><span>%</span></div>
+                    <div class="mini-stage" id="countryRateStage">
+                        <svg id="countryRateChart" role="img" aria-label="所选国家/地区桩开放率历史折线图"></svg>
+                        <div class="chart-tooltip" id="countryRateTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="publicDcSharePct">
+                    <div class="mini-head"><h3>开放桩占公共直流桩比例</h3><span>%</span></div>
+                    <div class="mini-stage" id="countryShareStage">
+                        <svg id="countryShareChart" role="img" aria-label="所选国家/地区开放桩占公共直流桩比例历史折线图"></svg>
+                        <div class="chart-tooltip" id="countryShareTooltip" hidden></div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-foot" id="countryFoot"></div>
         </section>
 
         <section class="chart-card" id="rankCard">

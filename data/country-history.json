@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-17",
+  "source": "monthly countries_regions snapshots",
+  "months": [
+    "2026-11",
+    "2026-12"
+  ],
+  "countries": {
+    "AE": {
+      "iso2": "AE",
+      "name": "阿联酋",
+      "nameEn": "United Arab Emirates",
+      "market": "middle_east_africa",
+      "history": {
+        "2026-11": {
+          "totalStalls": 327,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 327,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "AT": {
+      "iso2": "AT",
+      "name": "奥地利",
+      "nameEn": "Austria",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 693,
+          "openStalls": 693,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 7.33
+        },
+        "2026-12": {
+          "totalStalls": 710,
+          "openStalls": 710,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 7.51
+        }
+      }
+    },
+    "AU": {
+      "iso2": "AU",
+      "name": "澳大利亚",
+      "nameEn": "Australia",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 1312,
+          "openStalls": 866,
+          "stallOpenPct": 66.01,
+          "publicDcSharePct": 15.99
+        },
+        "2026-12": {
+          "totalStalls": 1388,
+          "openStalls": 918,
+          "stallOpenPct": 66.14,
+          "publicDcSharePct": 16.95
+        }
+      }
+    },
+    "BE": {
+      "iso2": "BE",
+      "name": "比利时",
+      "nameEn": "Belgium",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 458,
+          "openStalls": 450,
+          "stallOpenPct": 98.25,
+          "publicDcSharePct": 4.92
+        },
+        "2026-12": {
+          "totalStalls": 458,
+          "openStalls": 450,
+          "stallOpenPct": 98.25,
+          "publicDcSharePct": 4.92
+        }
+      }
+    },
+    "BG": {
+      "iso2": "BG",
+      "name": "保加利亚",
+      "nameEn": "Bulgaria",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 34,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 34,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "CA": {
+      "iso2": "CA",
+      "name": "加拿大",
+      "nameEn": "Canada",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 3766,
+          "openStalls": 2560,
+          "stallOpenPct": 67.98,
+          "publicDcSharePct": 26.63
+        },
+        "2026-12": {
+          "totalStalls": 3790,
+          "openStalls": 2600,
+          "stallOpenPct": 68.6,
+          "publicDcSharePct": 27.04
+        }
+      }
+    },
+    "CH": {
+      "iso2": "CH",
+      "name": "瑞士",
+      "nameEn": "Switzerland",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 548,
+          "openStalls": 528,
+          "stallOpenPct": 96.35,
+          "publicDcSharePct": 10.12
+        },
+        "2026-12": {
+          "totalStalls": 556,
+          "openStalls": 536,
+          "stallOpenPct": 96.4,
+          "publicDcSharePct": 10.27
+        }
+      }
+    },
+    "CL": {
+      "iso2": "CL",
+      "name": "智利",
+      "nameEn": "Chile",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 12,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 12,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "CN": {
+      "iso2": "CN",
+      "name": "中国内地",
+      "nameEn": "People's Republic of China",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 13228,
+          "openStalls": 5388,
+          "stallOpenPct": 40.73,
+          "publicDcSharePct": 0.23
+        },
+        "2026-12": {
+          "totalStalls": 13349,
+          "openStalls": 5515,
+          "stallOpenPct": 41.31,
+          "publicDcSharePct": 0.23
+        }
+      }
+    },
+    "CO": {
+      "iso2": "CO",
+      "name": "哥伦比亚",
+      "nameEn": "Colombia",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 12,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 12,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "CZ": {
+      "iso2": "CZ",
+      "name": "捷克",
+      "nameEn": "Czech Republic",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 220,
+          "openStalls": 220,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 7.63
+        },
+        "2026-12": {
+          "totalStalls": 220,
+          "openStalls": 220,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 7.63
+        }
+      }
+    },
+    "DE": {
+      "iso2": "DE",
+      "name": "德国",
+      "nameEn": "Germany",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 4849,
+          "openStalls": 4837,
+          "stallOpenPct": 99.75,
+          "publicDcSharePct": 8.02
+        },
+        "2026-12": {
+          "totalStalls": 4791,
+          "openStalls": 4779,
+          "stallOpenPct": 99.75,
+          "publicDcSharePct": 7.93
+        }
+      }
+    },
+    "DK": {
+      "iso2": "DK",
+      "name": "丹麦",
+      "nameEn": "Denmark",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 904,
+          "openStalls": 898,
+          "stallOpenPct": 99.34,
+          "publicDcSharePct": 8.75
+        },
+        "2026-12": {
+          "totalStalls": 896,
+          "openStalls": 890,
+          "stallOpenPct": 99.33,
+          "publicDcSharePct": 8.68
+        }
+      }
+    },
+    "EE": {
+      "iso2": "EE",
+      "name": "爱沙尼亚",
+      "nameEn": "Estonia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 23,
+          "openStalls": 23,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 1.6
+        },
+        "2026-12": {
+          "totalStalls": 23,
+          "openStalls": 23,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 1.6
+        }
+      }
+    },
+    "ES": {
+      "iso2": "ES",
+      "name": "西班牙",
+      "nameEn": "Spain",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 1512,
+          "openStalls": 1468,
+          "stallOpenPct": 97.09,
+          "publicDcSharePct": 10.36
+        },
+        "2026-12": {
+          "totalStalls": 1498,
+          "openStalls": 1454,
+          "stallOpenPct": 97.06,
+          "publicDcSharePct": 10.26
+        }
+      }
+    },
+    "FI": {
+      "iso2": "FI",
+      "name": "芬兰",
+      "nameEn": "Finland",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 494,
+          "openStalls": 458,
+          "stallOpenPct": 92.71,
+          "publicDcSharePct": 8.38
+        },
+        "2026-12": {
+          "totalStalls": 494,
+          "openStalls": 458,
+          "stallOpenPct": 92.71,
+          "publicDcSharePct": 8.38
+        }
+      }
+    },
+    "FR": {
+      "iso2": "FR",
+      "name": "法国",
+      "nameEn": "France",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 4575,
+          "openStalls": 4458,
+          "stallOpenPct": 97.44,
+          "publicDcSharePct": 9.29
+        },
+        "2026-12": {
+          "totalStalls": 4652,
+          "openStalls": 4535,
+          "stallOpenPct": 97.48,
+          "publicDcSharePct": 9.45
+        }
+      }
+    },
+    "GB": {
+      "iso2": "GB",
+      "name": "英国",
+      "nameEn": "United Kingdom",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 3250,
+          "openStalls": 2030,
+          "stallOpenPct": 62.46,
+          "publicDcSharePct": 7.93
+        },
+        "2026-12": {
+          "totalStalls": 3282,
+          "openStalls": 2070,
+          "stallOpenPct": 63.07,
+          "publicDcSharePct": 8.09
+        }
+      }
+    },
+    "GR": {
+      "iso2": "GR",
+      "name": "希腊",
+      "nameEn": "Greece",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 52,
+          "openStalls": 36,
+          "stallOpenPct": 69.23,
+          "publicDcSharePct": 1.78
+        },
+        "2026-12": {
+          "totalStalls": 52,
+          "openStalls": 36,
+          "stallOpenPct": 69.23,
+          "publicDcSharePct": 1.78
+        }
+      }
+    },
+    "HK": {
+      "iso2": "HK",
+      "name": "中国香港",
+      "nameEn": "Hong Kong",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 479,
+          "openStalls": 120,
+          "stallOpenPct": 25.05,
+          "publicDcSharePct": 3.34
+        },
+        "2026-12": {
+          "totalStalls": 479,
+          "openStalls": 120,
+          "stallOpenPct": 25.05,
+          "publicDcSharePct": 3.34
+        }
+      }
+    },
+    "HR": {
+      "iso2": "HR",
+      "name": "克罗地亚",
+      "nameEn": "Croatia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 200,
+          "openStalls": 166,
+          "stallOpenPct": 83.0,
+          "publicDcSharePct": 14.64
+        },
+        "2026-12": {
+          "totalStalls": 200,
+          "openStalls": 166,
+          "stallOpenPct": 83.0,
+          "publicDcSharePct": 14.64
+        }
+      }
+    },
+    "HU": {
+      "iso2": "HU",
+      "name": "匈牙利",
+      "nameEn": "Hungary",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 262,
+          "openStalls": 262,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 15.36
+        },
+        "2026-12": {
+          "totalStalls": 262,
+          "openStalls": 262,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 15.36
+        }
+      }
+    },
+    "IE": {
+      "iso2": "IE",
+      "name": "爱尔兰",
+      "nameEn": "Ireland",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 186,
+          "openStalls": 164,
+          "stallOpenPct": 88.17,
+          "publicDcSharePct": 9.6
+        },
+        "2026-12": {
+          "totalStalls": 190,
+          "openStalls": 168,
+          "stallOpenPct": 88.42,
+          "publicDcSharePct": 9.84
+        }
+      }
+    },
+    "IL": {
+      "iso2": "IL",
+      "name": "以色列",
+      "nameEn": "Israel",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 230,
+          "openStalls": 8,
+          "stallOpenPct": 3.48,
+          "publicDcSharePct": 0.5
+        },
+        "2026-12": {
+          "totalStalls": 230,
+          "openStalls": 8,
+          "stallOpenPct": 3.48,
+          "publicDcSharePct": 0.5
+        }
+      }
+    },
+    "IN": {
+      "iso2": "IN",
+      "name": "印度",
+      "nameEn": "India",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 36,
+          "openStalls": 20,
+          "stallOpenPct": 55.56,
+          "publicDcSharePct": 0.06
+        },
+        "2026-12": {
+          "totalStalls": 40,
+          "openStalls": 24,
+          "stallOpenPct": 60.0,
+          "publicDcSharePct": 0.07
+        }
+      }
+    },
+    "IS": {
+      "iso2": "IS",
+      "name": "冰岛",
+      "nameEn": "Iceland",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 191,
+          "openStalls": 191,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 21.53
+        },
+        "2026-12": {
+          "totalStalls": 189,
+          "openStalls": 189,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 21.31
+        }
+      }
+    },
+    "IT": {
+      "iso2": "IT",
+      "name": "意大利",
+      "nameEn": "Italy",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 1552,
+          "openStalls": 1414,
+          "stallOpenPct": 91.11,
+          "publicDcSharePct": 7.31
+        },
+        "2026-12": {
+          "totalStalls": 1558,
+          "openStalls": 1420,
+          "stallOpenPct": 91.14,
+          "publicDcSharePct": 7.35
+        }
+      }
+    },
+    "JO": {
+      "iso2": "JO",
+      "name": "约旦",
+      "nameEn": "Jordan",
+      "market": "middle_east_africa",
+      "history": {
+        "2026-11": {
+          "totalStalls": 14,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 14,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "JP": {
+      "iso2": "JP",
+      "name": "日本",
+      "nameEn": "Japan",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 802,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 806,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "KR": {
+      "iso2": "KR",
+      "name": "韩国",
+      "nameEn": "South Korea",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 1385,
+          "openStalls": 1042,
+          "stallOpenPct": 75.23,
+          "publicDcSharePct": 1.84
+        },
+        "2026-12": {
+          "totalStalls": 1423,
+          "openStalls": 1080,
+          "stallOpenPct": 75.9,
+          "publicDcSharePct": 1.91
+        }
+      }
+    },
+    "KZ": {
+      "iso2": "KZ",
+      "name": "哈萨克斯坦",
+      "nameEn": "Kazakhstan",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 10,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 10,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "LI": {
+      "iso2": "LI",
+      "name": "列支敦士登",
+      "nameEn": "Liechtenstein",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 10,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 10,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "LT": {
+      "iso2": "LT",
+      "name": "立陶宛",
+      "nameEn": "Lithuania",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 28,
+          "openStalls": 28,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 1.11
+        },
+        "2026-12": {
+          "totalStalls": 36,
+          "openStalls": 36,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 1.43
+        }
+      }
+    },
+    "LU": {
+      "iso2": "LU",
+      "name": "卢森堡",
+      "nameEn": "Luxembourg",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 16,
+          "openStalls": 16,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 2.56
+        },
+        "2026-12": {
+          "totalStalls": 16,
+          "openStalls": 16,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 2.56
+        }
+      }
+    },
+    "LV": {
+      "iso2": "LV",
+      "name": "拉脱维亚",
+      "nameEn": "Latvia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 16,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 16,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "MA": {
+      "iso2": "MA",
+      "name": "摩洛哥",
+      "nameEn": "Morocco",
+      "market": "middle_east_africa",
+      "history": {
+        "2026-11": {
+          "totalStalls": 24,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 24,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "MO": {
+      "iso2": "MO",
+      "name": "中国澳门",
+      "nameEn": "Macao",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 27,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 27,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "MX": {
+      "iso2": "MX",
+      "name": "墨西哥",
+      "nameEn": "Mexico",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 214,
+          "openStalls": 108,
+          "stallOpenPct": 50.47,
+          "publicDcSharePct": 6.23
+        },
+        "2026-12": {
+          "totalStalls": 214,
+          "openStalls": 108,
+          "stallOpenPct": 50.47,
+          "publicDcSharePct": 6.23
+        }
+      }
+    },
+    "MY": {
+      "iso2": "MY",
+      "name": "马来西亚",
+      "nameEn": "Malaysia",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 126,
+          "openStalls": 22,
+          "stallOpenPct": 17.46,
+          "publicDcSharePct": 0.94
+        },
+        "2026-12": {
+          "totalStalls": 126,
+          "openStalls": 22,
+          "stallOpenPct": 17.46,
+          "publicDcSharePct": 0.94
+        }
+      }
+    },
+    "NL": {
+      "iso2": "NL",
+      "name": "荷兰",
+      "nameEn": "Netherlands",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 992,
+          "openStalls": 992,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 12.01
+        },
+        "2026-12": {
+          "totalStalls": 1000,
+          "openStalls": 1000,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 12.11
+        }
+      }
+    },
+    "NO": {
+      "iso2": "NO",
+      "name": "挪威",
+      "nameEn": "Norway",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 3133,
+          "openStalls": 3077,
+          "stallOpenPct": 98.21,
+          "publicDcSharePct": 24.47
+        },
+        "2026-12": {
+          "totalStalls": 3101,
+          "openStalls": 3045,
+          "stallOpenPct": 98.19,
+          "publicDcSharePct": 24.22
+        }
+      }
+    },
+    "NZ": {
+      "iso2": "NZ",
+      "name": "新西兰",
+      "nameEn": "New Zealand",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 196,
+          "openStalls": 170,
+          "stallOpenPct": 86.73,
+          "publicDcSharePct": 14.41
+        },
+        "2026-12": {
+          "totalStalls": 196,
+          "openStalls": 170,
+          "stallOpenPct": 86.73,
+          "publicDcSharePct": 14.41
+        }
+      }
+    },
+    "PH": {
+      "iso2": "PH",
+      "name": "菲律宾",
+      "nameEn": "Philippines",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 28,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 32,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "PL": {
+      "iso2": "PL",
+      "name": "波兰",
+      "nameEn": "Poland",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 345,
+          "openStalls": 291,
+          "stallOpenPct": 84.35,
+          "publicDcSharePct": 3.96
+        },
+        "2026-12": {
+          "totalStalls": 345,
+          "openStalls": 291,
+          "stallOpenPct": 84.35,
+          "publicDcSharePct": 3.96
+        }
+      }
+    },
+    "PT": {
+      "iso2": "PT",
+      "name": "葡萄牙",
+      "nameEn": "Portugal",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 260,
+          "openStalls": 260,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 3.99
+        },
+        "2026-12": {
+          "totalStalls": 268,
+          "openStalls": 268,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 4.11
+        }
+      }
+    },
+    "QA": {
+      "iso2": "QA",
+      "name": "卡塔尔",
+      "nameEn": "Qatar",
+      "market": "middle_east_africa",
+      "history": {
+        "2026-11": {
+          "totalStalls": 28,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 28,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "RO": {
+      "iso2": "RO",
+      "name": "罗马尼亚",
+      "nameEn": "Romania",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 218,
+          "openStalls": 218,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 3.89
+        },
+        "2026-12": {
+          "totalStalls": 218,
+          "openStalls": 218,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 3.89
+        }
+      }
+    },
+    "RS": {
+      "iso2": "RS",
+      "name": "塞尔维亚",
+      "nameEn": "Serbia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 24,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 24,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "SA": {
+      "iso2": "SA",
+      "name": "沙特阿拉伯",
+      "nameEn": "Saudi Arabia",
+      "market": "middle_east_africa",
+      "history": {
+        "2026-11": {
+          "totalStalls": 80,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 80,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "SE": {
+      "iso2": "SE",
+      "name": "瑞典",
+      "nameEn": "Sweden",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 2063,
+          "openStalls": 2063,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 17.06
+        },
+        "2026-12": {
+          "totalStalls": 2091,
+          "openStalls": 2091,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 17.29
+        }
+      }
+    },
+    "SG": {
+      "iso2": "SG",
+      "name": "新加坡",
+      "nameEn": "Singapore",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 66,
+          "openStalls": 4,
+          "stallOpenPct": 6.06,
+          "publicDcSharePct": 0.12
+        },
+        "2026-12": {
+          "totalStalls": 74,
+          "openStalls": 8,
+          "stallOpenPct": 10.81,
+          "publicDcSharePct": 0.25
+        }
+      }
+    },
+    "SI": {
+      "iso2": "SI",
+      "name": "斯洛文尼亚",
+      "nameEn": "Slovenia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 106,
+          "openStalls": 84,
+          "stallOpenPct": 79.25,
+          "publicDcSharePct": 12.65
+        },
+        "2026-12": {
+          "totalStalls": 106,
+          "openStalls": 84,
+          "stallOpenPct": 79.25,
+          "publicDcSharePct": 12.65
+        }
+      }
+    },
+    "SK": {
+      "iso2": "SK",
+      "name": "斯洛伐克",
+      "nameEn": "Slovakia",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 66,
+          "openStalls": 66,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 3.62
+        },
+        "2026-12": {
+          "totalStalls": 66,
+          "openStalls": 66,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 3.62
+        }
+      }
+    },
+    "TH": {
+      "iso2": "TH",
+      "name": "泰国",
+      "nameEn": "Thailand",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 305,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 313,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    },
+    "TR": {
+      "iso2": "TR",
+      "name": "土耳其",
+      "nameEn": "Türkiye",
+      "market": "europe",
+      "history": {
+        "2026-11": {
+          "totalStalls": 406,
+          "openStalls": 406,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 2.13
+        },
+        "2026-12": {
+          "totalStalls": 422,
+          "openStalls": 422,
+          "stallOpenPct": 100.0,
+          "publicDcSharePct": 2.22
+        }
+      }
+    },
+    "TW": {
+      "iso2": "TW",
+      "name": "中国台湾",
+      "nameEn": "Taiwan, Province of China",
+      "market": "asia_pacific",
+      "history": {
+        "2026-11": {
+          "totalStalls": 807,
+          "openStalls": 125,
+          "stallOpenPct": 15.49,
+          "publicDcSharePct": 2.98
+        },
+        "2026-12": {
+          "totalStalls": 807,
+          "openStalls": 125,
+          "stallOpenPct": 15.49,
+          "publicDcSharePct": 2.98
+        }
+      }
+    },
+    "US": {
+      "iso2": "US",
+      "name": "美国",
+      "nameEn": "United States of America",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 49492,
+          "openStalls": 37598,
+          "stallOpenPct": 75.97,
+          "publicDcSharePct": 45.79
+        },
+        "2026-12": {
+          "totalStalls": 49656,
+          "openStalls": 37858,
+          "stallOpenPct": 76.24,
+          "publicDcSharePct": 46.11
+        }
+      }
+    },
+    "UY": {
+      "iso2": "UY",
+      "name": "乌拉圭",
+      "nameEn": "Uruguay",
+      "market": "americas",
+      "history": {
+        "2026-11": {
+          "totalStalls": 8,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        },
+        "2026-12": {
+          "totalStalls": 8,
+          "openStalls": 0,
+          "stallOpenPct": 0.0,
+          "publicDcSharePct": 0.0
+        }
+      }
+    }
+  }
+}
