@@ -10,14 +10,12 @@ body {
 }
 html[data-theme="light"] body { background: #f7f8fa; color: #3a3a4a; }
 .site-content { max-width: 1000px; margin: 0 auto; padding: 0 0 72px; }
-.page-head { padding-bottom: 22px; border-bottom: 1px solid #1e1e30; margin-bottom: 28px; }
+.page-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid #1e1e30; margin-bottom: 28px; }
 html[data-theme="light"] .page-head { border-color: #e4e7ec; }
-.eyebrow { font-size: 11px; letter-spacing: 0.16em; color: #6a6a8a; text-transform: uppercase; margin-bottom: 8px; }
-html[data-theme="light"] .eyebrow { color: #6b7280; }
-h1 { font-size: 30px; line-height: 1.35; color: #fff; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 10px; }
+h1 { font-size: 28px; line-height: 1.35; color: #fff; font-weight: 700; letter-spacing: -0.3px; margin: 0; }
 html[data-theme="light"] h1 { color: #141420; }
-.lede { font-size: 14px; color: #8a8aa8; max-width: 760px; }
-html[data-theme="light"] .lede { color: #5f6673; }
+.sub { font-size: 14px; color: #8a8aa8; }
+html[data-theme="light"] .sub { color: #5f6673; }
 .section {
     background: #141420;
     border: 1px solid #1e1e30;
@@ -93,19 +91,8 @@ html[data-theme="light"] .placeholder-card .muted { color: #6b7280; }
 }
 .back-link:hover { text-decoration: underline; }
 html[data-theme="light"] .back-link { color: #2e6cdb; }
-.site-footer {
-    margin-top: 34px;
-    padding-top: 20px;
-    border-top: 1px solid #1e1e30;
-    color: #6a6a8a;
-    font-size: 12px;
-    text-align: center;
-}
-html[data-theme="light"] .site-footer { border-color: #e4e7ec; color: #6b7280; }
-.site-footer a { color: #8a8aa8; }
-html[data-theme="light"] .site-footer a { color: #5f6673; }
 @media (max-width: 760px) {
-    h1 { font-size: 24px; }
+    h1 { font-size: 23px; }
     .section { padding: 20px 18px; border-radius: 14px; }
     .placeholder-card { padding: 44px 18px 40px; }
     .site-content { padding-bottom: 56px; }
