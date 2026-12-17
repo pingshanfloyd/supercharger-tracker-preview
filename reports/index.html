@@ -21,11 +21,8 @@
 body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
   background:#0a0a0f; color:#c8c8d8; line-height:1.7; -webkit-text-size-adjust:100%; }
 .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 72px; }
-nav.crumb { font-size:13px; color:#8a8aa8; margin-bottom:28px; }
-nav.crumb a { color:#54a0ff; text-decoration:none; }
-nav.crumb a:hover { text-decoration:underline; }
-.page-head { margin-bottom:32px; padding-bottom:22px; border-bottom:1px solid #1e1e30; }
-h1 { font-size:28px; color:#fff; font-weight:700; margin-bottom:10px; letter-spacing:-0.3px; }
+.page-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid #1e1e30; }
+h1 { font-size:28px; color:#fff; font-weight:700; margin:0; letter-spacing:-0.3px; }
 .sub { font-size:14px; color:#8a8aa8; }
 .sub b { color:#c8c8d8; font-weight:600; }
 .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
@@ -94,8 +91,7 @@ html[data-theme="light"] .unit,
 html[data-theme="light"] .cnt,
 html[data-theme="light"] .dot { color:#6b7280; }
 html[data-theme="light"] footer,
-html[data-theme="light"] footer a,
-html[data-theme="light"] nav.crumb { color:#6b7280; }
+html[data-theme="light"] footer a { color:#6b7280; }
 html[data-theme="light"] .delta.up { color:#00807f; }
 html[data-theme="light"] .delta.down { color:#a8560a; }
 </style>
@@ -105,10 +101,9 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
 <div class="site-shell">
 <div id="siteHeaderMount"></div>
 <div class="wrap">
-<nav class="crumb"><a href="../">← 返回主报告</a></nav>
 <div class="page-head">
-  <h1>月度报告归档</h1>
-  <p class="sub">每月一期，共 <b>4</b> 期 · 其中 <b>1</b> 期已生成全文 · 数据来源 supercharge.info · 统计口径与主报告一致</p>
+  <h1>月度报告</h1>
+  <p class="sub">共 <b>4</b> 期 · 2026年8月—2026年11月</p>
 </div>
 <div class="grid">
   <a class="card linkable" id="month-202611" href="202611.html">
