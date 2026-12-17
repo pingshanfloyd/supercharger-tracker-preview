@@ -101,7 +101,7 @@
             <span>开放 <b>${fmt(D.openSites)}</b> 站 / <b>${fmt(D.openStalls)}</b> 桩</span>
             <span class="sep">·</span>
             <span>桩开放率 <b>${stallOpenRate.toFixed(1)}%</b></span>
-            <span class="sub-wrapper" tabindex="0" aria-label="查看统计口径">
+            <span class="sub-wrapper" tabindex="0" role="button" aria-label="查看统计口径">
                 <span class="info-btn" aria-hidden="true">ⓘ</span>
                 <span class="sub-tooltip" role="tooltip">
                     <span class="sub-tooltip-title">统计口径说明</span>

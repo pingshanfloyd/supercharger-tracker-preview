@@ -334,7 +334,6 @@
             .attr('fill', (d) => d.row ? fillFor(d.row, state.metric) : noDataColor())
             .attr('stroke', (d) => d.iso2 && d.iso2 === state.selected ? '#ff7a59' : strokeColor())
             .attr('stroke-width', (d) => d.iso2 && d.iso2 === state.selected ? 1.8 : 0.5)
-            .attr('aria-label', (d) => d.name + (d.row ? '' : '，暂无数据'))
             .on('pointermove', function (event, d) {
                 if (d.row) showTooltip(event, d);
             })
