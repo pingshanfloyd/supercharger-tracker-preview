@@ -1,0 +1,1926 @@
+{
+  "generatedAt": "2026-12-17",
+  "source": "world-atlas 50m + i18n-iso-countries + site country names",
+  "countries": {
+    "100": {
+      "numeric": "100",
+      "iso2": "BG",
+      "name": "保加利亚",
+      "nameEn": "Bulgaria",
+      "worldName": "Bulgaria",
+      "inData": true
+    },
+    "104": {
+      "numeric": "104",
+      "iso2": "MM",
+      "name": "缅甸",
+      "nameEn": "Myanmar",
+      "worldName": "Myanmar",
+      "inData": false
+    },
+    "108": {
+      "numeric": "108",
+      "iso2": "BI",
+      "name": "布隆迪",
+      "nameEn": "Burundi",
+      "worldName": "Burundi",
+      "inData": false
+    },
+    "112": {
+      "numeric": "112",
+      "iso2": "BY",
+      "name": "白俄罗斯",
+      "nameEn": "Belarus",
+      "worldName": "Belarus",
+      "inData": false
+    },
+    "116": {
+      "numeric": "116",
+      "iso2": "KH",
+      "name": "柬埔寨",
+      "nameEn": "Cambodia",
+      "worldName": "Cambodia",
+      "inData": false
+    },
+    "120": {
+      "numeric": "120",
+      "iso2": "CM",
+      "name": "喀麦隆",
+      "nameEn": "Cameroon",
+      "worldName": "Cameroon",
+      "inData": false
+    },
+    "124": {
+      "numeric": "124",
+      "iso2": "CA",
+      "name": "加拿大",
+      "nameEn": "Canada",
+      "worldName": "Canada",
+      "inData": true
+    },
+    "132": {
+      "numeric": "132",
+      "iso2": "CV",
+      "name": "佛得角",
+      "nameEn": "Cape Verde",
+      "worldName": "Cabo Verde",
+      "inData": false
+    },
+    "136": {
+      "numeric": "136",
+      "iso2": "KY",
+      "name": "开曼群岛",
+      "nameEn": "Cayman Islands",
+      "worldName": "Cayman Is.",
+      "inData": false
+    },
+    "140": {
+      "numeric": "140",
+      "iso2": "CF",
+      "name": "中非",
+      "nameEn": "Central African Republic",
+      "worldName": "Central African Rep.",
+      "inData": false
+    },
+    "144": {
+      "numeric": "144",
+      "iso2": "LK",
+      "name": "斯里兰卡",
+      "nameEn": "Sri Lanka",
+      "worldName": "Sri Lanka",
+      "inData": false
+    },
+    "148": {
+      "numeric": "148",
+      "iso2": "TD",
+      "name": "乍得",
+      "nameEn": "Chad",
+      "worldName": "Chad",
+      "inData": false
+    },
+    "152": {
+      "numeric": "152",
+      "iso2": "CL",
+      "name": "智利",
+      "nameEn": "Chile",
+      "worldName": "Chile",
+      "inData": true
+    },
+    "156": {
+      "numeric": "156",
+      "iso2": "CN",
+      "name": "中国内地",
+      "nameEn": "People's Republic of China",
+      "worldName": "China",
+      "inData": true
+    },
+    "158": {
+      "numeric": "158",
+      "iso2": "TW",
+      "name": "中国台湾",
+      "nameEn": "Taiwan, Province of China",
+      "worldName": "Taiwan",
+      "inData": true
+    },
+    "170": {
+      "numeric": "170",
+      "iso2": "CO",
+      "name": "哥伦比亚",
+      "nameEn": "Colombia",
+      "worldName": "Colombia",
+      "inData": true
+    },
+    "174": {
+      "numeric": "174",
+      "iso2": "KM",
+      "name": "科摩罗",
+      "nameEn": "Comoros",
+      "worldName": "Comoros",
+      "inData": false
+    },
+    "178": {
+      "numeric": "178",
+      "iso2": "CG",
+      "name": "刚果（布）",
+      "nameEn": "Republic of the Congo",
+      "worldName": "Congo",
+      "inData": false
+    },
+    "180": {
+      "numeric": "180",
+      "iso2": "CD",
+      "name": "刚果（金）",
+      "nameEn": "Democratic Republic of the Congo",
+      "worldName": "Dem. Rep. Congo",
+      "inData": false
+    },
+    "184": {
+      "numeric": "184",
+      "iso2": "CK",
+      "name": "库克群岛",
+      "nameEn": "Cook Islands",
+      "worldName": "Cook Is.",
+      "inData": false
+    },
+    "188": {
+      "numeric": "188",
+      "iso2": "CR",
+      "name": "哥斯达黎加",
+      "nameEn": "Costa Rica",
+      "worldName": "Costa Rica",
+      "inData": false
+    },
+    "191": {
+      "numeric": "191",
+      "iso2": "HR",
+      "name": "克罗地亚",
+      "nameEn": "Croatia",
+      "worldName": "Croatia",
+      "inData": true
+    },
+    "192": {
+      "numeric": "192",
+      "iso2": "CU",
+      "name": "古巴",
+      "nameEn": "Cuba",
+      "worldName": "Cuba",
+      "inData": false
+    },
+    "196": {
+      "numeric": "196",
+      "iso2": "CY",
+      "name": "塞浦路斯",
+      "nameEn": "Cyprus",
+      "worldName": "Cyprus",
+      "inData": false
+    },
+    "203": {
+      "numeric": "203",
+      "iso2": "CZ",
+      "name": "捷克",
+      "nameEn": "Czech Republic",
+      "worldName": "Czechia",
+      "inData": true
+    },
+    "204": {
+      "numeric": "204",
+      "iso2": "BJ",
+      "name": "贝宁",
+      "nameEn": "Benin",
+      "worldName": "Benin",
+      "inData": false
+    },
+    "208": {
+      "numeric": "208",
+      "iso2": "DK",
+      "name": "丹麦",
+      "nameEn": "Denmark",
+      "worldName": "Denmark",
+      "inData": true
+    },
+    "212": {
+      "numeric": "212",
+      "iso2": "DM",
+      "name": "多米尼克",
+      "nameEn": "Dominica",
+      "worldName": "Dominica",
+      "inData": false
+    },
+    "214": {
+      "numeric": "214",
+      "iso2": "DO",
+      "name": "多米尼加",
+      "nameEn": "Dominican Republic",
+      "worldName": "Dominican Rep.",
+      "inData": false
+    },
+    "218": {
+      "numeric": "218",
+      "iso2": "EC",
+      "name": "厄瓜多尔",
+      "nameEn": "Ecuador",
+      "worldName": "Ecuador",
+      "inData": false
+    },
+    "222": {
+      "numeric": "222",
+      "iso2": "SV",
+      "name": "萨尔瓦多",
+      "nameEn": "El Salvador",
+      "worldName": "El Salvador",
+      "inData": false
+    },
+    "226": {
+      "numeric": "226",
+      "iso2": "GQ",
+      "name": "赤道几内亚",
+      "nameEn": "Equatorial Guinea",
+      "worldName": "Eq. Guinea",
+      "inData": false
+    },
+    "231": {
+      "numeric": "231",
+      "iso2": "ET",
+      "name": "埃塞俄比亚",
+      "nameEn": "Ethiopia",
+      "worldName": "Ethiopia",
+      "inData": false
+    },
+    "232": {
+      "numeric": "232",
+      "iso2": "ER",
+      "name": "厄立特里亚",
+      "nameEn": "Eritrea",
+      "worldName": "Eritrea",
+      "inData": false
+    },
+    "233": {
+      "numeric": "233",
+      "iso2": "EE",
+      "name": "爱沙尼亚",
+      "nameEn": "Estonia",
+      "worldName": "Estonia",
+      "inData": true
+    },
+    "234": {
+      "numeric": "234",
+      "iso2": "FO",
+      "name": "法罗群岛",
+      "nameEn": "Faroe Islands",
+      "worldName": "Faeroe Is.",
+      "inData": false
+    },
+    "238": {
+      "numeric": "238",
+      "iso2": "FK",
+      "name": "福克兰群岛",
+      "nameEn": "Falkland Islands (Malvinas)",
+      "worldName": "Falkland Is.",
+      "inData": false
+    },
+    "239": {
+      "numeric": "239",
+      "iso2": "GS",
+      "name": "南乔治亚和南桑威奇群岛",
+      "nameEn": "South Georgia and the South Sandwich Islands",
+      "worldName": "S. Geo. and the Is.",
+      "inData": false
+    },
+    "242": {
+      "numeric": "242",
+      "iso2": "FJ",
+      "name": "斐济",
+      "nameEn": "Fiji",
+      "worldName": "Fiji",
+      "inData": false
+    },
+    "246": {
+      "numeric": "246",
+      "iso2": "FI",
+      "name": "芬兰",
+      "nameEn": "Finland",
+      "worldName": "Finland",
+      "inData": true
+    },
+    "248": {
+      "numeric": "248",
+      "iso2": "AX",
+      "name": "奥兰",
+      "nameEn": "Åland Islands",
+      "worldName": "Åland",
+      "inData": false
+    },
+    "250": {
+      "numeric": "250",
+      "iso2": "FR",
+      "name": "法国",
+      "nameEn": "France",
+      "worldName": "France",
+      "inData": true
+    },
+    "258": {
+      "numeric": "258",
+      "iso2": "PF",
+      "name": "法属波利尼西亚",
+      "nameEn": "French Polynesia",
+      "worldName": "Fr. Polynesia",
+      "inData": false
+    },
+    "260": {
+      "numeric": "260",
+      "iso2": "TF",
+      "name": "法属南部领地",
+      "nameEn": "French Southern Territories",
+      "worldName": "Fr. S. Antarctic Lands",
+      "inData": false
+    },
+    "262": {
+      "numeric": "262",
+      "iso2": "DJ",
+      "name": "吉布提",
+      "nameEn": "Djibouti",
+      "worldName": "Djibouti",
+      "inData": false
+    },
+    "266": {
+      "numeric": "266",
+      "iso2": "GA",
+      "name": "加蓬",
+      "nameEn": "Gabon",
+      "worldName": "Gabon",
+      "inData": false
+    },
+    "268": {
+      "numeric": "268",
+      "iso2": "GE",
+      "name": "格鲁吉亚",
+      "nameEn": "Georgia",
+      "worldName": "Georgia",
+      "inData": false
+    },
+    "270": {
+      "numeric": "270",
+      "iso2": "GM",
+      "name": "冈比亚",
+      "nameEn": "Republic of The Gambia",
+      "worldName": "Gambia",
+      "inData": false
+    },
+    "275": {
+      "numeric": "275",
+      "iso2": "PS",
+      "name": "巴勒斯坦",
+      "nameEn": "State of Palestine",
+      "worldName": "Palestine",
+      "inData": false
+    },
+    "276": {
+      "numeric": "276",
+      "iso2": "DE",
+      "name": "德国",
+      "nameEn": "Germany",
+      "worldName": "Germany",
+      "inData": true
+    },
+    "288": {
+      "numeric": "288",
+      "iso2": "GH",
+      "name": "加纳",
+      "nameEn": "Ghana",
+      "worldName": "Ghana",
+      "inData": false
+    },
+    "296": {
+      "numeric": "296",
+      "iso2": "KI",
+      "name": "基里巴斯",
+      "nameEn": "Kiribati",
+      "worldName": "Kiribati",
+      "inData": false
+    },
+    "300": {
+      "numeric": "300",
+      "iso2": "GR",
+      "name": "希腊",
+      "nameEn": "Greece",
+      "worldName": "Greece",
+      "inData": true
+    },
+    "304": {
+      "numeric": "304",
+      "iso2": "GL",
+      "name": "格陵兰",
+      "nameEn": "Greenland",
+      "worldName": "Greenland",
+      "inData": false
+    },
+    "308": {
+      "numeric": "308",
+      "iso2": "GD",
+      "name": "格林纳达",
+      "nameEn": "Grenada",
+      "worldName": "Grenada",
+      "inData": false
+    },
+    "316": {
+      "numeric": "316",
+      "iso2": "GU",
+      "name": "关岛",
+      "nameEn": "Guam",
+      "worldName": "Guam",
+      "inData": false
+    },
+    "320": {
+      "numeric": "320",
+      "iso2": "GT",
+      "name": "危地马拉",
+      "nameEn": "Guatemala",
+      "worldName": "Guatemala",
+      "inData": false
+    },
+    "324": {
+      "numeric": "324",
+      "iso2": "GN",
+      "name": "几内亚",
+      "nameEn": "Guinea",
+      "worldName": "Guinea",
+      "inData": false
+    },
+    "328": {
+      "numeric": "328",
+      "iso2": "GY",
+      "name": "圭亚那",
+      "nameEn": "Guyana",
+      "worldName": "Guyana",
+      "inData": false
+    },
+    "332": {
+      "numeric": "332",
+      "iso2": "HT",
+      "name": "海地",
+      "nameEn": "Haiti",
+      "worldName": "Haiti",
+      "inData": false
+    },
+    "334": {
+      "numeric": "334",
+      "iso2": "HM",
+      "name": "赫德岛和麦克唐纳群岛",
+      "nameEn": "Heard Island and McDonald Islands",
+      "worldName": "Heard I. and McDonald Is.",
+      "inData": false
+    },
+    "336": {
+      "numeric": "336",
+      "iso2": "VA",
+      "name": "梵蒂冈",
+      "nameEn": "Holy See (Vatican City State)",
+      "worldName": "Vatican",
+      "inData": false
+    },
+    "340": {
+      "numeric": "340",
+      "iso2": "HN",
+      "name": "洪都拉斯",
+      "nameEn": "Honduras",
+      "worldName": "Honduras",
+      "inData": false
+    },
+    "344": {
+      "numeric": "344",
+      "iso2": "HK",
+      "name": "中国香港",
+      "nameEn": "Hong Kong",
+      "worldName": "Hong Kong",
+      "inData": true
+    },
+    "348": {
+      "numeric": "348",
+      "iso2": "HU",
+      "name": "匈牙利",
+      "nameEn": "Hungary",
+      "worldName": "Hungary",
+      "inData": true
+    },
+    "352": {
+      "numeric": "352",
+      "iso2": "IS",
+      "name": "冰岛",
+      "nameEn": "Iceland",
+      "worldName": "Iceland",
+      "inData": true
+    },
+    "356": {
+      "numeric": "356",
+      "iso2": "IN",
+      "name": "印度",
+      "nameEn": "India",
+      "worldName": "India",
+      "inData": true
+    },
+    "360": {
+      "numeric": "360",
+      "iso2": "ID",
+      "name": "印尼",
+      "nameEn": "Indonesia",
+      "worldName": "Indonesia",
+      "inData": false
+    },
+    "364": {
+      "numeric": "364",
+      "iso2": "IR",
+      "name": "伊朗",
+      "nameEn": "Islamic Republic of Iran",
+      "worldName": "Iran",
+      "inData": false
+    },
+    "368": {
+      "numeric": "368",
+      "iso2": "IQ",
+      "name": "伊拉克",
+      "nameEn": "Iraq",
+      "worldName": "Iraq",
+      "inData": false
+    },
+    "372": {
+      "numeric": "372",
+      "iso2": "IE",
+      "name": "爱尔兰",
+      "nameEn": "Ireland",
+      "worldName": "Ireland",
+      "inData": true
+    },
+    "376": {
+      "numeric": "376",
+      "iso2": "IL",
+      "name": "以色列",
+      "nameEn": "Israel",
+      "worldName": "Israel",
+      "inData": true
+    },
+    "380": {
+      "numeric": "380",
+      "iso2": "IT",
+      "name": "意大利",
+      "nameEn": "Italy",
+      "worldName": "Italy",
+      "inData": true
+    },
+    "384": {
+      "numeric": "384",
+      "iso2": "CI",
+      "name": "科特迪瓦",
+      "nameEn": "Cote d'Ivoire",
+      "worldName": "Côte d'Ivoire",
+      "inData": false
+    },
+    "388": {
+      "numeric": "388",
+      "iso2": "JM",
+      "name": "牙买加",
+      "nameEn": "Jamaica",
+      "worldName": "Jamaica",
+      "inData": false
+    },
+    "392": {
+      "numeric": "392",
+      "iso2": "JP",
+      "name": "日本",
+      "nameEn": "Japan",
+      "worldName": "Japan",
+      "inData": true
+    },
+    "398": {
+      "numeric": "398",
+      "iso2": "KZ",
+      "name": "哈萨克斯坦",
+      "nameEn": "Kazakhstan",
+      "worldName": "Kazakhstan",
+      "inData": true
+    },
+    "400": {
+      "numeric": "400",
+      "iso2": "JO",
+      "name": "约旦",
+      "nameEn": "Jordan",
+      "worldName": "Jordan",
+      "inData": true
+    },
+    "404": {
+      "numeric": "404",
+      "iso2": "KE",
+      "name": "肯尼亚",
+      "nameEn": "Kenya",
+      "worldName": "Kenya",
+      "inData": false
+    },
+    "408": {
+      "numeric": "408",
+      "iso2": "KP",
+      "name": "朝鲜",
+      "nameEn": "North Korea",
+      "worldName": "North Korea",
+      "inData": false
+    },
+    "410": {
+      "numeric": "410",
+      "iso2": "KR",
+      "name": "韩国",
+      "nameEn": "South Korea",
+      "worldName": "South Korea",
+      "inData": true
+    },
+    "414": {
+      "numeric": "414",
+      "iso2": "KW",
+      "name": "科威特",
+      "nameEn": "Kuwait",
+      "worldName": "Kuwait",
+      "inData": false
+    },
+    "417": {
+      "numeric": "417",
+      "iso2": "KG",
+      "name": "吉尔吉斯斯坦",
+      "nameEn": "Kyrgyzstan",
+      "worldName": "Kyrgyzstan",
+      "inData": false
+    },
+    "418": {
+      "numeric": "418",
+      "iso2": "LA",
+      "name": "老挝",
+      "nameEn": "Lao People's Democratic Republic",
+      "worldName": "Laos",
+      "inData": false
+    },
+    "422": {
+      "numeric": "422",
+      "iso2": "LB",
+      "name": "黎巴嫩",
+      "nameEn": "Lebanon",
+      "worldName": "Lebanon",
+      "inData": false
+    },
+    "426": {
+      "numeric": "426",
+      "iso2": "LS",
+      "name": "莱索托",
+      "nameEn": "Lesotho",
+      "worldName": "Lesotho",
+      "inData": false
+    },
+    "428": {
+      "numeric": "428",
+      "iso2": "LV",
+      "name": "拉脱维亚",
+      "nameEn": "Latvia",
+      "worldName": "Latvia",
+      "inData": true
+    },
+    "430": {
+      "numeric": "430",
+      "iso2": "LR",
+      "name": "利比里亚",
+      "nameEn": "Liberia",
+      "worldName": "Liberia",
+      "inData": false
+    },
+    "434": {
+      "numeric": "434",
+      "iso2": "LY",
+      "name": "利比亚",
+      "nameEn": "Libya",
+      "worldName": "Libya",
+      "inData": false
+    },
+    "438": {
+      "numeric": "438",
+      "iso2": "LI",
+      "name": "列支敦士登",
+      "nameEn": "Liechtenstein",
+      "worldName": "Liechtenstein",
+      "inData": true
+    },
+    "440": {
+      "numeric": "440",
+      "iso2": "LT",
+      "name": "立陶宛",
+      "nameEn": "Lithuania",
+      "worldName": "Lithuania",
+      "inData": true
+    },
+    "442": {
+      "numeric": "442",
+      "iso2": "LU",
+      "name": "卢森堡",
+      "nameEn": "Luxembourg",
+      "worldName": "Luxembourg",
+      "inData": true
+    },
+    "446": {
+      "numeric": "446",
+      "iso2": "MO",
+      "name": "中国澳门",
+      "nameEn": "Macao",
+      "worldName": "Macao",
+      "inData": true
+    },
+    "450": {
+      "numeric": "450",
+      "iso2": "MG",
+      "name": "马达加斯加",
+      "nameEn": "Madagascar",
+      "worldName": "Madagascar",
+      "inData": false
+    },
+    "454": {
+      "numeric": "454",
+      "iso2": "MW",
+      "name": "马拉维",
+      "nameEn": "Malawi",
+      "worldName": "Malawi",
+      "inData": false
+    },
+    "458": {
+      "numeric": "458",
+      "iso2": "MY",
+      "name": "马来西亚",
+      "nameEn": "Malaysia",
+      "worldName": "Malaysia",
+      "inData": true
+    },
+    "462": {
+      "numeric": "462",
+      "iso2": "MV",
+      "name": "马尔代夫",
+      "nameEn": "Maldives",
+      "worldName": "Maldives",
+      "inData": false
+    },
+    "466": {
+      "numeric": "466",
+      "iso2": "ML",
+      "name": "马里",
+      "nameEn": "Mali",
+      "worldName": "Mali",
+      "inData": false
+    },
+    "470": {
+      "numeric": "470",
+      "iso2": "MT",
+      "name": "马耳他",
+      "nameEn": "Malta",
+      "worldName": "Malta",
+      "inData": false
+    },
+    "478": {
+      "numeric": "478",
+      "iso2": "MR",
+      "name": "毛里塔尼亚",
+      "nameEn": "Mauritania",
+      "worldName": "Mauritania",
+      "inData": false
+    },
+    "480": {
+      "numeric": "480",
+      "iso2": "MU",
+      "name": "毛里求斯",
+      "nameEn": "Mauritius",
+      "worldName": "Mauritius",
+      "inData": false
+    },
+    "484": {
+      "numeric": "484",
+      "iso2": "MX",
+      "name": "墨西哥",
+      "nameEn": "Mexico",
+      "worldName": "Mexico",
+      "inData": true
+    },
+    "492": {
+      "numeric": "492",
+      "iso2": "MC",
+      "name": "摩纳哥",
+      "nameEn": "Monaco",
+      "worldName": "Monaco",
+      "inData": false
+    },
+    "496": {
+      "numeric": "496",
+      "iso2": "MN",
+      "name": "蒙古",
+      "nameEn": "Mongolia",
+      "worldName": "Mongolia",
+      "inData": false
+    },
+    "498": {
+      "numeric": "498",
+      "iso2": "MD",
+      "name": "摩尔多瓦",
+      "nameEn": "Moldova, Republic of",
+      "worldName": "Moldova",
+      "inData": false
+    },
+    "499": {
+      "numeric": "499",
+      "iso2": "ME",
+      "name": "黑山",
+      "nameEn": "Montenegro",
+      "worldName": "Montenegro",
+      "inData": false
+    },
+    "500": {
+      "numeric": "500",
+      "iso2": "MS",
+      "name": "蒙特塞拉特",
+      "nameEn": "Montserrat",
+      "worldName": "Montserrat",
+      "inData": false
+    },
+    "504": {
+      "numeric": "504",
+      "iso2": "MA",
+      "name": "摩洛哥",
+      "nameEn": "Morocco",
+      "worldName": "Morocco",
+      "inData": true
+    },
+    "508": {
+      "numeric": "508",
+      "iso2": "MZ",
+      "name": "莫桑比克",
+      "nameEn": "Mozambique",
+      "worldName": "Mozambique",
+      "inData": false
+    },
+    "512": {
+      "numeric": "512",
+      "iso2": "OM",
+      "name": "阿曼",
+      "nameEn": "Oman",
+      "worldName": "Oman",
+      "inData": false
+    },
+    "516": {
+      "numeric": "516",
+      "iso2": "NA",
+      "name": "纳米比亚",
+      "nameEn": "Namibia",
+      "worldName": "Namibia",
+      "inData": false
+    },
+    "520": {
+      "numeric": "520",
+      "iso2": "NR",
+      "name": "瑙鲁",
+      "nameEn": "Nauru",
+      "worldName": "Nauru",
+      "inData": false
+    },
+    "524": {
+      "numeric": "524",
+      "iso2": "NP",
+      "name": "尼泊尔",
+      "nameEn": "Nepal",
+      "worldName": "Nepal",
+      "inData": false
+    },
+    "528": {
+      "numeric": "528",
+      "iso2": "NL",
+      "name": "荷兰",
+      "nameEn": "Netherlands",
+      "worldName": "Netherlands",
+      "inData": true
+    },
+    "531": {
+      "numeric": "531",
+      "iso2": "CW",
+      "name": "库拉索",
+      "nameEn": "Curaçao",
+      "worldName": "Curaçao",
+      "inData": false
+    },
+    "533": {
+      "numeric": "533",
+      "iso2": "AW",
+      "name": "阿鲁巴",
+      "nameEn": "Aruba",
+      "worldName": "Aruba",
+      "inData": false
+    },
+    "534": {
+      "numeric": "534",
+      "iso2": "SX",
+      "name": "荷属圣马丁",
+      "nameEn": "Sint Maarten (Dutch part)",
+      "worldName": "Sint Maarten",
+      "inData": false
+    },
+    "540": {
+      "numeric": "540",
+      "iso2": "NC",
+      "name": "新喀里多尼亚",
+      "nameEn": "New Caledonia",
+      "worldName": "New Caledonia",
+      "inData": false
+    },
+    "548": {
+      "numeric": "548",
+      "iso2": "VU",
+      "name": "瓦努阿图",
+      "nameEn": "Vanuatu",
+      "worldName": "Vanuatu",
+      "inData": false
+    },
+    "554": {
+      "numeric": "554",
+      "iso2": "NZ",
+      "name": "新西兰",
+      "nameEn": "New Zealand",
+      "worldName": "New Zealand",
+      "inData": true
+    },
+    "558": {
+      "numeric": "558",
+      "iso2": "NI",
+      "name": "尼加拉瓜",
+      "nameEn": "Nicaragua",
+      "worldName": "Nicaragua",
+      "inData": false
+    },
+    "562": {
+      "numeric": "562",
+      "iso2": "NE",
+      "name": "尼日尔",
+      "nameEn": "Niger",
+      "worldName": "Niger",
+      "inData": false
+    },
+    "566": {
+      "numeric": "566",
+      "iso2": "NG",
+      "name": "尼日利亚",
+      "nameEn": "Nigeria",
+      "worldName": "Nigeria",
+      "inData": false
+    },
+    "570": {
+      "numeric": "570",
+      "iso2": "NU",
+      "name": "纽埃",
+      "nameEn": "Niue",
+      "worldName": "Niue",
+      "inData": false
+    },
+    "574": {
+      "numeric": "574",
+      "iso2": "NF",
+      "name": "诺福克岛",
+      "nameEn": "Norfolk Island",
+      "worldName": "Norfolk Island",
+      "inData": false
+    },
+    "578": {
+      "numeric": "578",
+      "iso2": "NO",
+      "name": "挪威",
+      "nameEn": "Norway",
+      "worldName": "Norway",
+      "inData": true
+    },
+    "580": {
+      "numeric": "580",
+      "iso2": "MP",
+      "name": "北马里亚纳群岛",
+      "nameEn": "Northern Mariana Islands",
+      "worldName": "N. Mariana Is.",
+      "inData": false
+    },
+    "583": {
+      "numeric": "583",
+      "iso2": "FM",
+      "name": "密克罗尼西亚联邦",
+      "nameEn": "Micronesia, Federated States of",
+      "worldName": "Micronesia",
+      "inData": false
+    },
+    "584": {
+      "numeric": "584",
+      "iso2": "MH",
+      "name": "马绍尔群岛",
+      "nameEn": "Marshall Islands",
+      "worldName": "Marshall Is.",
+      "inData": false
+    },
+    "585": {
+      "numeric": "585",
+      "iso2": "PW",
+      "name": "帕劳",
+      "nameEn": "Palau",
+      "worldName": "Palau",
+      "inData": false
+    },
+    "586": {
+      "numeric": "586",
+      "iso2": "PK",
+      "name": "巴基斯坦",
+      "nameEn": "Pakistan",
+      "worldName": "Pakistan",
+      "inData": false
+    },
+    "591": {
+      "numeric": "591",
+      "iso2": "PA",
+      "name": "巴拿马",
+      "nameEn": "Panama",
+      "worldName": "Panama",
+      "inData": false
+    },
+    "598": {
+      "numeric": "598",
+      "iso2": "PG",
+      "name": "巴布亚新几内亚",
+      "nameEn": "Papua New Guinea",
+      "worldName": "Papua New Guinea",
+      "inData": false
+    },
+    "600": {
+      "numeric": "600",
+      "iso2": "PY",
+      "name": "巴拉圭",
+      "nameEn": "Paraguay",
+      "worldName": "Paraguay",
+      "inData": false
+    },
+    "604": {
+      "numeric": "604",
+      "iso2": "PE",
+      "name": "秘鲁",
+      "nameEn": "Peru",
+      "worldName": "Peru",
+      "inData": false
+    },
+    "608": {
+      "numeric": "608",
+      "iso2": "PH",
+      "name": "菲律宾",
+      "nameEn": "Philippines",
+      "worldName": "Philippines",
+      "inData": true
+    },
+    "612": {
+      "numeric": "612",
+      "iso2": "PN",
+      "name": "皮特凯恩群岛",
+      "nameEn": "Pitcairn",
+      "worldName": "Pitcairn Is.",
+      "inData": false
+    },
+    "616": {
+      "numeric": "616",
+      "iso2": "PL",
+      "name": "波兰",
+      "nameEn": "Poland",
+      "worldName": "Poland",
+      "inData": true
+    },
+    "620": {
+      "numeric": "620",
+      "iso2": "PT",
+      "name": "葡萄牙",
+      "nameEn": "Portugal",
+      "worldName": "Portugal",
+      "inData": true
+    },
+    "624": {
+      "numeric": "624",
+      "iso2": "GW",
+      "name": "几内亚比绍",
+      "nameEn": "Guinea-Bissau",
+      "worldName": "Guinea-Bissau",
+      "inData": false
+    },
+    "626": {
+      "numeric": "626",
+      "iso2": "TL",
+      "name": "东帝汶",
+      "nameEn": "Timor-Leste",
+      "worldName": "Timor-Leste",
+      "inData": false
+    },
+    "630": {
+      "numeric": "630",
+      "iso2": "PR",
+      "name": "波多黎各",
+      "nameEn": "Puerto Rico",
+      "worldName": "Puerto Rico",
+      "inData": false
+    },
+    "634": {
+      "numeric": "634",
+      "iso2": "QA",
+      "name": "卡塔尔",
+      "nameEn": "Qatar",
+      "worldName": "Qatar",
+      "inData": true
+    },
+    "642": {
+      "numeric": "642",
+      "iso2": "RO",
+      "name": "罗马尼亚",
+      "nameEn": "Romania",
+      "worldName": "Romania",
+      "inData": true
+    },
+    "643": {
+      "numeric": "643",
+      "iso2": "RU",
+      "name": "俄罗斯",
+      "nameEn": "Russian Federation",
+      "worldName": "Russia",
+      "inData": false
+    },
+    "646": {
+      "numeric": "646",
+      "iso2": "RW",
+      "name": "卢旺达",
+      "nameEn": "Rwanda",
+      "worldName": "Rwanda",
+      "inData": false
+    },
+    "652": {
+      "numeric": "652",
+      "iso2": "BL",
+      "name": "圣巴泰勒米",
+      "nameEn": "Saint Barthélemy",
+      "worldName": "St-Barthélemy",
+      "inData": false
+    },
+    "654": {
+      "numeric": "654",
+      "iso2": "SH",
+      "name": "圣赫勒拿、阿森松和特里斯坦-达库尼亚",
+      "nameEn": "Saint Helena",
+      "worldName": "Saint Helena",
+      "inData": false
+    },
+    "659": {
+      "numeric": "659",
+      "iso2": "KN",
+      "name": "圣基茨和尼维斯",
+      "nameEn": "Saint Kitts and Nevis",
+      "worldName": "St. Kitts and Nevis",
+      "inData": false
+    },
+    "660": {
+      "numeric": "660",
+      "iso2": "AI",
+      "name": "安圭拉",
+      "nameEn": "Anguilla",
+      "worldName": "Anguilla",
+      "inData": false
+    },
+    "662": {
+      "numeric": "662",
+      "iso2": "LC",
+      "name": "圣卢西亚",
+      "nameEn": "Saint Lucia",
+      "worldName": "Saint Lucia",
+      "inData": false
+    },
+    "663": {
+      "numeric": "663",
+      "iso2": "MF",
+      "name": "法属圣马丁",
+      "nameEn": "Saint Martin (French part)",
+      "worldName": "St-Martin",
+      "inData": false
+    },
+    "666": {
+      "numeric": "666",
+      "iso2": "PM",
+      "name": "圣皮埃尔和密克隆",
+      "nameEn": "Saint Pierre and Miquelon",
+      "worldName": "St. Pierre and Miquelon",
+      "inData": false
+    },
+    "670": {
+      "numeric": "670",
+      "iso2": "VC",
+      "name": "圣文森特和格林纳丁斯",
+      "nameEn": "Saint Vincent and the Grenadines",
+      "worldName": "St. Vin. and Gren.",
+      "inData": false
+    },
+    "674": {
+      "numeric": "674",
+      "iso2": "SM",
+      "name": "圣马力诺",
+      "nameEn": "San Marino",
+      "worldName": "San Marino",
+      "inData": false
+    },
+    "678": {
+      "numeric": "678",
+      "iso2": "ST",
+      "name": "圣多美和普林西比",
+      "nameEn": "Sao Tome and Principe",
+      "worldName": "São Tomé and Principe",
+      "inData": false
+    },
+    "682": {
+      "numeric": "682",
+      "iso2": "SA",
+      "name": "沙特阿拉伯",
+      "nameEn": "Saudi Arabia",
+      "worldName": "Saudi Arabia",
+      "inData": true
+    },
+    "686": {
+      "numeric": "686",
+      "iso2": "SN",
+      "name": "塞内加尔",
+      "nameEn": "Senegal",
+      "worldName": "Senegal",
+      "inData": false
+    },
+    "688": {
+      "numeric": "688",
+      "iso2": "RS",
+      "name": "塞尔维亚",
+      "nameEn": "Serbia",
+      "worldName": "Serbia",
+      "inData": true
+    },
+    "690": {
+      "numeric": "690",
+      "iso2": "SC",
+      "name": "塞舌尔",
+      "nameEn": "Seychelles",
+      "worldName": "Seychelles",
+      "inData": false
+    },
+    "694": {
+      "numeric": "694",
+      "iso2": "SL",
+      "name": "塞拉利昂",
+      "nameEn": "Sierra Leone",
+      "worldName": "Sierra Leone",
+      "inData": false
+    },
+    "702": {
+      "numeric": "702",
+      "iso2": "SG",
+      "name": "新加坡",
+      "nameEn": "Singapore",
+      "worldName": "Singapore",
+      "inData": true
+    },
+    "703": {
+      "numeric": "703",
+      "iso2": "SK",
+      "name": "斯洛伐克",
+      "nameEn": "Slovakia",
+      "worldName": "Slovakia",
+      "inData": true
+    },
+    "704": {
+      "numeric": "704",
+      "iso2": "VN",
+      "name": "越南",
+      "nameEn": "Vietnam",
+      "worldName": "Vietnam",
+      "inData": false
+    },
+    "705": {
+      "numeric": "705",
+      "iso2": "SI",
+      "name": "斯洛文尼亚",
+      "nameEn": "Slovenia",
+      "worldName": "Slovenia",
+      "inData": true
+    },
+    "706": {
+      "numeric": "706",
+      "iso2": "SO",
+      "name": "索马里",
+      "nameEn": "Somalia",
+      "worldName": "Somalia",
+      "inData": false
+    },
+    "710": {
+      "numeric": "710",
+      "iso2": "ZA",
+      "name": "南非",
+      "nameEn": "South Africa",
+      "worldName": "South Africa",
+      "inData": false
+    },
+    "716": {
+      "numeric": "716",
+      "iso2": "ZW",
+      "name": "津巴布韦",
+      "nameEn": "Zimbabwe",
+      "worldName": "Zimbabwe",
+      "inData": false
+    },
+    "724": {
+      "numeric": "724",
+      "iso2": "ES",
+      "name": "西班牙",
+      "nameEn": "Spain",
+      "worldName": "Spain",
+      "inData": true
+    },
+    "728": {
+      "numeric": "728",
+      "iso2": "SS",
+      "name": "南苏丹",
+      "nameEn": "South Sudan",
+      "worldName": "S. Sudan",
+      "inData": false
+    },
+    "729": {
+      "numeric": "729",
+      "iso2": "SD",
+      "name": "苏丹",
+      "nameEn": "Sudan",
+      "worldName": "Sudan",
+      "inData": false
+    },
+    "732": {
+      "numeric": "732",
+      "iso2": "EH",
+      "name": "阿拉伯撒哈拉民主共和国",
+      "nameEn": "Western Sahara",
+      "worldName": "W. Sahara",
+      "inData": false
+    },
+    "740": {
+      "numeric": "740",
+      "iso2": "SR",
+      "name": "苏里南",
+      "nameEn": "Suriname",
+      "worldName": "Suriname",
+      "inData": false
+    },
+    "748": {
+      "numeric": "748",
+      "iso2": "SZ",
+      "name": "斯威士兰",
+      "nameEn": "Eswatini",
+      "worldName": "eSwatini",
+      "inData": false
+    },
+    "752": {
+      "numeric": "752",
+      "iso2": "SE",
+      "name": "瑞典",
+      "nameEn": "Sweden",
+      "worldName": "Sweden",
+      "inData": true
+    },
+    "756": {
+      "numeric": "756",
+      "iso2": "CH",
+      "name": "瑞士",
+      "nameEn": "Switzerland",
+      "worldName": "Switzerland",
+      "inData": true
+    },
+    "760": {
+      "numeric": "760",
+      "iso2": "SY",
+      "name": "叙利亚",
+      "nameEn": "Syrian Arab Republic",
+      "worldName": "Syria",
+      "inData": false
+    },
+    "762": {
+      "numeric": "762",
+      "iso2": "TJ",
+      "name": "塔吉克斯坦",
+      "nameEn": "Tajikistan",
+      "worldName": "Tajikistan",
+      "inData": false
+    },
+    "764": {
+      "numeric": "764",
+      "iso2": "TH",
+      "name": "泰国",
+      "nameEn": "Thailand",
+      "worldName": "Thailand",
+      "inData": true
+    },
+    "768": {
+      "numeric": "768",
+      "iso2": "TG",
+      "name": "多哥",
+      "nameEn": "Togo",
+      "worldName": "Togo",
+      "inData": false
+    },
+    "776": {
+      "numeric": "776",
+      "iso2": "TO",
+      "name": "汤加",
+      "nameEn": "Tonga",
+      "worldName": "Tonga",
+      "inData": false
+    },
+    "780": {
+      "numeric": "780",
+      "iso2": "TT",
+      "name": "特立尼达和多巴哥",
+      "nameEn": "Trinidad and Tobago",
+      "worldName": "Trinidad and Tobago",
+      "inData": false
+    },
+    "784": {
+      "numeric": "784",
+      "iso2": "AE",
+      "name": "阿联酋",
+      "nameEn": "United Arab Emirates",
+      "worldName": "United Arab Emirates",
+      "inData": true
+    },
+    "788": {
+      "numeric": "788",
+      "iso2": "TN",
+      "name": "突尼斯",
+      "nameEn": "Tunisia",
+      "worldName": "Tunisia",
+      "inData": false
+    },
+    "792": {
+      "numeric": "792",
+      "iso2": "TR",
+      "name": "土耳其",
+      "nameEn": "Türkiye",
+      "worldName": "Turkey",
+      "inData": true
+    },
+    "795": {
+      "numeric": "795",
+      "iso2": "TM",
+      "name": "土库曼斯坦",
+      "nameEn": "Turkmenistan",
+      "worldName": "Turkmenistan",
+      "inData": false
+    },
+    "796": {
+      "numeric": "796",
+      "iso2": "TC",
+      "name": "特克斯和凯科斯群岛",
+      "nameEn": "Turks and Caicos Islands",
+      "worldName": "Turks and Caicos Is.",
+      "inData": false
+    },
+    "800": {
+      "numeric": "800",
+      "iso2": "UG",
+      "name": "乌干达",
+      "nameEn": "Uganda",
+      "worldName": "Uganda",
+      "inData": false
+    },
+    "804": {
+      "numeric": "804",
+      "iso2": "UA",
+      "name": "乌克兰",
+      "nameEn": "Ukraine",
+      "worldName": "Ukraine",
+      "inData": false
+    },
+    "807": {
+      "numeric": "807",
+      "iso2": "MK",
+      "name": "北马其顿",
+      "nameEn": "The Republic of North Macedonia",
+      "worldName": "Macedonia",
+      "inData": false
+    },
+    "818": {
+      "numeric": "818",
+      "iso2": "EG",
+      "name": "埃及",
+      "nameEn": "Egypt",
+      "worldName": "Egypt",
+      "inData": false
+    },
+    "826": {
+      "numeric": "826",
+      "iso2": "GB",
+      "name": "英国",
+      "nameEn": "United Kingdom",
+      "worldName": "United Kingdom",
+      "inData": true
+    },
+    "831": {
+      "numeric": "831",
+      "iso2": "GG",
+      "name": "根西",
+      "nameEn": "Guernsey",
+      "worldName": "Guernsey",
+      "inData": false
+    },
+    "832": {
+      "numeric": "832",
+      "iso2": "JE",
+      "name": "泽西",
+      "nameEn": "Jersey",
+      "worldName": "Jersey",
+      "inData": false
+    },
+    "833": {
+      "numeric": "833",
+      "iso2": "IM",
+      "name": "马恩岛",
+      "nameEn": "Isle of Man",
+      "worldName": "Isle of Man",
+      "inData": false
+    },
+    "834": {
+      "numeric": "834",
+      "iso2": "TZ",
+      "name": "坦桑尼亚",
+      "nameEn": "United Republic of Tanzania",
+      "worldName": "Tanzania",
+      "inData": false
+    },
+    "840": {
+      "numeric": "840",
+      "iso2": "US",
+      "name": "美国",
+      "nameEn": "United States of America",
+      "worldName": "United States of America",
+      "inData": true
+    },
+    "850": {
+      "numeric": "850",
+      "iso2": "VI",
+      "name": "美属维尔京群岛",
+      "nameEn": "Virgin Islands, U.S.",
+      "worldName": "U.S. Virgin Is.",
+      "inData": false
+    },
+    "854": {
+      "numeric": "854",
+      "iso2": "BF",
+      "name": "布基纳法索",
+      "nameEn": "Burkina Faso",
+      "worldName": "Burkina Faso",
+      "inData": false
+    },
+    "858": {
+      "numeric": "858",
+      "iso2": "UY",
+      "name": "乌拉圭",
+      "nameEn": "Uruguay",
+      "worldName": "Uruguay",
+      "inData": true
+    },
+    "860": {
+      "numeric": "860",
+      "iso2": "UZ",
+      "name": "乌兹别克斯坦",
+      "nameEn": "Uzbekistan",
+      "worldName": "Uzbekistan",
+      "inData": false
+    },
+    "862": {
+      "numeric": "862",
+      "iso2": "VE",
+      "name": "委内瑞拉",
+      "nameEn": "Venezuela",
+      "worldName": "Venezuela",
+      "inData": false
+    },
+    "876": {
+      "numeric": "876",
+      "iso2": "WF",
+      "name": "瓦利斯和富图纳",
+      "nameEn": "Wallis and Futuna",
+      "worldName": "Wallis and Futuna Is.",
+      "inData": false
+    },
+    "882": {
+      "numeric": "882",
+      "iso2": "WS",
+      "name": "萨摩亚",
+      "nameEn": "Samoa",
+      "worldName": "Samoa",
+      "inData": false
+    },
+    "887": {
+      "numeric": "887",
+      "iso2": "YE",
+      "name": "也门",
+      "nameEn": "Yemen",
+      "worldName": "Yemen",
+      "inData": false
+    },
+    "894": {
+      "numeric": "894",
+      "iso2": "ZM",
+      "name": "赞比亚",
+      "nameEn": "Zambia",
+      "worldName": "Zambia",
+      "inData": false
+    },
+    "016": {
+      "numeric": "016",
+      "iso2": "AS",
+      "name": "美属萨摩亚",
+      "nameEn": "American Samoa",
+      "worldName": "American Samoa",
+      "inData": false
+    },
+    "086": {
+      "numeric": "086",
+      "iso2": "IO",
+      "name": "英属印度洋领地",
+      "nameEn": "British Indian Ocean Territory",
+      "worldName": "Br. Indian Ocean Ter.",
+      "inData": false
+    },
+    "060": {
+      "numeric": "060",
+      "iso2": "BM",
+      "name": "百慕大",
+      "nameEn": "Bermuda",
+      "worldName": "Bermuda",
+      "inData": false
+    },
+    "092": {
+      "numeric": "092",
+      "iso2": "VG",
+      "name": "英属维尔京群岛",
+      "nameEn": "Virgin Islands, British",
+      "worldName": "British Virgin Is.",
+      "inData": false
+    },
+    "Somaliland": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Somaliland",
+      "nameEn": "Somaliland",
+      "worldName": "Somaliland",
+      "inData": false
+    },
+    "090": {
+      "numeric": "090",
+      "iso2": "SB",
+      "name": "所罗门群岛",
+      "nameEn": "Solomon Islands",
+      "worldName": "Solomon Is.",
+      "inData": false
+    },
+    "Kosovo": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Kosovo",
+      "nameEn": "Kosovo",
+      "worldName": "Kosovo",
+      "inData": false
+    },
+    "N. Cyprus": {
+      "numeric": null,
+      "iso2": null,
+      "name": "N. Cyprus",
+      "nameEn": "N. Cyprus",
+      "worldName": "N. Cyprus",
+      "inData": false
+    },
+    "096": {
+      "numeric": "096",
+      "iso2": "BN",
+      "name": "文莱",
+      "nameEn": "Brunei Darussalam",
+      "worldName": "Brunei",
+      "inData": false
+    },
+    "076": {
+      "numeric": "076",
+      "iso2": "BR",
+      "name": "巴西",
+      "nameEn": "Brazil",
+      "worldName": "Brazil",
+      "inData": false
+    },
+    "072": {
+      "numeric": "072",
+      "iso2": "BW",
+      "name": "博茨瓦纳",
+      "nameEn": "Botswana",
+      "worldName": "Botswana",
+      "inData": false
+    },
+    "070": {
+      "numeric": "070",
+      "iso2": "BA",
+      "name": "波黑",
+      "nameEn": "Bosnia and Herzegovina",
+      "worldName": "Bosnia and Herz.",
+      "inData": false
+    },
+    "068": {
+      "numeric": "068",
+      "iso2": "BO",
+      "name": "玻利维亚",
+      "nameEn": "Bolivia",
+      "worldName": "Bolivia",
+      "inData": false
+    },
+    "064": {
+      "numeric": "064",
+      "iso2": "BT",
+      "name": "不丹",
+      "nameEn": "Bhutan",
+      "worldName": "Bhutan",
+      "inData": false
+    },
+    "084": {
+      "numeric": "084",
+      "iso2": "BZ",
+      "name": "伯利兹",
+      "nameEn": "Belize",
+      "worldName": "Belize",
+      "inData": false
+    },
+    "056": {
+      "numeric": "056",
+      "iso2": "BE",
+      "name": "比利时",
+      "nameEn": "Belgium",
+      "worldName": "Belgium",
+      "inData": true
+    },
+    "052": {
+      "numeric": "052",
+      "iso2": "BB",
+      "name": "巴巴多斯",
+      "nameEn": "Barbados",
+      "worldName": "Barbados",
+      "inData": false
+    },
+    "050": {
+      "numeric": "050",
+      "iso2": "BD",
+      "name": "孟加拉国",
+      "nameEn": "Bangladesh",
+      "worldName": "Bangladesh",
+      "inData": false
+    },
+    "048": {
+      "numeric": "048",
+      "iso2": "BH",
+      "name": "巴林",
+      "nameEn": "Bahrain",
+      "worldName": "Bahrain",
+      "inData": false
+    },
+    "044": {
+      "numeric": "044",
+      "iso2": "BS",
+      "name": "巴哈马",
+      "nameEn": "Bahamas",
+      "worldName": "Bahamas",
+      "inData": false
+    },
+    "031": {
+      "numeric": "031",
+      "iso2": "AZ",
+      "name": "阿塞拜疆",
+      "nameEn": "Azerbaijan",
+      "worldName": "Azerbaijan",
+      "inData": false
+    },
+    "040": {
+      "numeric": "040",
+      "iso2": "AT",
+      "name": "奥地利",
+      "nameEn": "Austria",
+      "worldName": "Austria",
+      "inData": true
+    },
+    "036": {
+      "numeric": "036",
+      "iso2": "AU",
+      "name": "澳大利亚",
+      "nameEn": "Australia",
+      "worldName": "Ashmore and Cartier Is.",
+      "inData": true
+    },
+    "Indian Ocean Ter.": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Indian Ocean Ter.",
+      "nameEn": "Indian Ocean Ter.",
+      "worldName": "Indian Ocean Ter.",
+      "inData": false
+    },
+    "051": {
+      "numeric": "051",
+      "iso2": "AM",
+      "name": "亚美尼亚",
+      "nameEn": "Armenia",
+      "worldName": "Armenia",
+      "inData": false
+    },
+    "032": {
+      "numeric": "032",
+      "iso2": "AR",
+      "name": "阿根廷",
+      "nameEn": "Argentina",
+      "worldName": "Argentina",
+      "inData": false
+    },
+    "028": {
+      "numeric": "028",
+      "iso2": "AG",
+      "name": "安提瓜和巴布达",
+      "nameEn": "Antigua and Barbuda",
+      "worldName": "Antigua and Barb.",
+      "inData": false
+    },
+    "024": {
+      "numeric": "024",
+      "iso2": "AO",
+      "name": "安哥拉",
+      "nameEn": "Angola",
+      "worldName": "Angola",
+      "inData": false
+    },
+    "020": {
+      "numeric": "020",
+      "iso2": "AD",
+      "name": "安道尔",
+      "nameEn": "Andorra",
+      "worldName": "Andorra",
+      "inData": false
+    },
+    "012": {
+      "numeric": "012",
+      "iso2": "DZ",
+      "name": "阿尔及利亚",
+      "nameEn": "Algeria",
+      "worldName": "Algeria",
+      "inData": false
+    },
+    "008": {
+      "numeric": "008",
+      "iso2": "AL",
+      "name": "阿尔巴尼亚",
+      "nameEn": "Albania",
+      "worldName": "Albania",
+      "inData": false
+    },
+    "004": {
+      "numeric": "004",
+      "iso2": "AF",
+      "name": "阿富汗",
+      "nameEn": "Afghanistan",
+      "worldName": "Afghanistan",
+      "inData": false
+    },
+    "Siachen Glacier": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Siachen Glacier",
+      "nameEn": "Siachen Glacier",
+      "worldName": "Siachen Glacier",
+      "inData": false
+    },
+    "010": {
+      "numeric": "010",
+      "iso2": "AQ",
+      "name": "南极洲",
+      "nameEn": "Antarctica",
+      "worldName": "Antarctica",
+      "inData": false
+    }
+  }
+}
