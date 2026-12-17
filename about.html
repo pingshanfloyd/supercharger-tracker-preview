@@ -9,15 +9,15 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="site-header.css">
 <link rel="stylesheet" href="subpage.css">
+<link rel="stylesheet" href="site-footer.css">
 </head>
 <body data-page="about" data-root="./">
 <div class="site-shell">
     <div id="siteHeaderMount"></div>
     <main class="site-content">
         <div class="page-head">
-            <p class="eyebrow">ABOUT</p>
             <h1>关于本站</h1>
-            <p class="lede">一个独立维护的特斯拉超充站开放情况追踪项目：把公开数据整理成可读、可比较的月度报告。</p>
+            <p class="sub">项目宗旨、计算逻辑、法律声明与数据来源</p>
         </div>
 
         <section class="section">
@@ -61,9 +61,10 @@
             <p>也感谢 Tesla 官方公开的充电网络信息，以及所有分享充电体验、帮助完善地图数据的车主与社区成员。</p>
         </section>
 
-        <footer class="site-footer">tesla.gann.ing · 数据来源 supercharge.info · 每月更新</footer>
+        <div id="siteFooterMount"></div>
     </main>
 </div>
 <script src="site-header.js"></script>
+<script src="site-footer.js"></script>
 </body>
 </html>
