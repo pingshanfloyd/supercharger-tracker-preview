@@ -4,32 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>地图 | 超充开放追踪</title>
-<meta name="description" content="按国家/地区查看特斯拉超充站开放情况的地图页面，开发中。">
+<meta name="description" content="按国家/地区查看特斯拉超充桩数量、开放桩数量、桩开放率及开放桩占公共直流桩比例。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="site-header.css">
 <link rel="stylesheet" href="subpage.css">
 <link rel="stylesheet" href="site-footer.css">
+<link rel="stylesheet" href="map.css">
 </head>
 <body data-page="map" data-root="./">
 <div class="site-shell">
     <div id="siteHeaderMount"></div>
-    <main class="site-content">
+    <main class="map-wrap">
         <div class="page-head">
             <h1>地图</h1>
-            <p class="sub">按国家/地区查看开放情况</p>
+            <p class="sub">按国家/地区查看超充桩与开放情况</p>
         </div>
-        <section class="placeholder-card">
-            <div class="placeholder-icon" aria-hidden="true">🗺️</div>
-            <h2>开发中</h2>
-            <p>地图页面正在开发中。</p>
-            <p class="muted">后续会在这里展示全球各国/地区的开放率与开放桩数，支持点击国家/地区查看详情。</p>
-            <a class="back-link" href="./">← 返回主页</a>
+
+        <div class="map-meta" aria-label="数据时间">
+            <span class="meta-chip">数据截至 <b id="periodLabel">—</b></span>
+            <span class="meta-chip">公共直流桩分母更新 <b id="dcUpdated">—</b></span>
+        </div>
+
+        <section class="map-toolbar" aria-label="地图控制">
+            <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="选择指标">
+                <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">超充桩总数</button>
+                <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">开放桩数</button>
+                <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">桩开放率</button>
+                <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">占公共直流桩</button>
+            </div>
+            <div class="map-actions">
+                <button type="button" class="map-btn" id="resetView" title="重置地图缩放">重置视图</button>
+                <button type="button" class="map-btn primary" id="exportPng">导出 PNG</button>
+                <button type="button" class="map-btn" id="exportCsv">导出 CSV</button>
+            </div>
         </section>
+
+        <div class="map-layout">
+            <section class="map-card" aria-label="世界热力图">
+                <div class="map-card-head">
+                    <div>
+                        <h2 id="mapTitle">桩开放率</h2>
+                        <p id="mapDesc">开放桩 ÷ 特斯拉桩总数</p>
+                    </div>
+                    <div class="map-legend" id="mapLegend" aria-label="图例"></div>
+                </div>
+                <div class="map-stage" id="mapStage">
+                    <svg id="worldMap" role="img" aria-label="按国家/地区着色的世界热力图"></svg>
+                    <div class="map-tooltip" id="mapTooltip" hidden></div>
+                    <div class="map-loading" id="mapLoading">加载地图数据…</div>
+                    <div class="map-error" id="mapError" hidden></div>
+                </div>
+                <div class="map-card-foot">
+                    <span id="mapFoot">颜色越深数值越高 · 无数据国家/地区显示为灰色</span>
+                    <span class="map-hint">滚轮缩放 · 拖拽平移 · 点击国家/地区查看详情</span>
+                </div>
+            </section>
+
+            <aside class="map-side" aria-label="国家/地区列表与详情">
+                <div class="side-block search-block">
+                    <label for="mapCountrySearch">搜索国家/地区</label>
+                    <div class="search-field">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+                        <input id="mapCountrySearch" type="search" placeholder="输入名称，如 美国 / 德国" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="side-block">
+                    <div class="side-title">区域</div>
+                    <div class="region-filters" id="regionFilters" role="group" aria-label="按区域筛选">
+                        <button type="button" class="region-btn active" data-region="all">全部</button>
+                        <button type="button" class="region-btn" data-region="americas">美洲</button>
+                        <button type="button" class="region-btn" data-region="europe">欧洲</button>
+                        <button type="button" class="region-btn" data-region="asia_pacific">亚太</button>
+                        <button type="button" class="region-btn" data-region="middle_east_africa">中东及非洲</button>
+                    </div>
+                </div>
+
+                <div class="side-block detail-block" id="detailBlock" hidden></div>
+
+                <div class="side-block list-block">
+                    <div class="side-title-row">
+                        <span>国家/地区</span>
+                        <span id="listCount">—</span>
+                    </div>
+                    <div class="country-list" id="countryList"></div>
+                </div>
+            </aside>
+        </div>
+
         <div id="siteFooterMount"></div>
     </main>
 </div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
 <script src="site-header.js"></script>
 <script src="site-footer.js"></script>
+<script src="map.js"></script>
 </body>
 </html>
