@@ -6,7 +6,7 @@
     const page = document.body.getAttribute('data-page') || '';
     const items = [
         { key: 'home', label: '主页', href: root },
-        { key: 'reports', label: '月度报告', href: root + 'reports/' },
+        { key: 'reports', label: '报告', href: root + 'reports/' },
         { key: 'map', label: '地图', href: root + 'map.html' },
         { key: 'charts', label: '图表', href: root + 'charts.html' },
         { key: 'about', label: '关于本站', href: root + 'about.html' }
