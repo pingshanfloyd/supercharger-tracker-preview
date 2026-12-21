@@ -167,6 +167,3 @@ html[data-theme="light"] .data-table a code { color: #2e6cdb; }
     html[data-theme="light"] .data-table td:first-child { color: #141420; }
     .data-table code { white-space: normal; word-break: break-word; }
 }
-
-.section .prompt-need { font-size: 12.5px; color: #7a7a98; margin: -2px 0 10px; }
-html[data-theme="light"] .section .prompt-need { color: #6b7280; }

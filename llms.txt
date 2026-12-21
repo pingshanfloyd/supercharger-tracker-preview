@@ -2,7 +2,7 @@
 
 > 超充开放追踪（tesla.gann.ing）追踪全球超充站向其他品牌电动车开放的进展：按国家/地区统计站点数、超充桩数、开放站点、开放桩与开放率，每月更新一次。数据是公开的静态 JSON 文件，只读，无需登录或密钥。
 
-本文档写给 AI 助手与 AI Agent：能联网读网页的 AI 助手，读完第 1–6 节就能取数并回答；能调用工具、执行代码的 Agent，可以直接下载第 2 节的 JSON 在本地计算并生成文件。人类入口：https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html （可复制的提示词）。
+本文档写给 AI Agent：读第 1–6 节就能取数、回答、写报告；要动手做工具、看板或脚本，再按第 8 节执行。人类入口：https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html （可复制的提示词）。
 
 ## 文档结构与阅读方式
 
@@ -190,7 +190,7 @@
 
 ## 9. 启动提示词示例
 
-以下只是给人类复制的示例，不是数据契约。9.1、9.2 给能联网读网页的 AI 助手，9.3、9.4 给能执行代码的 AI Agent；与 https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html 上的三条一致（9.4 是该页之外的补充写法）。
+以下只是给人类复制的示例，不是数据契约。9.1–9.3 与 https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html 上的三条一致，9.4 是该页之外的补充写法。
 
 ### 9.1 让 AI 记住本站数据
 
@@ -204,7 +204,7 @@
 请完整阅读 https://pingshanfloyd.github.io/supercharger-tracker-preview/llms.txt 的第 1–6 节，然后基于本站数据写一份中文报告，主题是：____。只用数据里的数字，注明数据月份与来源。
 ```
 
-### 9.3 让 AI Agent 做一个看板或工具
+### 9.3 让 AI 做一个看板或工具
 
 ```text
 请完整阅读 https://pingshanfloyd.github.io/supercharger-tracker-preview/llms.txt 的第 1–8 节，然后按第 8 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。

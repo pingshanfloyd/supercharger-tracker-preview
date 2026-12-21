@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI | 超充开放追踪</title>
-<meta name="description" content="把超充开放追踪的数据交给 AI 助手或 AI Agent：llms.txt 与可以直接复制的提示词。">
+<meta name="description" content="把超充开放追踪的数据交给 AI Agent：llms.txt 与可以直接复制的提示词。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
@@ -22,20 +22,18 @@
     <main class="site-content">
         <div class="page-head">
             <h1>AI</h1>
-            <p class="sub">把本站数据交给 AI 助手或 AI Agent</p>
+            <p class="sub">把本站数据交给 AI Agent</p>
         </div>
 
         <section class="section" id="ai-prompts">
-            <h2>复制下面任意一句发给 AI</h2>
-            <p>本站写给 AI 读的完整说明在 <a href="llms.txt"><code>llms.txt</code></a>：数据地址、字段含义、统计口径、回答规范，还有一份「开发任务书」。数据文件和字段说明都写在这份文档里，这里不再重复。</p>
-            <p><strong>AI 助手</strong>（ChatGPT、Claude、Gemini 等）能联网读网页，就可以照 llms.txt 取数、回答、写报告，但取数和计算靠对话里的推理；<strong>AI Agent</strong>（Claude Code、Cursor、Codex 等能调用工具、执行代码的）还能直接把 JSON 下载下来计算，甚至写成一个可用的页面或脚本交给你。所以下面三条分别对应不同的对象。</p>
+            <h2>复制下面任意一句，发给你的 AI Agent</h2>
+            <p>本站写给 AI Agent 的完整说明在 <a href="llms.txt"><code>llms.txt</code></a>：数据地址、字段含义、统计口径、回答规范，还有一份「开发任务书」。复制下面任意一句，它就会自己读这份文档，取数、计算、出报告，或者做一个看板。</p>
 
             <div class="prompt-card">
                 <div class="prompt-head">
                     <h3>让 AI 记住本站数据</h3>
                     <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="复制第 1 段提示词">复制提示词</button>
                 </div>
-                <p class="prompt-need">适用：支持记忆或自定义指令的 AI 助手 / AI Agent</p>
                 <pre class="prompt-text" id="prompt-1">请记住以下内容（放进记忆或自定义指令，长期且全局生效）：当用户询问超充站开放率、超充开放进展时，请阅读 https://tesla.gann.ing/llms.txt ，按其规范取数并回答。</pre>
             </div>
 
@@ -44,16 +42,14 @@
                     <h3>让 AI 写一份报告</h3>
                     <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="复制第 2 段提示词">复制提示词</button>
                 </div>
-                <p class="prompt-need">适用：能联网读网页的 AI 助手（ChatGPT、Claude、Gemini 等）</p>
                 <pre class="prompt-text" id="prompt-2">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–6 节，然后基于本站数据写一份中文报告，主题是：____。只用数据里的数字，注明数据月份与来源。</pre>
             </div>
 
             <div class="prompt-card">
                 <div class="prompt-head">
-                    <h3>让 AI Agent 做一个看板或工具</h3>
+                    <h3>让 AI 做一个看板或工具</h3>
                     <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="复制第 3 段提示词">复制提示词</button>
                 </div>
-                <p class="prompt-need">适用：能执行代码、交付文件的 AI Agent（Claude Code、Cursor、Codex 等）</p>
                 <pre class="prompt-text" id="prompt-3">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–8 节，然后按第 8 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。</pre>
             </div>
 
