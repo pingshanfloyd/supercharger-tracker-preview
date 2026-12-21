@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数据 | 超充开放追踪</title>
-<meta name="description" content="超充开放追踪的 JSON 数据文件、字段说明，以及可以直接复制给 AI 助手的提示词。">
+<meta name="description" content="超充开放追踪的 llms.txt、JSON 数据文件与字段说明：写给 AI 的机器可读说明，以及可以直接复制给 AI 的提示词。">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
@@ -22,8 +22,39 @@
     <main class="site-content">
         <div class="page-head">
             <h1>数据</h1>
-            <p class="sub">JSON 数据文件、字段说明，以及可以直接复制给 AI 的提示词</p>
+            <p class="sub">写给 AI 的 llms.txt、JSON 数据文件与字段说明</p>
         </div>
+
+        <section class="section" id="ai-prompts">
+            <h2>用你的 AI 查数据、写报告</h2>
+            <p>写给 AI 的完整说明在 <a href="llms.txt"><code>llms.txt</code></a> 里：数据地址、字段含义、统计口径、回答规范，还有一份「开发任务书」。把下面任意一句复制给联网的 AI（ChatGPT、Claude、Gemini 等），它就会自己读这份文档，再取数、计算、出报告。</p>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI 记住本站数据</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="复制第 1 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-1">请记住以下内容（放进记忆或自定义指令，长期且全局生效）：当用户询问超充站开放率、超充开放进展时，请阅读 https://tesla.gann.ing/llms.txt ，按其规范取数并回答。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI 写一份报告</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="复制第 2 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-2">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–5 节，然后基于本站数据写一份中文报告，主题是：____。只用数据里的数字，注明数据月份与来源。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI 做一个看板或工具</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="复制第 3 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-3">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–6 节，然后按第 6 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。</pre>
+            </div>
+
+            <p>提示词里的地址会跟随当前站点（预览站 / 主站各自生效）。全文见 <a href="llms.txt">llms.txt</a>。</p>
+        </section>
 
         <section class="section">
             <h2>数据文件</h2>
@@ -99,71 +130,6 @@
                 </table>
             </div>
             <p>另外几个文件：<code>country-history.json</code> 的 <code>countries.{ISO2}.history.{YYYY-MM}</code> 含 <code>totalStalls</code>、<code>openStalls</code>、<code>stallOpenPct</code>、<code>publicDcSharePct</code>；<code>global-history.json</code> 的 <code>months[]</code> 含 <code>period</code>、<code>totalStalls</code>、<code>openStalls</code>、<code>openRatePct</code>；<code>country-meta.json</code> 的 <code>countries</code> 含 <code>iso2</code>、<code>name</code>、<code>nameEn</code>、<code>market</code>。</p>
-        </section>
-
-        <section class="section" id="ai-prompts">
-            <h2>用你的 AI 生成自己的报告</h2>
-            <p>任何 AI 助手（ChatGPT、Claude、Gemini 等）都能直接读取上面的 JSON 文件。把下面任意一段提示词复制过去，它就会自己读数据、按你的要求生成报告——数据地址、字段含义、统计口径都已经写在提示词里。</p>
-
-            <div class="prompt-card">
-                <div class="prompt-head">
-                    <h3>① 国家/地区开放率对比表</h3>
-                    <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="复制第 1 段提示词">复制提示词</button>
-                </div>
-                <pre class="prompt-text" id="prompt-1">读取这份 JSON 数据（全球超充站开放情况，当月）：
-https://tesla.gann.ing/data/countries_regions.json
-
-countries_regions 节点下每个国家/地区包含：
-tesla.sites.total / tesla.sites.open（站点总数 / 开放站点数）
-tesla.stalls.total / tesla.stalls.open（超充桩总数 / 开放超充桩数）
-国家中文名可对照 https://tesla.gann.ing/data/country-meta.json（按 iso2 匹配）。
-
-口径：站点开放率 = 开放站点 ÷ 全部站点；桩开放率 = 开放桩 ÷ 全部超充桩（主指标）。
-
-请输出「桩开放率最高的 15 个国家/地区」表格，列为：国家/地区、站点总数、开放站点、站点开放率、超充桩总数、开放桩、桩开放率，按桩开放率降序。只统计站点总数 ≥ 20 的国家/地区。所有数字必须来自数据，缺失写「无数据」，不要编造。</pre>
-            </div>
-
-            <div class="prompt-card">
-                <div class="prompt-head">
-                    <h3>② 四大区域汇总</h3>
-                    <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="复制第 2 段提示词">复制提示词</button>
-                </div>
-                <pre class="prompt-text" id="prompt-2">读取 https://tesla.gann.ing/data/countries_regions.json 。
-
-markets 字段给出四个区域（美洲 / 欧洲 / 亚太 / 中东及非洲）及各自包含的国家/地区 iso2 列表；countries_regions 里每个国家/地区有 tesla.sites.total / open 和 tesla.stalls.total / open。
-
-请按这四个区域分别汇总：站点总数、开放站点数、站点开放率、超充桩总数、开放桩数、桩开放率；每个区域再列出开放站点数最多的 3 个国家/地区。
-
-最后拿四个区域的加总跟 report.totals 的全球数字核对：如果不一致，如实说明差多少，不要自己调整数字。</pre>
-            </div>
-
-            <div class="prompt-card">
-                <div class="prompt-head">
-                    <h3>③ 单个国家/地区简报</h3>
-                    <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="复制第 3 段提示词">复制提示词</button>
-                </div>
-                <pre class="prompt-text" id="prompt-3">读取 https://tesla.gann.ing/data/countries_regions.json ，只看 countries_regions 里的 US（可换成任意 iso2 代码）。
-
-请写一份 300 字以内的中文简报，包含：站点与超充桩总量、开放站点与开放桩数、站点开放率与桩开放率、开放站点按代际的分布（v2 / v3 / v4 / urban）、按接口的分布（nacs / tpc / ccs1 等）、以及 publicDc 字段里当地公共直流桩数量和「超充开放桩占公共直流桩」的比例（该字段不存在就写「无数据」）。
-
-所有数字必须来自 JSON，不要推测，不要补充数据里没有的信息。</pre>
-            </div>
-
-            <div class="prompt-card">
-                <div class="prompt-head">
-                    <h3>④ 本月变化要点</h3>
-                    <button type="button" class="copy-btn" data-copy="prompt-4" aria-label="复制第 4 段提示词">复制提示词</button>
-                </div>
-                <pre class="prompt-text" id="prompt-4">读取 https://tesla.gann.ing/data/countries_regions.json 。
-
-请根据 report.totals（本月全球合计）和 changes（本月变化条目）写一份不超过 5 条的中文要点摘要，回答：
-1）本月全球站点数、超充桩数、站点开放率、桩开放率各是多少；
-2）本月新纳入统计的国家/地区有哪些；
-3）开放站点增加最多和减少最多的国家/地区分别是哪些；
-4）提醒读者：本月新增覆盖的国家/地区会抬高总量，要看「可比口径」。
-
-只引用 changes 里出现过的条目和数字，不要补充数据里没有的国家或数字。</pre>
-            </div>
         </section>
 
         <div id="siteFooterMount"></div>

@@ -1,0 +1,125 @@
+# 超充开放追踪
+
+> 超充开放追踪（tesla.gann.ing）追踪全球超充站向其他品牌电动车开放的进展：按国家/地区统计站点数、超充桩数、开放站点、开放桩与开放率，每月更新一次。数据是公开的静态 JSON 文件，只读，无需登录或密钥。
+
+本文档写给联网 AI：读完第 1–5 节就能取数、计算并回答用户问题。人类入口：https://pingshanfloyd.github.io/supercharger-tracker-preview/data.html （数据文件、字段说明与可复制提示词）。
+
+## 文档结构与阅读方式
+
+- **只要取数、回答用户问题、写报告**：阅读第 1–5 节。
+- **用户明确要求用本站数据做工具、看板或脚本**：先读第 1–5 节，再按第 6 节执行。
+- **用户想要可复制的提示词**：看第 7 节，或打开 https://pingshanfloyd.github.io/supercharger-tracker-preview/data.html 。
+- 不要因为本文档包含第 6 节，就主动写代码。
+
+## 1. 适用范围
+
+- 数据地址：https://pingshanfloyd.github.io/supercharger-tracker-preview/data/ ，下文相对路径均基于此地址。
+- 覆盖：全球主要市场的国家/地区级月度汇总；国家/地区用两位 ISO 代码表示（如 US、CN、DE），中文名见 country-meta.json。
+- 提供：站点数、超充桩数、开放站点数、开放桩数、站点开放率、桩开放率；按代际（v2 / v3 / v4 / urban）与接口（nacs / tpc / ccs1）的细分；当地公共直流桩存量，用于计算「开放桩占公共直流桩比例」。
+- 不提供：单个站点的明细与地址、实时可用性、充电价格、其他品牌的充电网络。
+- 频率：每月更新一次，是月度快照，不是实时数据；当前月份以 countries_regions.json 的 report.period / report.label 为准。
+- 「开放」仅表示原始数据里的 otherEVs 标记：不等于每个桩实时可用，也不代表所有其他品牌车型都兼容。
+- 全部是静态 JSON，GET 即可，支持跨域（Access-Control-Allow-Origin: *）；没有写接口，也不需要任何认证。
+
+## 2. 数据文件
+
+| 文件 | 内容 | 更新 |
+|---|---|---|
+| [countries_regions.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/countries_regions.json) | 当月各国/地区明细：站点、超充桩、代际、接口、公共直流桩、开放率；含 markets、changes、archive | 每月 |
+| countries_regions-YYYYMM.json | 某个月的快照，例如 [countries_regions-202611.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/countries_regions-202611.json) | 每月新增 |
+| [country-history.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/country-history.json) | 各国月度历史：超充桩总数、开放桩数、桩开放率、开放桩占公共直流桩比例 | 每月 |
+| [global-history.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/global-history.json) | 全球月度汇总：超充桩总数、开放桩数、桩开放率 | 每月 |
+| [country-meta.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/country-meta.json) | 国家/地区元数据：中文名、英文名、所属区域 | 偶尔 |
+| [public-dc.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/public-dc.json) | 各国公共直流桩存量（「开放桩占公共直流桩比例」的分母） | 每季 |
+
+> 地图页用的世界边界文件 world-50m.json 与数据分析无关，不需要读。
+
+## 3. 字段说明
+
+### 3.1 countries_regions.json
+
+| 字段 | 含义 |
+|---|---|
+| `report.period` / `report.label` | 统计月份，如 `2026-11` / `2026年11月` |
+| `report.totals` | 全球合计：`countries_regions`（国家/地区数）、`sites`、`openSites`、`stalls`、`openStalls`、`openSitePct`、`openStallPct` |
+| `countries_regions.{ISO2}` | 单个国家/地区节点，键为两位 ISO 代码 |
+| `…tesla.sites.total` / `.open` | 站点总数 / 开放站点数 |
+| `…tesla.stalls.total` / `.open` | 超充桩总数 / 开放超充桩数 |
+| `…tesla.generations.all.{v2,v3,v4,urban,other}` | 全部站点按代际的站点数与桩数（`sites`、`stalls`） |
+| `…tesla.generations.open.{…}` | 开放站点按代际的站点数与桩数；`zeroStall` 为 0 桩站点的计数 |
+| `…tesla.plugTypes.{nacs,tpc,ccs1,other}` | 按接口的桩数，含 `total` / `open` |
+| `…ratios` | `openSitePct`（站点开放率）、`openStallPct`（桩开放率）、`openStallToPublicDcPct`（开放桩占当地公共直流桩比例） |
+| `…publicDc` | 当地公共直流桩：`count`、`unit` / `unitLabel`（端口/枪/桩等，见顶层 `unitLegend`）、`asOf`、`quality`（`official` 官方统计 / `industry` 行业或第三方 / `estimate` 估算） |
+| `markets[]` | 四个区域（`americas` 美洲 / `europe` 欧洲 / `asia_pacific` 亚太 / `middle_east_africa` 中东及非洲）及各自包含的国家/地区 iso2 列表 |
+| `changes[]` | 本月变化条目：每条含 `type`、`flag` 与 `items`（字符串数组） |
+| `archive[]` | 历史月份归档：`ym`、`label`、`stats`、`url` |
+
+### 3.2 其他文件
+
+- `country-history.json`：`countries.{ISO2}.history.{YYYY-MM}` 含 `totalStalls`、`openStalls`、`stallOpenPct`、`publicDcSharePct`；顶层 `months` 是可用月份列表。
+- `global-history.json`：`months[]` 每项含 `period`、`label`、`totalStalls`、`openStalls`、`openRatePct`。
+- `country-meta.json`：`countries` 是以 ISO 数字码为键的对象，每条含 `iso2`、`name`、`nameEn`、`market`、`inData`；请按 `iso2` 匹配取中文名。
+- `public-dc.json`：结构与 countries_regions.json 类似，`countries_regions.{ISO2}.publicDc` 为公共直流桩存量。
+
+## 4. 口径与计算规则
+
+- **全部站点** = 状态为 Open / Expanding / Construction / Permit / Plan 的站点。
+- **开放站点** = 上述站点中 `otherEVs = true` 的站点。
+- **站点开放率** = 开放站点 ÷ 全部站点 × 100%。
+- **桩开放率** = 开放站点内的开放桩 ÷ 全部超充桩 × 100%（本站主指标）。
+- **月度变化**：与上月同一字段比较。本月新增覆盖的国家/地区会抬高总量，`changes` 里会单独标注，并给出剔除新增后的可比口径；讲变化时要说明这一点。
+- **区域**：`markets` 给出四个区域及各自的国家/地区列表；中国内地、中国香港、中国台湾、中国澳门分别列示。
+- **开放桩占公共直流桩比例**（`ratios.openStallToPublicDcPct` 或 `publicDcSharePct`）= 开放桩 ÷ `publicDc.count`；引用时要带上 `quality`（数据质量等级）与 `asOf` 日期。
+- 缺失字段不要当作 0；数字用数据原值，百分比保留一位小数。
+- `report.totals` 是各国加总的核对基准，自己算完可以核对。
+
+## 5. 建议流程与回答规范
+
+1. 先读 countries_regions.json：`report.period` / `report.label` 是数据月份，`report.totals` 是全球合计。
+2. 排名类问题加最小样本限制（如站点总数 ≥ 20），否则小国会霸榜；说明用了什么门槛。
+3. 排名默认按桩开放率（主指标），同时给出站点开放率，避免两个口径混用。
+4. 回答里写明数据月份与来源，例如「数据来自 超充开放追踪（tesla.gann.ing），2026年11月」，并给出链接。
+5. 只用数据里的数字，不推测、不补全；数据里没有的写「无数据」。
+6. 提醒读者：月度快照、非实时；「开放」是标记，不代表现场可用。
+7. 中文名取 country-meta.json 的 `name`（按 `iso2` 匹配），不要自己音译。
+
+## 6. 开发任务书（仅当用户明确要求用本站数据做工具时）
+
+> **触发条件**：用户明确说要用本站数据做一个工具 / 网站 / 看板 / 脚本 / 图表。普通问答、写报告不要执行本节。
+
+- **取数**：直接 fetch 第 2 节的静态 JSON（支持跨域），不需要密钥，也不需要抓取 HTML 页面。
+- **最小契约**：
+  - 全球合计：`countries_regions.json` → `report.totals.{sites, openSites, stalls, openStalls, openSitePct, openStallPct}`
+  - 单国：`countries_regions.{ISO2}.tesla.sites.{total, open}`、`.stalls.{total, open}`、`.ratios.{openSitePct, openStallPct, openStallToPublicDcPct}`
+  - 区域汇总：`markets[].countries_regions` 是 iso2 数组，自行按区域加总
+  - 月度趋势：`global-history.json` 的 `months[]`；单国趋势用 `country-history.json`
+- **默认产品**（用户没指定时）：单个 HTML 文件的国家/地区看板——可排序的国家表（站点、桩、开放率）、四区域汇总、数据月份与来源标注。
+- **通用要求**：
+  1. 只用数据里的数字，不编造、不内置过期快照；
+  2. 缺失写「无数据」，不要当 0；
+  3. 标注数据月份与「数据来自 超充开放追踪（tesla.gann.ing）」；
+  4. 单文件、无第三方依赖、中文、桌面与手机自适应；
+  5. 数据文本按纯文本渲染，不拼未转义 HTML。
+- 交付前逐条自检，然后输出完整代码（不省略任何部分）。
+
+## 7. 启动提示词示例
+
+以下只是给人类复制的示例，不是数据契约。
+
+### 7.1 让 AI 记住本站数据
+
+```text
+请记住以下内容（放进记忆或自定义指令，长期且全局生效）：当用户询问超充站开放率、超充开放进展时，请阅读 https://pingshanfloyd.github.io/supercharger-tracker-preview/llms.txt ，按其规范取数并回答。
+```
+
+### 7.2 让 AI 写一份报告
+
+```text
+请完整阅读 https://pingshanfloyd.github.io/supercharger-tracker-preview/llms.txt 的第 1–5 节，然后基于本站数据写一份中文报告，主题是：____。只用数据里的数字，注明数据月份与来源。
+```
+
+### 7.3 让 AI 做一个看板
+
+```text
+请完整阅读 https://pingshanfloyd.github.io/supercharger-tracker-preview/llms.txt 的第 1–6 节，然后按第 6 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。
+```
