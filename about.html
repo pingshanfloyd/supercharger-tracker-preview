@@ -22,7 +22,7 @@
     <main class="site-content">
         <div class="page-head">
             <h1>关于本站</h1>
-            <p class="sub">项目宗旨、计算逻辑、法律声明与数据来源</p>
+            <p class="sub">项目宗旨、计算逻辑、AI 提示词、法律声明与数据来源</p>
         </div>
 
         <section class="section">
@@ -47,6 +47,72 @@
             <p>“开放”仅表示 supercharge.info 的 <code>otherEVs</code> 标记，不等于每个充电桩实时可用，也不代表所有其他品牌车型都能兼容。实际充电可用性、价格与兼容性请以运营方及现场信息为准。</p>
         </section>
 
+        <section class="section" id="ai-prompts">
+            <h2>用你的 AI 生成自己的报告</h2>
+            <p>本站的月度数据以 JSON 文件公开，任何 AI 助手（ChatGPT、Claude、Gemini 等）都能直接读取。把下面任意一段提示词复制给 AI，它会自己读取数据、按你的要求生成报告。</p>
+            <p>数据文件：<a href="data/countries_regions.json" target="_blank" rel="noopener noreferrer">countries_regions.json</a>（当月各国/地区明细：站点、充电桩、代际、接口、公共直流桩）、<a href="data/country-history.json" target="_blank" rel="noopener noreferrer">country-history.json</a>（各国月度历史）、<a href="data/global-history.json" target="_blank" rel="noopener noreferrer">global-history.json</a>（全球月度汇总）。统计口径见上方「计算逻辑」，记住<strong>桩开放率</strong>（开放充电桩 ÷ 全部超充桩）是本站的主指标。</p>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>① 国家/地区开放率对比表</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="复制第 1 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-1">读取这份 JSON 数据（全球超充站开放情况，当月）：
+https://tesla.gann.ing/data/countries_regions.json
+
+countries_regions 节点下每个国家/地区包含：
+tesla.sites.total / tesla.sites.open（站点总数 / 开放站点数）
+tesla.stalls.total / tesla.stalls.open（超充桩总数 / 开放超充桩数）
+国家中文名可对照 https://tesla.gann.ing/data/country-meta.json（按 iso2 匹配）。
+
+口径：站点开放率 = 开放站点 ÷ 全部站点；桩开放率 = 开放桩 ÷ 全部超充桩（主指标）。
+
+请输出「桩开放率最高的 15 个国家/地区」表格，列为：国家/地区、站点总数、开放站点、站点开放率、超充桩总数、开放桩、桩开放率，按桩开放率降序。只统计站点总数 ≥ 20 的国家/地区。所有数字必须来自数据，缺失写「无数据」，不要编造。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>② 四大区域汇总</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="复制第 2 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-2">读取 https://tesla.gann.ing/data/countries_regions.json 。
+
+markets 字段给出四个区域（美洲 / 欧洲 / 亚太 / 中东及非洲）及各自包含的国家/地区 iso2 列表；countries_regions 里每个国家/地区有 tesla.sites.total / open 和 tesla.stalls.total / open。
+
+请按这四个区域分别汇总：站点总数、开放站点数、站点开放率、超充桩总数、开放桩数、桩开放率；每个区域再列出开放站点数最多的 3 个国家/地区。
+
+最后拿四个区域的加总跟 report.totals 的全球数字核对：如果不一致，如实说明差多少，不要自己调整数字。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>③ 单个国家/地区简报</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="复制第 3 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-3">读取 https://tesla.gann.ing/data/countries_regions.json ，只看 countries_regions 里的 US（可换成任意 iso2 代码）。
+
+请写一份 300 字以内的中文简报，包含：站点与超充桩总量、开放站点与开放桩数、站点开放率与桩开放率、开放站点按代际的分布（v2 / v3 / v4 / urban）、按接口的分布（nacs / tpc / ccs1 等）、以及 publicDc 字段里当地公共直流桩数量和「超充开放桩占公共直流桩」的比例（该字段不存在就写「无数据」）。
+
+所有数字必须来自 JSON，不要推测，不要补充数据里没有的信息。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>④ 本月变化要点</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-4" aria-label="复制第 4 段提示词">复制提示词</button>
+                </div>
+                <pre class="prompt-text" id="prompt-4">读取 https://tesla.gann.ing/data/countries_regions.json 。
+
+请根据 report.totals（本月全球合计）和 changes（本月变化条目）写一份不超过 5 条的中文要点摘要，回答：
+1）本月全球站点数、超充桩数、站点开放率、桩开放率各是多少；
+2）本月新纳入统计的国家/地区有哪些；
+3）开放站点增加最多和减少最多的国家/地区分别是哪些；
+4）提醒读者：本月新增覆盖的国家/地区会抬高总量，要看「可比口径」。
+
+只引用 changes 里出现过的条目和数字，不要补充数据里没有的国家或数字。</pre>
+            </div>
+        </section>
+
         <section class="section">
             <h2>法律声明</h2>
             <p><strong>独立声明：</strong>本站是独立的第三方数据追踪项目，与 Tesla, Inc.（特斯拉公司）及其关联公司不存在任何隶属、授权、认可或赞助关系。</p>
@@ -68,5 +134,45 @@
     </main>
 </div>
 <script src="site-footer.js"></script>
+<script>
+/* AI 提示词：数据地址跟随当前站点（预览站/主站各自生效），并处理「复制提示词」按钮 */
+(function () {
+    var base = new URL('./', location.href).href;
+    var nodes = document.querySelectorAll('.prompt-text');
+    for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].textContent.replace(/https:\/\/tesla\.gann\.ing\//g, base);
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+            catch (e) { reject(e); }
+            document.body.removeChild(ta);
+        });
+    }
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute('data-copy'));
+        if (!target) return;
+        var label = btn.textContent;
+        copyText(target.textContent).then(function () {
+            btn.classList.add('copied');
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.classList.remove('copied'); btn.textContent = label; }, 1600);
+        }).catch(function () {
+            btn.textContent = '复制失败';
+            setTimeout(function () { btn.textContent = label; }, 2000);
+        });
+    });
+})();
+</script>
 </body>
 </html>
