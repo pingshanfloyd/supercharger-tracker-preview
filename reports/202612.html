@@ -70,6 +70,9 @@
   ]
 }
 </script>
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="../site-header.css">
 <link rel="stylesheet" href="../site-footer.css">
