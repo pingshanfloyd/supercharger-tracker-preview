@@ -1028,7 +1028,7 @@ function pdc(name) {
 
 function renderMain() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const lang = localStorage.getItem('tesla-tracker-lang') || 'CN';
+    const lang = 'CN'; // 英文版尚未上线：语言固定中文，语言按钮保留占位
     const stallOpenRate = D.totalStalls > 0 ? (D.openStalls / D.totalStalls * 100) : 0;
     let html = `
     <div class="site-header" id="siteHeader">
@@ -1062,7 +1062,7 @@ function renderMain() {
                         <path d="m20 20-3.6-3.6"></path>
                     </svg>
                 </button>
-                <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="${lang === 'EN' ? 'Switch language, current English' : '切换语言，当前中文'}">${lang}</button>
+                <button class="icon-btn lang-btn" id="langToggle" type="button" aria-disabled="true" title="英文版筹备中" aria-label="切换语言，当前中文">${lang}</button>
                 <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="${isLight ? '切换到暗色模式' : '切换到亮色模式'}">
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="12" cy="12" r="4"></circle>
@@ -1341,6 +1341,7 @@ function closeModuleDialog() {
 document.addEventListener('click', function(e) {
     const langBtn = e.target.closest('#langToggle');
     if (langBtn) {
+        if (langBtn.getAttribute('aria-disabled') === 'true') return; // 英文版尚未上线
         const next = (localStorage.getItem('tesla-tracker-lang') || 'CN') === 'CN' ? 'EN' : 'CN';
         localStorage.setItem('tesla-tracker-lang', next);
         document.documentElement.lang = next === 'EN' ? 'en' : 'zh-CN';
@@ -1461,7 +1462,7 @@ function toggleRowExpand(rowEl, cn) {
 renderMain();
 
 (function() {
-    const savedLang = localStorage.getItem('tesla-tracker-lang') || 'CN';
+    const savedLang = 'CN';
     document.documentElement.lang = savedLang === 'EN' ? 'en' : 'zh-CN';
     document.documentElement.setAttribute('data-lang', savedLang);
     const q = new URLSearchParams(window.location.search).get('q');
