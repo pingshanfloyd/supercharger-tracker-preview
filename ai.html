@@ -53,7 +53,7 @@
                 <pre class="prompt-text" id="prompt-3">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–8 节，然后按第 8 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。</pre>
             </div>
 
-            <p>提示词里的地址会跟随当前站点（预览站 / 主站各自生效）。全文见 <a href="llms.txt">llms.txt</a>。</p>
+            <p>完整说明见 <a href="llms.txt">llms.txt</a>。</p>
         </section>
 
         <div id="siteFooterMount"></div>
@@ -61,7 +61,7 @@
 </div>
 <script src="site-footer.js"></script>
 <script>
-/* AI 提示词：数据地址跟随当前站点（预览站/主站各自生效），并处理「复制提示词」按钮 */
+/* AI 提示词：把提示词里的数据地址替换为当前站点地址，并处理「复制提示词」按钮 */
 (function () {
     var base = new URL('./', location.href).href;
     var nodes = document.querySelectorAll('.prompt-text');
