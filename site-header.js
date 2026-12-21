@@ -124,6 +124,19 @@
     const langBtn = document.getElementById('langToggle');
     const themeBtn = document.getElementById('themeToggle');
 
+    // 主题色同步浏览器界面颜色（theme-color）
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    function syncThemeColor() {
+        if (!themeColorMeta) return;
+        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'light' ? '#f7f8fa' : '#0a0a0f');
+    }
+    syncThemeColor();
+
+    // 子页正文仅中文：移除语言切换按钮并固定 zh-CN，避免按钮空转、避免把中文页标成 lang=en
+    if (langBtn) langBtn.remove();
+    document.documentElement.lang = 'zh-CN';
+    document.documentElement.removeAttribute('data-lang');
+
     function closeMobileMenu() {
         if (mobileMenu) mobileMenu.hidden = true;
         if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
@@ -166,6 +179,7 @@
             if (next === 'dark') document.documentElement.removeAttribute('data-theme');
             else document.documentElement.setAttribute('data-theme', 'light');
             localStorage.setItem('tesla-tracker-theme', next);
+            syncThemeColor();
             themeBtn.setAttribute('aria-label', next === 'light' ? '切换到暗色模式' : '切换到亮色模式');
         });
     }
