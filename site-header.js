@@ -36,7 +36,7 @@
         { key: 'reports', label: '报告', href: root + 'reports/' },
         { key: 'map', label: '地图', href: root + 'map.html' },
         { key: 'charts', label: '图表', href: root + 'charts.html' },
-        { key: 'data', label: '数据', href: root + 'data.html' },
+        { key: 'ai', label: 'AI', href: root + 'ai.html' },
         { key: 'about', label: '关于本站', href: root + 'about.html' }
     ];
     const navHtml = navItems.map(item =>

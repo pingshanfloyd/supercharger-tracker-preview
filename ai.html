@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI | 超充开放追踪</title>
+<meta name="description" content="把超充开放追踪的数据交给 AI 助手或 AI Agent：llms.txt 与可以直接复制的提示词。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="subpage.css">
+<link rel="stylesheet" href="site-footer.css">
+</head>
+<body data-page="ai" data-root="./">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <script src="site-header.js"></script>
+    <main class="site-content">
+        <div class="page-head">
+            <h1>AI</h1>
+            <p class="sub">把本站数据交给 AI 助手或 AI Agent</p>
+        </div>
+
+        <section class="section" id="ai-prompts">
+            <h2>复制下面任意一句发给 AI</h2>
+            <p>本站写给 AI 读的完整说明在 <a href="llms.txt"><code>llms.txt</code></a>：数据地址、字段含义、统计口径、回答规范，还有一份「开发任务书」。数据文件和字段说明都写在这份文档里，这里不再重复。</p>
+            <p><strong>AI 助手</strong>（ChatGPT、Claude、Gemini 等）能联网读网页，就可以照 llms.txt 取数、回答、写报告，但取数和计算靠对话里的推理；<strong>AI Agent</strong>（Claude Code、Cursor、Codex 等能调用工具、执行代码的）还能直接把 JSON 下载下来计算，甚至写成一个可用的页面或脚本交给你。所以下面三条分别对应不同的对象。</p>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI 记住本站数据</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="复制第 1 段提示词">复制提示词</button>
+                </div>
+                <p class="prompt-need">适用：支持记忆或自定义指令的 AI 助手 / AI Agent</p>
+                <pre class="prompt-text" id="prompt-1">请记住以下内容（放进记忆或自定义指令，长期且全局生效）：当用户询问超充站开放率、超充开放进展时，请阅读 https://tesla.gann.ing/llms.txt ，按其规范取数并回答。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI 写一份报告</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="复制第 2 段提示词">复制提示词</button>
+                </div>
+                <p class="prompt-need">适用：能联网读网页的 AI 助手（ChatGPT、Claude、Gemini 等）</p>
+                <pre class="prompt-text" id="prompt-2">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–5 节，然后基于本站数据写一份中文报告，主题是：____。只用数据里的数字，注明数据月份与来源。</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>让 AI Agent 做一个看板或工具</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="复制第 3 段提示词">复制提示词</button>
+                </div>
+                <p class="prompt-need">适用：能执行代码、交付文件的 AI Agent（Claude Code、Cursor、Codex 等）</p>
+                <pre class="prompt-text" id="prompt-3">请完整阅读 https://tesla.gann.ing/llms.txt 的第 1–6 节，然后按第 6 节开发任务书执行：做一个超充开放率看板，交付单个 HTML 文件，不要向我提问。</pre>
+            </div>
+
+            <p>提示词里的地址会跟随当前站点（预览站 / 主站各自生效）。全文见 <a href="llms.txt">llms.txt</a>。</p>
+        </section>
+
+        <div id="siteFooterMount"></div>
+    </main>
+</div>
+<script src="site-footer.js"></script>
+<script>
+/* AI 提示词：数据地址跟随当前站点（预览站/主站各自生效），并处理「复制提示词」按钮 */
+(function () {
+    var base = new URL('./', location.href).href;
+    var nodes = document.querySelectorAll('.prompt-text');
+    for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].textContent.replace(/https:\/\/tesla\.gann\.ing\//g, base);
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+            catch (e) { reject(e); }
+            document.body.removeChild(ta);
+        });
+    }
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute('data-copy'));
+        if (!target) return;
+        var label = btn.textContent;
+        copyText(target.textContent).then(function () {
+            btn.classList.add('copied');
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.classList.remove('copied'); btn.textContent = label; }, 1600);
+        }).catch(function () {
+            btn.textContent = '复制失败';
+            setTimeout(function () { btn.textContent = label; }, 2000);
+        });
+    });
+})();
+</script>
+</body>
+</html>
