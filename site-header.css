@@ -523,3 +523,79 @@
         .site-header .theme-toggle { width: 32px; height: 32px; }
         .site-header .lang-btn { min-width: 32px; padding: 0 6px; font-size: 10.5px; }
     }
+
+    /* 语言切换：地球图标 + 下拉菜单（当前语言用主色高亮，不打勾） */
+    .site-header .lang-wrap {
+        position: relative;
+        display: inline-flex;
+    }
+    .site-header .lang-btn {
+        width: auto;
+        min-width: 36px;
+        padding: 0 8px;
+        font-size: inherit;
+    }
+    .site-header .lang-btn svg { width: 18px; height: 18px; display: block; }
+    .site-header .lang-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 70;
+        min-width: 132px;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        background: var(--sh-bg);
+        border: 1px solid var(--sh-border);
+        border-radius: 10px;
+        box-shadow: var(--sh-shadow);
+    }
+    .site-header .lang-menu[hidden] { display: none; }
+    .site-header .lang-item {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--sh-text);
+        font-size: 13px;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .site-header .lang-item:hover { background: rgba(106, 169, 255, 0.10); }
+    .site-header .lang-item.current {
+        color: var(--sh-orange);
+        font-weight: 700;
+        background: rgba(255, 122, 89, 0.10);
+    }
+    .site-header .mobile-lang-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+        padding: 8px 8px 2px;
+        border-top: 1px solid var(--sh-border);
+    }
+    .site-header .mobile-lang {
+        flex: 1;
+        text-align: center;
+        padding: 8px 6px;
+        border-radius: 8px;
+        color: var(--sh-text);
+        font-size: 13px;
+        text-decoration: none;
+        box-shadow: inset 0 0 0 1px var(--sh-control-border);
+    }
+    .site-header .mobile-lang.current {
+        color: var(--sh-orange);
+        font-weight: 700;
+        box-shadow: inset 0 0 0 1px rgba(255, 122, 89, 0.45);
+    }
+    /* 英文站长品牌名：收紧字号与间距，避免与日期 chip 挤在一起 */
+    .site-header .brand { overflow: hidden; }
+    .site-header .brand a { min-width: 0; }
+    .site-header .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    [data-lang="en"] .site-header .brand { font-size: 15px; letter-spacing: -0.4px; }
+    [data-lang="en"] .site-header .brand a { gap: 6px; }
+    [data-lang="en"] .site-header .bolt { width: 19px; height: 19px; }
+    [data-lang="en"] .site-header .topbar-inner { gap: 11px; }
+    @media (max-width: 560px) { [data-lang="en"] .site-header .brand { font-size: 13px; } }

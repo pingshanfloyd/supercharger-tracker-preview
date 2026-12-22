@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charts | Supercharger Openness Tracker</title>
+<meta name="description" content="Global monthly trend, country history and metric ranking charts for Supercharger stalls.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/charts.html">
+<link rel="alternate" hreflang="zh-CN" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/charts.html">
+<link rel="alternate" hreflang="en" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/charts.html">
+<link rel="alternate" hreflang="x-default" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/charts.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/charts.html">
+<meta property="og:title" content="Charts | Supercharger Openness Tracker">
+<meta property="og:description" content="Global monthly trend, country history and metric ranking charts for Supercharger stalls.">
+<meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<meta property="og:site_name" content="Supercharger Openness Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Charts | Supercharger Openness Tracker">
+<meta name="twitter:description" content="Global monthly trend, country history and metric ranking charts for Supercharger stalls.">
+<meta name="twitter:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../site-header.css">
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="../site-footer.css">
+<link rel="stylesheet" href="../charts.css">
+</head>
+<body data-page="charts" data-root="../">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <script src="../site-i18n.js"></script>
+    <script src="../site-header.js"></script>
+    <main class="charts-wrap">
+        <div class="page-head">
+            <h1>Charts</h1>
+            <p class="sub">Global monthly trend, country history and metric rankings</p>
+        </div>
+
+        <div class="charts-meta" role="group" aria-label="Data period">
+            <span class="meta-chip">Data as of <b id="periodLabel">—</b></span>
+            <span class="meta-chip">Public DC chargers updated <b id="dcUpdated">—</b></span>
+        </div>
+
+        <section class="chart-card" id="trendCard">
+            <div class="chart-head">
+                <div>
+                    <h2>Global Supercharger stalls and openness trend</h2>
+                    <p class="chart-sub">Total stalls, open stalls and open rate</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="trendPng">Export PNG</button>
+                    <button type="button" class="chart-btn" id="trendCsv">Export CSV</button>
+                </div>
+            </div>
+            <div class="chart-legend" id="trendLegend" role="group" aria-label="Legend"></div>
+            <div class="chart-stage" id="trendStage">
+                <svg id="trendChart" role="img" aria-label="Monthly trend of total Supercharger stalls, open stalls and open rate"></svg>
+                <div class="chart-tooltip" id="trendTooltip" hidden></div>
+                <div class="chart-loading" id="trendLoading">Loading chart data…</div>
+                <div class="chart-error" id="trendError" hidden></div>
+            </div>
+            <div class="chart-foot" id="trendFoot"></div>
+        </section>
+
+        <section class="chart-card" id="countryCard">
+            <div class="chart-head">
+                <div>
+                    <h2>Country/region history</h2>
+                    <p class="chart-sub">Pick countries or regions to see how four metrics changed over time</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="countryPng">Export PNG</button>
+                    <button type="button" class="chart-btn" id="countryCsv">Export CSV</button>
+                </div>
+            </div>
+
+            <div class="country-toolbar">
+                <div class="country-picker" id="countryPicker">
+                    <input id="countryPickSearch" class="chart-input country-search" type="search" placeholder="Search countries/regions, multiple allowed…" aria-label="Search countries or regions" autocomplete="off">
+                    <div class="country-dropdown" id="countryDropdown" hidden></div>
+                </div>
+                <div class="country-selected" id="countrySelected"></div>
+                <button type="button" class="chart-btn country-clear" id="countryClear">Clear</button>
+                <span class="country-notice" id="countryNotice" hidden></span>
+            </div>
+
+            <div class="chart-legend" id="countryLegend"></div>
+            <div class="country-empty" id="countryEmpty" hidden></div>
+            <div class="country-grid" id="countryGrid">
+                <div class="country-mini" data-metric="totalStalls">
+                    <div class="mini-head"><h3>Total stalls</h3><span>stalls</span></div>
+                    <div class="mini-stage" id="countryTotalStage">
+                        <svg id="countryTotalChart" role="img" aria-label="Historical total Supercharger stalls for selected countries"></svg>
+                        <div class="chart-tooltip" id="countryTotalTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="openStalls">
+                    <div class="mini-head"><h3>Open stalls</h3><span>stalls</span></div>
+                    <div class="mini-stage" id="countryOpenStage">
+                        <svg id="countryOpenChart" role="img" aria-label="Historical open stalls for selected countries"></svg>
+                        <div class="chart-tooltip" id="countryOpenTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="stallOpenPct">
+                    <div class="mini-head"><h3>Open rate</h3><span>%</span></div>
+                    <div class="mini-stage" id="countryRateStage">
+                        <svg id="countryRateChart" role="img" aria-label="Historical stall open rate for selected countries"></svg>
+                        <div class="chart-tooltip" id="countryRateTooltip" hidden></div>
+                    </div>
+                </div>
+                <div class="country-mini" data-metric="publicDcSharePct">
+                    <div class="mini-head"><h3>Open stalls as share of public DC</h3><span>%</span></div>
+                    <div class="mini-stage" id="countryShareStage">
+                        <svg id="countryShareChart" role="img" aria-label="Historical share of open stalls in public DC chargers for selected countries"></svg>
+                        <div class="chart-tooltip" id="countryShareTooltip" hidden></div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-foot" id="countryFoot"></div>
+        </section>
+
+        <section class="chart-card" id="rankCard">
+            <div class="chart-head">
+                <div>
+                    <h2>Country/region rankings</h2>
+                    <p class="chart-sub" id="rankSub">Sorted by open rate, highest first</p>
+                </div>
+                <div class="chart-actions">
+                    <button type="button" class="chart-btn" id="rankPng">Export PNG</button>
+                    <button type="button" class="chart-btn" id="rankCsv">Export CSV</button>
+                </div>
+            </div>
+
+            <div class="rank-toolbar">
+                <div class="metric-tabs" id="rankMetrics" role="tablist" aria-label="Ranking metric">
+                    <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">Total stalls</button>
+                    <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">Open stalls</button>
+                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">Open rate</button>
+                    <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">Share of public DC</button>
+                </div>
+                <div class="rank-filters">
+                    <select id="rankMarket" class="chart-select" aria-label="Filter by market">
+                        <option value="all">All markets</option>
+                    </select>
+                    <input id="rankSearch" class="chart-input" type="search" placeholder="Search countries/regions…" aria-label="Search countries or regions" autocomplete="off">
+                    <select id="rankTopN" class="chart-select" aria-label="Number of rows">
+                        <option value="10">Top 10</option>
+                        <option value="20" selected>Top 20</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-legend" id="rankLegend"></div>
+            <div class="chart-stage rank-stage" id="rankStage">
+                <svg id="rankChart" role="img" aria-label="Horizontal bar chart of country/region metric rankings"></svg>
+                <div class="chart-tooltip" id="rankTooltip" hidden></div>
+            </div>
+            <div class="chart-foot" id="rankFoot"></div>
+        </section>
+
+        <div id="siteFooterMount"></div>
+    </main>
+</div>
+<script src="../vendor/d3.min.js"></script>
+<script src="../site-footer.js"></script>
+<script src="../charts.js"></script>
+</body>
+</html>

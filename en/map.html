@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Map | Supercharger Openness Tracker</title>
+<meta name="description" content="Supercharger stalls, open stalls, open rate and open stalls as a share of public DC chargers, by country and region.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/map.html">
+<link rel="alternate" hreflang="zh-CN" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/map.html">
+<link rel="alternate" hreflang="en" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/map.html">
+<link rel="alternate" hreflang="x-default" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/map.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/map.html">
+<meta property="og:title" content="Map | Supercharger Openness Tracker">
+<meta property="og:description" content="Supercharger stalls, open stalls, open rate and open stalls as a share of public DC chargers, by country and region.">
+<meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<meta property="og:site_name" content="Supercharger Openness Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Map | Supercharger Openness Tracker">
+<meta name="twitter:description" content="Supercharger stalls, open stalls, open rate and open stalls as a share of public DC chargers, by country and region.">
+<meta name="twitter:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../site-header.css">
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="../site-footer.css">
+<link rel="stylesheet" href="../map.css">
+</head>
+<body data-page="map" data-root="../">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <script src="../site-i18n.js"></script>
+    <script src="../site-header.js"></script>
+    <main class="map-wrap">
+        <div class="page-head">
+            <h1>Map</h1>
+            <p class="sub">Supercharger stalls and openness by country and region</p>
+        </div>
+
+        <div class="map-meta" role="group" aria-label="Data period">
+            <span class="meta-chip">Data as of <b id="periodLabel">—</b></span>
+            <span class="meta-chip">Public DC chargers updated <b id="dcUpdated">—</b></span>
+        </div>
+
+        <section class="map-toolbar" aria-label="Map controls">
+            <div class="map-toolbar-left">
+                <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="Choose a metric">
+                    <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">Total stalls</button>
+                    <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">Open stalls</button>
+                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">Open rate</button>
+                    <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">Share of public DC</button>
+                </div>
+                <button type="button" class="map-btn map-reset" id="resetView" title="Reset map zoom">Reset view</button>
+            </div>
+            <div class="map-actions">
+                <button type="button" class="map-btn" id="exportPng">Export PNG</button>
+                <button type="button" class="map-btn" id="exportCsv">Export CSV</button>
+            </div>
+        </section>
+
+        <div class="map-layout">
+            <section class="map-card" aria-label="World heat map">
+                <div class="map-card-head">
+                    <div>
+                        <h2 id="mapTitle">Open rate</h2>
+                        <p id="mapDesc">Open stalls ÷ total Supercharger stalls</p>
+                    </div>
+                    <div class="map-legend" id="mapLegend" role="group" aria-label="Legend"></div>
+                </div>
+                <div class="map-stage" id="mapStage">
+                    <svg id="worldMap" role="img" aria-label="World heat map coloured by country and region"></svg>
+                    <div class="map-tooltip" id="mapTooltip" hidden></div>
+                    <div class="map-loading" id="mapLoading">Loading map data…</div>
+                    <div class="map-error" id="mapError" hidden></div>
+                </div>
+                <div class="map-card-foot">
+                    <span id="mapFoot">Darker means higher · Countries without data are grey</span>
+                    <span class="map-hint">Scroll to zoom · Drag to pan · Click a country for details</span>
+                </div>
+            </section>
+
+            <aside class="map-side" aria-label="Country list and details">
+                <div class="side-block search-block">
+                    <label for="mapCountrySearch">Search countries/regions</label>
+                    <div class="search-field">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+                        <input id="mapCountrySearch" type="search" placeholder="Try United States / Germany / US" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="side-block">
+                    <div class="side-title">Region</div>
+                    <div class="region-filters" id="regionFilters" role="group" aria-label="Filter by region">
+                        <button type="button" class="region-btn active" data-region="all">All</button>
+                        <button type="button" class="region-btn" data-region="americas">Americas</button>
+                        <button type="button" class="region-btn" data-region="europe">Europe</button>
+                        <button type="button" class="region-btn" data-region="asia_pacific">Asia Pacific</button>
+                        <button type="button" class="region-btn" data-region="middle_east_africa">Middle East &amp; Africa</button>
+                    </div>
+                </div>
+
+                <div class="side-block detail-block" id="detailBlock" hidden></div>
+
+                <div class="side-block list-block">
+                    <div class="side-title-row">
+                        <span>Country/region</span>
+                        <span id="listCount">—</span>
+                    </div>
+                    <div class="country-list" id="countryList"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div id="siteFooterMount"></div>
+    </main>
+</div>
+<script src="../vendor/d3.min.js"></script>
+<script src="../vendor/topojson-client.min.js"></script>
+<script src="../site-footer.js"></script>
+<script src="../map.js"></script>
+</body>
+</html>

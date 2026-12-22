@@ -1,6 +1,29 @@
 (function () {
     'use strict';
 
+    var I18N = window.SITE_I18N || { lang: 'cn', T: function (c, e) { return c; }, name: function (m) { return (m && m.name) || ''; }, match: function () { return true; }, dataBase: 'data/' };
+    var T = I18N.T;
+
+    // 数据文件里的市场 / 单位 / 报告期标签是中文：英文站优先用数据自带的 *En 字段，缺省时用本地映射兜底
+    var MARKET_EN = { americas: 'Americas', europe: 'Europe', asia_pacific: 'Asia-Pacific', middle_east_africa: 'Middle East & Africa' };
+    var UNIT_EN = { port: 'ports', charging_point: 'charging points', connector: 'connectors', gun: 'guns', pile: 'piles', station: 'stations', outlet: 'outlets', device: 'units', unit: 'units' };
+    var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // 「2026-11」→「Nov 2026」，给英文站用
+    function enMonthLabel(period) {
+        const matched = /^(\d{4})-(\d{1,2})/.exec(String(period || ''));
+        if (!matched) return '';
+        const month = MONTH_EN[Number(matched[2]) - 1];
+        return month ? month + ' ' + matched[1] : '';
+    }
+
+    // 数据质量标签：中文页沿用数据里的 qualityLegend，英文页用本地标签
+    var QUALITY_LABELS = {
+        official: T('官方统计', 'Official statistics'),
+        industry: T('行业/第三方统计', 'Industry / third-party statistics'),
+        estimate: T('估算', 'Estimate')
+    };
+
     const $ = (id) => document.getElementById(id);
 
     const stage = $('mapStage');
@@ -14,26 +37,26 @@
 
     const METRICS = {
         totalStalls: {
-            label: '超充桩总数',
-            desc: '超充桩总数量',
+            label: T('超充桩总数', 'Supercharger stalls'),
+            desc: T('超充桩总数量', 'Total number of supercharger stalls'),
             type: 'count',
             get: (r) => r.totalStalls
         },
         openStalls: {
-            label: '开放桩数量',
-            desc: '向其他品牌车型开放的超充桩数量',
+            label: T('开放桩数量', 'Open stalls'),
+            desc: T('向其他品牌车型开放的超充桩数量', 'Supercharger stalls open to other brands'),
             type: 'count',
             get: (r) => r.openStalls
         },
         stallOpenPct: {
-            label: '桩开放率',
-            desc: '开放桩 ÷ 超充桩总数',
+            label: T('桩开放率', 'Stall open rate'),
+            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total supercharger stalls'),
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
-            label: '开放桩占公共直流桩比例',
-            desc: '开放桩 ÷ 当地公共直流桩数量（含全部品牌）',
+            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
+            desc: T('开放桩 ÷ 当地公共直流桩数量（含全部品牌）', 'Open stalls ÷ local public DC chargers (all brands)'),
             type: 'pct',
             get: (r) => r.publicDcSharePct
         }
@@ -47,6 +70,7 @@
         rowByIso: new Map(),
         featureByIso: new Map(),
         marketLabels: {},
+        marketLabelsEn: {},
         metric: 'stallOpenPct',
         region: 'all',
         search: '',
@@ -139,18 +163,22 @@
     }
 
     function marketLabel(id) {
-        return state.marketLabels[id] || id || '';
+        const cn = state.marketLabels[id] || id || '';
+        if (I18N.lang !== 'en') return cn;
+        return state.marketLabelsEn[id] || MARKET_EN[id] || cn;
     }
 
     function qualityLabel(quality) {
         if (!quality) return '—';
         const legend = state.data && state.data.publicDcMeta && state.data.publicDcMeta.qualityLegend;
-        if (legend && legend[quality]) return legend[quality];
-        return {
-            official: '官方统计',
-            industry: '行业/第三方统计',
-            estimate: '估算'
-        }[quality] || quality;
+        if (I18N.lang === 'en') return QUALITY_LABELS[quality] || quality;
+        return (legend && legend[quality]) || QUALITY_LABELS[quality] || quality;
+    }
+
+    function reportLabelText() {
+        const report = (state.data && state.data.report) || {};
+        const cn = report.label || report.period || '—';
+        return T(cn, report.labelEn || enMonthLabel(report.period) || cn);
     }
 
     function periodKey() {
@@ -168,8 +196,10 @@
         });
 
         state.marketLabels = {};
+        state.marketLabelsEn = {};
         (data.markets || []).forEach((market) => {
             state.marketLabels[market.id] = market.label;
+            state.marketLabelsEn[market.id] = market.labelEn || MARKET_EN[market.id] || '';
         });
 
         state.rows = Object.entries(data.countries_regions || {}).map(([iso2, country]) => {
@@ -193,13 +223,16 @@
 
             return {
                 iso2: iso2,
-                name: (metaEntry && metaEntry.name) || iso2,
+                name: I18N.name(metaEntry) || iso2,
+                cnName: (metaEntry && metaEntry.name) || iso2,
+                meta: metaEntry || { iso2: iso2, name: (metaEntry && metaEntry.name) || iso2 },
                 market: country.market || (metaEntry && metaEntry.market) || '',
                 totalStalls: totalStalls,
                 openStalls: openStalls,
                 stallOpenPct: stallOpenPct,
                 publicDc: publicDcCount,
                 publicDcUnit: publicDc.unitLabel || '',
+                publicDcUnitEn: publicDc.unitLabelEn || UNIT_EN[publicDc.unit] || '',
                 publicDcAsOf: publicDc.asOf || '',
                 publicDcQuality: publicDc.quality || '',
                 publicDcSharePct: publicDcSharePct
@@ -231,11 +264,11 @@
             const metaEntry = metaCountries[key] || null;
             const iso2 = metaEntry && metaEntry.iso2 ? metaEntry.iso2 : null;
             const row = iso2 ? state.rowByIso.get(iso2) : null;
-            const name = (metaEntry && metaEntry.name) ||
+            const name = I18N.name(metaEntry) ||
                 (row && row.name) ||
                 (feature.properties && feature.properties.name) ||
                 iso2 ||
-                '未知';
+                T('未知', 'Unknown');
 
             const item = Object.assign({}, feature, {
                 iso2: iso2,
@@ -255,13 +288,13 @@
         const report = state.data.report || {};
         const publicDcMeta = state.data.publicDcMeta || {};
 
-        $('periodLabel').textContent = report.label || report.period || '—';
+        $('periodLabel').textContent = reportLabelText();
         $('dcUpdated').textContent = publicDcMeta.updated || '—';
         $('mapTitle').textContent = def.label;
         $('mapDesc').textContent = def.desc;
         $('mapFoot').textContent = def.type === 'count'
-            ? '颜色越深数量越多 · 对数色阶 · 无数据国家/地区显示为灰色'
-            : '颜色越深比例越高 · 无数据国家/地区显示为灰色';
+            ? T('颜色越深数量越多 · 对数色阶 · 无数据国家/地区显示为灰色', 'Darker = more stalls · log scale · grey means no data')
+            : T('颜色越深比例越高 · 无数据国家/地区显示为灰色', 'Darker = higher share · grey means no data');
 
         document.querySelectorAll('.metric-tab').forEach((button) => {
             const selected = button.dataset.metric === state.metric;
@@ -282,13 +315,13 @@
 
         const left = def.type === 'count' ? '1' : '0%';
         const right = def.type === 'count' ? fmtInt(max) : fmtPct(max);
-        const scaleLabel = def.type === 'count' ? '对数色阶' : '线性色阶';
+        const scaleLabel = def.type === 'count' ? T('对数色阶', 'Log scale') : T('线性色阶', 'Linear scale');
 
         $('mapLegend').innerHTML =
             '<div class="legend-title">' + esc(scaleLabel) + ' · ' + esc(def.label) + '</div>' +
             '<div class="legend-bar" style="background:linear-gradient(90deg, ' + stops + ')"></div>' +
             '<div class="legend-labels"><span>' + esc(left) + '</span><span>' + esc(right) + '</span></div>' +
-            '<div class="legend-note">灰色 = 无数据</div>';
+            '<div class="legend-note">' + esc(T('灰色 = 无数据', 'Grey = no data')) + '</div>';
     }
 
     function renderMap(preserveZoom) {
@@ -392,19 +425,20 @@
                 '</div>';
         };
 
+        const dcUnit = T(row.publicDcUnit || '', row.publicDcUnitEn || row.publicDcUnit || '');
         const dcLine = row.publicDc != null
-            ? '公共直流桩：' + fmtInt(row.publicDc) + ' ' + esc(row.publicDcUnit || '')
-            : '公共直流桩：暂无数据';
+            ? T('公共直流桩：', 'Public DC chargers: ') + fmtInt(row.publicDc) + ' ' + esc(dcUnit)
+            : T('公共直流桩：暂无数据', 'Public DC chargers: no data');
 
         tooltip.innerHTML =
             '<div class="tt-head"><strong>' + esc(row.name) + '</strong><em>' + esc(marketLabel(row.market)) + '</em></div>' +
             '<div class="tt-grid">' +
-                ttItem('totalStalls', '超充桩总数') +
-                ttItem('openStalls', '开放桩数量') +
-                ttItem('stallOpenPct', '桩开放率') +
-                ttItem('publicDcSharePct', '占公共直流桩') +
+                ttItem('totalStalls', T('超充桩总数', 'Supercharger stalls')) +
+                ttItem('openStalls', T('开放桩数量', 'Open stalls')) +
+                ttItem('stallOpenPct', T('桩开放率', 'Stall open rate')) +
+                ttItem('publicDcSharePct', T('占公共直流桩', 'Of public DC')) +
             '</div>' +
-            '<div class="tt-note">' + dcLine + '<br>更新 ' + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>';
+            '<div class="tt-note">' + dcLine + '<br>' + esc(T('更新 ', 'Updated ')) + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>';
 
         tooltip.hidden = false;
         positionTooltip(event);
@@ -465,31 +499,42 @@
                 '</div>';
         };
 
+        const dcUnit = T(row.publicDcUnit || '', row.publicDcUnitEn || row.publicDcUnit || '');
         const dcText = row.publicDc != null
-            ? fmtInt(row.publicDc) + ' ' + esc(row.publicDcUnit || '')
-            : '暂无数据';
+            ? fmtInt(row.publicDc) + ' ' + esc(dcUnit)
+            : T('暂无数据', 'No data');
 
         detailEl.innerHTML =
             '<div class="detail-head">' +
                 '<div><span class="detail-eyebrow">' + esc(marketLabel(row.market)) + '</span><h3>' + esc(row.name) + '</h3></div>' +
-                '<button type="button" class="detail-close" data-close-detail aria-label="关闭详情">×</button>' +
+                '<button type="button" class="detail-close" data-close-detail aria-label="' + esc(T('关闭详情', 'Close details')) + '">×</button>' +
             '</div>' +
             '<div class="detail-grid">' +
-                detailItem('totalStalls', '超充桩总数') +
-                detailItem('openStalls', '开放桩数量') +
-                detailItem('stallOpenPct', '桩开放率') +
-                detailItem('publicDcSharePct', '占公共直流桩') +
+                detailItem('totalStalls', T('超充桩总数', 'Supercharger stalls')) +
+                detailItem('openStalls', T('开放桩数量', 'Open stalls')) +
+                detailItem('stallOpenPct', T('桩开放率', 'Stall open rate')) +
+                detailItem('publicDcSharePct', T('占公共直流桩', 'Of public DC')) +
             '</div>' +
-            '<div class="detail-note">公共直流桩：' + dcText + '<br>更新 ' + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>' +
-            '<a class="detail-link" href="./?q=' + encodeURIComponent(row.name) + '">在主页查看该国站点 →</a>';
+            '<div class="detail-note">' + esc(T('公共直流桩：', 'Public DC chargers: ')) + dcText + '<br>' + esc(T('更新 ', 'Updated ')) + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>' +
+            '<a class="detail-link" href="./?q=' + encodeURIComponent(row.iso2) + '">' + esc(T('在主页查看该国站点 →', 'View this country on the home page →')) + '</a>';
+    }
+
+    // 搜索命中：先判精确 iso2 / 别名（US、UK、UAE…），两位字母代码不再参与名称子串匹配，
+    // 否则英文名里带 "us" 的国家（Belarus、Cyprus…）会被 "US" 一起搜出来
+    function searchHit(row, q) {
+        if (!q) return true;
+        if (I18N.match({ iso2: row.iso2, name: '', nameEn: '' }, q)) return true;
+        if (/^[a-z]{2}$/.test(q)) return false;
+        return row.name.toLowerCase().includes(q) ||
+            (row.cnName || '').toLowerCase().includes(q) ||
+            I18N.match(row.meta, q);
     }
 
     function filteredRows() {
         const q = state.search;
         return state.rows.filter((row) => {
             const regionOk = state.region === 'all' || row.market === state.region;
-            const searchOk = !q || row.name.toLowerCase().includes(q) || row.iso2.toLowerCase().includes(q);
-            return regionOk && searchOk;
+            return regionOk && searchHit(row, q);
         });
     }
 
@@ -500,18 +545,18 @@
         rows.sort((a, b) => {
             const va = getValue(a, metric);
             const vb = getValue(b, metric);
-            if (va == null && vb == null) return a.name.localeCompare(b.name, 'zh');
+            if (va == null && vb == null) return a.name.localeCompare(b.name, I18N.lang === 'en' ? 'en' : 'zh');
             if (va == null) return 1;
             if (vb == null) return -1;
             return vb - va;
         });
 
         $('listCount').textContent = rows.length === state.rows.length
-            ? state.rows.length + ' 个'
+            ? T(state.rows.length + ' 个', state.rows.length + ' countries')
             : rows.length + ' / ' + state.rows.length;
 
         if (!rows.length) {
-            listEl.innerHTML = '<div class="empty">没有匹配的国家/地区</div>';
+            listEl.innerHTML = '<div class="empty">' + esc(T('没有匹配的国家/地区', 'No matching country/region')) + '</div>';
             return;
         }
 
@@ -575,12 +620,19 @@
     function exportCsv() {
         if (!state.data) return;
 
-        const rows = state.rows.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+        const rows = state.rows.slice().sort((a, b) => a.name.localeCompare(b.name, I18N.lang === 'en' ? 'en' : 'zh'));
         const headers = [
-            'ISO2', '国家/地区', '市场',
-            '超充桩总数', '开放桩数量', '桩开放率(%)',
-            '公共直流桩数量', '公共直流桩单位', '开放桩占公共直流桩比例(%)',
-            '公共直流桩日期', '公共直流桩数据质量'
+            'ISO2',
+            T('国家/地区', 'Country/Region'),
+            T('市场', 'Market'),
+            T('超充桩总数', 'Supercharger stalls'),
+            T('开放桩数量', 'Open stalls'),
+            T('桩开放率(%)', 'Stall open rate (%)'),
+            T('公共直流桩数量', 'Public DC chargers'),
+            T('公共直流桩单位', 'Public DC charger unit'),
+            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)'),
+            T('公共直流桩日期', 'Public DC data date'),
+            T('公共直流桩数据质量', 'Public DC data quality')
         ];
 
         const lines = [headers.map(csvCell).join(',')];
@@ -593,7 +645,7 @@
                 row.openStalls,
                 row.stallOpenPct == null ? '' : row.stallOpenPct.toFixed(2),
                 row.publicDc,
-                row.publicDcUnit,
+                T(row.publicDcUnit, row.publicDcUnitEn || row.publicDcUnit),
                 row.publicDcSharePct == null ? '' : row.publicDcSharePct.toFixed(2),
                 row.publicDcAsOf,
                 qualityLabel(row.publicDcQuality)
@@ -608,7 +660,7 @@
         return new Promise((resolve, reject) => {
             const image = new Image();
             image.onload = () => resolve(image);
-            image.onerror = () => reject(new Error('地图图片生成失败'));
+            image.onerror = () => reject(new Error(T('地图图片生成失败', 'Failed to render the map image')));
             image.src = src;
         });
     }
@@ -619,7 +671,7 @@
         const button = $('exportPng');
         const originalText = button.textContent;
         button.disabled = true;
-        button.textContent = '导出中…';
+        button.textContent = T('导出中…', 'Exporting…');
 
         try {
             const W = 1600;
@@ -634,7 +686,7 @@
             const muted = light ? '#5f6673' : '#8a8aa8';
             const faint = light ? '#8a94a6' : '#6a6a8a';
             const def = METRICS[state.metric];
-            const reportLabel = (state.data.report && state.data.report.label) || '';
+            const reportLabel = reportLabelText();
             const dcUpdated = (state.data.publicDcMeta && state.data.publicDcMeta.updated) || '—';
 
             ctx.fillStyle = bg;
@@ -644,7 +696,7 @@
             ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = text;
             ctx.font = '700 34px ' + FONT;
-            ctx.fillText('超充站开放地图 · ' + reportLabel, 64, 82);
+            ctx.fillText(T('超充站开放地图 · ', 'Open supercharger map · ') + reportLabel, 64, 82);
 
             ctx.fillStyle = muted;
             ctx.font = '500 20px ' + FONT;
@@ -689,9 +741,9 @@
             ctx.fillStyle = muted;
             ctx.font = '500 16px ' + FONT;
             ctx.textAlign = 'left';
-            ctx.fillText('低', 64, legendY + 34);
+            ctx.fillText(T('低', 'Low'), 64, legendY + 34);
             ctx.textAlign = 'right';
-            ctx.fillText('高', 444, legendY + 34);
+            ctx.fillText(T('高', 'High'), 444, legendY + 34);
 
             ctx.fillStyle = noDataColor();
             ctx.fillRect(500, legendY - 2, 14, 14);
@@ -699,22 +751,22 @@
             ctx.strokeRect(500, legendY - 2, 14, 14);
             ctx.fillStyle = muted;
             ctx.textAlign = 'left';
-            ctx.fillText('无数据', 522, legendY + 10);
+            ctx.fillText(T('无数据', 'No data'), 522, legendY + 10);
 
             ctx.fillStyle = faint;
             ctx.font = '500 16px ' + FONT;
             ctx.textAlign = 'right';
-            ctx.fillText('数据截至 ' + reportLabel + ' · 公共直流桩数量更新 ' + dcUpdated, W - 64, legendY + 10);
+            ctx.fillText(T('数据截至 ', 'Data as of ') + reportLabel + T(' · 公共直流桩数量更新 ', ' · public DC chargers updated ') + dcUpdated, W - 64, legendY + 10);
 
             ctx.textAlign = 'left';
-            ctx.fillText(def.type === 'count' ? '对数色阶' : '线性色阶', 64, H - 40);
+            ctx.fillText(def.type === 'count' ? T('对数色阶', 'Log scale') : T('线性色阶', 'Linear scale'), 64, H - 40);
 
             const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-            if (!blob) throw new Error('PNG 生成失败');
+            if (!blob) throw new Error(T('PNG 生成失败', 'Failed to generate PNG'));
             downloadBlob(blob, 'supercharger-map-' + periodKey() + '-' + state.metric + '.png');
         } catch (error) {
             console.error(error);
-            alert('导出 PNG 失败，请重试。');
+            alert(T('导出 PNG 失败，请重试。', 'PNG export failed. Please try again.'));
         } finally {
             button.disabled = false;
             button.textContent = originalText;
@@ -793,13 +845,13 @@
 
         try {
             const responses = await Promise.all([
-                fetch('data/countries_regions.json', { cache: 'no-store' }),
-                fetch('data/world-50m.json', { cache: 'no-store' }),
-                fetch('data/country-meta.json', { cache: 'no-store' })
+                fetch(I18N.dataBase + 'countries_regions.json', { cache: 'no-store' }),
+                fetch(I18N.dataBase + 'world-50m.json', { cache: 'no-store' }),
+                fetch(I18N.dataBase + 'country-meta.json', { cache: 'no-store' })
             ]);
 
             responses.forEach((response) => {
-                if (!response.ok) throw new Error('数据加载失败：' + response.status);
+                if (!response.ok) throw new Error(T('数据加载失败：', 'Failed to load data: ') + response.status);
             });
 
             const data = await responses[0].json();
@@ -827,7 +879,7 @@
             $('mapLoading').hidden = true;
             const errorEl = $('mapError');
             errorEl.hidden = false;
-            errorEl.textContent = '地图数据加载失败，请刷新页面重试。';
+            errorEl.textContent = T('地图数据加载失败，请刷新页面重试。', 'Failed to load map data. Please refresh the page and try again.');
         }
     }
 

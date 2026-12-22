@@ -1,0 +1,222 @@
+# Supercharger Openness Tracker
+
+> Supercharger Openness Tracker (tesla.gann.ing) tracks how Superchargers worldwide open up to EVs from other brands: per country/region it counts sites, Supercharger stalls, open sites, open stalls and the openness rate, and it updates once a month. The data is public static JSON: read-only, no login, no API key.
+
+This document is written for AI agents: sections 1–6 are enough to fetch data, answer questions and write reports; if you are going to actually build a tool, dashboard or script, follow section 8 as well. The Chinese original of this document is at ../llms.txt (relative to this file, i.e. the same document in Chinese). Human entry point: https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html (copy-ready prompts).
+
+## Document structure and how to read it
+
+- **Only fetching data, answering user questions, writing reports**: read sections 1–6.
+- **The user explicitly asks you to build a tool, dashboard or script on this site's data**: read sections 1–6 first, then follow section 8.
+- **Want to report a data problem**: see section 7.
+- **The user wants copy-ready prompts**: see section 9, or open https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html .
+- Do not write code just because this document contains section 8; do not go and file an issue just because section 7 mentions feedback.
+
+## 1. Scope
+
+- Data base URL: https://pingshanfloyd.github.io/supercharger-tracker-preview/data/ — all relative paths below are relative to this URL.
+- Coverage: country/region-level monthly aggregates for major markets worldwide; countries/regions are identified by two-letter ISO codes (e.g. US, CN, DE), Chinese names are in country-meta.json.
+- Questions it can answer: site and stall scale and openness share for a country or a region; which countries have the highest or lowest openness rate; month-over-month change in openness; breakdown by generation (v2 / v3 / v4 / urban) and by connector (nacs / tpc / ccs1); open stalls relative to local public DC chargers.
+- Questions it cannot answer: whether a specific site is open or available, site addresses and navigation, charging prices, other brands' charging networks, site-level detail, real-time status, future forecasts.
+- Frequency: updated once a month; this is a monthly snapshot, not real-time data. The current month is given by report.period / report.label in countries_regions.json. Do not claim "updated today" within the same month.
+- "Open" means only the otherEVs flag in the source data: it does not mean every stall is available in real time, and it does not mean all other-brand models are compatible.
+- Everything is static JSON, plain GET, cross-origin enabled (Access-Control-Allow-Origin: *); there is no write API and no authentication of any kind is needed.
+- If you have no network access or no HTTP tool, say that you cannot retrieve the latest data; do not make up numbers from memory.
+
+## 2. Data files and common lookups
+
+### 2.1 Data files
+
+| File | Contents | Update |
+|---|---|---|
+| [countries_regions.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/countries_regions.json) | Current month's per-country/region detail: sites, stalls, generations, connectors, public DC chargers, openness rates; contains markets, changes, archive | Monthly |
+| countries_regions-YYYYMM.json | Full snapshot of one month, e.g. [countries_regions-202611.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/countries_regions-202611.json) | Added monthly, only the most recent months are archived |
+| [country-history.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/country-history.json) | Monthly history per country: total stalls, open stalls, stall openness rate, open stalls as a share of public DC chargers | Monthly |
+| [global-history.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/global-history.json) | Global monthly totals: total stalls, open stalls, stall openness rate | Monthly |
+| [country-meta.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/country-meta.json) | Country/region metadata: Chinese name, English name, region | Occasionally |
+| [public-dc.json](https://pingshanfloyd.github.io/supercharger-tracker-preview/data/public-dc.json) | Public DC charger stock per country (the denominator of "open stalls as a share of public DC chargers") | Quarterly |
+
+> world-50m.json (about 750 KB), the world boundary file used by the map page, has nothing to do with the data analysis; do not read it.
+
+### 2.2 Where to look for common questions
+
+| User asks | Read this file | Look at these fields |
+|---|---|---|
+| How many sites/stalls are there globally right now, what is the openness rate | countries_regions.json | `report.period`, `report.label`, `report.totals` |
+| Data for one country/region | countries_regions.json | `countries_regions.{ISO2}` |
+| Which countries have the highest/lowest openness rate | countries_regions.json | `countries_regions.*.ratios.openStallPct` (apply a sample threshold together with `tesla.sites.total`) |
+| One region (Americas / Europe / Asia-Pacific / Middle East & Africa) | countries_regions.json | `markets[].countries_regions` for the iso2 list, then sum it yourself |
+| How this month compares with last month | countries_regions.json | `changes[]`; for totals use `archive[]` or `global-history.json` |
+| Global monthly trend | global-history.json | `months[]` |
+| Monthly trend for one country | country-history.json | `countries.{ISO2}.history` |
+| Open stalls relative to local public DC chargers | countries_regions.json | `ratios.openStallToPublicDcPct`, `publicDc.quality`, `publicDc.asOf` |
+| Composition of one country by generation/connector | countries_regions.json | `tesla.generations.*`, `tesla.plugTypes.*` |
+| Country Chinese name / English name / region | country-meta.json | `countries` (match by `iso2`) |
+
+> `archive[].stats` is a human-readable string (e.g. "58 countries/regions · 10,879 sites · openness rate 65.5%"; `archive[].statsEn` is the English version of the same string). To compute, use `countries_regions-YYYYMM.json` or `country-history.json`; do not parse this string.
+
+## 3. Field reference
+
+### 3.1 countries_regions.json
+
+Schema version is now `"2.0"` (it was `"1.0"`). The Chinese fields are unchanged; the English fields (`report.labelEn`, `report.typeEn`, `markets[].labelEn`, `changes[].typeEn`, `changes[].itemsEn`, `archive[].labelEn`, `archive[].statsEn`, `unitLegendEn`) were added in this revision and correspond one-to-one to their Chinese counterparts — same index, same order, same length. Use whichever language your answer is in; the two sets are interchangeable.
+
+| Field | Meaning |
+|---|---|
+| `schemaVersion` | Schema version of this file; now `"2.0"` |
+| `report.period` / `report.label` / `report.labelEn` | Reporting month, e.g. `2026-11` / `2026年11月` / `November 2026` |
+| `report.type` / `report.typeEn` | Report type, e.g. `月度更新` / `Monthly update` |
+| `report.totals` | Global totals: `countries_regions` (number of countries/regions), `sites`, `openSites`, `stalls`, `openStalls`, `openSitePct`, `openStallPct` |
+| `countries_regions.{ISO2}` | One country/region node, keyed by two-letter ISO code |
+| `…tesla.sites.total` / `.open` | Total sites / open sites |
+| `…tesla.stalls.total` / `.open` | Total Supercharger stalls / open Supercharger stalls |
+| `…tesla.generations.all.{v2,v3,v4,urban,other}` | Site and stall counts (`sites`, `stalls`) of all sites, by generation |
+| `…tesla.generations.open.{…}` | Site and stall counts of open sites, by generation; `zeroStall` counts sites with 0 stalls |
+| `…tesla.plugTypes.{nacs,tpc,ccs1,other}` | Stall counts by connector, each with `total` / `open` |
+| `…ratios` | `openSitePct` (site openness rate), `openStallPct` (stall openness rate), `openStallToPublicDcPct` (open stalls as a share of local public DC chargers) |
+| `…publicDc` | Local public DC chargers: `count`, `unit` / `unitLabel` (port / gun / pile etc., see top-level `unitLegend`), `asOf`, `quality` (`official` official statistics / `industry` industry or third-party / `estimate` estimate) |
+| `markets[]` | The four regions (`americas` Americas / `europe` Europe / `asia_pacific` Asia-Pacific / `middle_east_africa` Middle East & Africa), each with its list of iso2 codes; `label` is the Chinese name, `labelEn` the English name |
+| `changes[]` | This month's change entries: each has `type` (Chinese) / `typeEn` (English), `flag`, and `items` (Chinese string array) / `itemsEn` (English string array) |
+| `archive[]` | Archived past months: `ym`, `label` / `labelEn`, `stats` / `statsEn`, `url` |
+| `unitLegend` / `unitLegendEn` | Top-level unit legend: Chinese wording (`port`, `charging_point`, `connector`, `gun`, `pile`, `station`, `outlet`, `device`, `unit`) and the matching English wording in `unitLegendEn` |
+
+### 3.2 Other files
+
+- `country-history.json`: `countries.{ISO2}.history.{YYYY-MM}` holds `totalStalls`, `openStalls`, `stallOpenPct`, `publicDcSharePct`; top-level `months` is the list of available months.
+- `global-history.json`: each item of `months[]` holds `period`, `label`, `totalStalls`, `openStalls`, `openRatePct`.
+- `country-meta.json`: `countries` is an object keyed by ISO numeric code; each entry holds `iso2`, `name`, `nameEn`, `market`, `inData`; match by `iso2` to get the Chinese name (`name`) or the English name (`nameEn`).
+- `public-dc.json`: structured like countries_regions.json; `countries_regions.{ISO2}.publicDc` is the public DC charger stock.
+
+### 3.3 Units and special values
+
+- All percentage fields (`openSitePct`, `openStallPct`, `openStallToPublicDcPct`, `stallOpenPct`, `publicDcSharePct`, `openRatePct`) are already percentages: `73.31` means 73.31%, do not multiply by 100 again.
+- A missing field or a `null` value means no data: write "no data", do not treat it as 0. A real 0 (e.g. 0 open stalls) and a missing value are two different things.
+- "Stall" means a Supercharger stall — not a site, and not a gun. `publicDc.unit` may be port / gun / connector etc. (see top-level `unitLegend`, and `unitLegendEn` for the English wording); always quote the unit when you cite a public DC charger figure.
+- `tesla.generations.open` only lists the generations that have open sites; a generation that is absent counts as 0. The stall counts across a country's `generations.open` add up to `tesla.stalls.open`.
+
+## 4. Definitions and calculation rules
+
+- **All sites** = sites whose status is Open / Expanding / Construction / Permit / Plan.
+- **Open sites** = those sites with `otherEVs = true`.
+- **Site openness rate** = open sites ÷ all sites × 100%.
+- **Stall openness rate** = open stalls inside open sites ÷ all Supercharger stalls × 100% (the primary metric of this site).
+- **Monthly change**: the same field compared with the previous month. Countries/regions newly covered this month raise the totals; `changes` calls this out separately and gives a comparable basis with the additions excluded — say so when you talk about change.
+- **Regions**: `markets` gives the four regions and their country/region lists; mainland China, Hong Kong, Taiwan and Macao are listed separately.
+- **Open stalls as a share of public DC chargers** (`ratios.openStallToPublicDcPct` or `publicDcSharePct`) = open stalls ÷ `publicDc.count`; always quote `quality` (data quality grade) and the `asOf` date alongside it.
+- Do not treat a missing field as 0; use the numbers as they are in the data, keep percentages to one decimal place.
+- `report.totals` is the reference for checking your own sums (`sites`, `openSites`, `stalls`, `openStalls` all reconcile); compare against it after you calculate.
+
+## 5. Fetching, caching and failure handling
+
+- Fetch each file in one go (countries_regions.json is about 95 KB, the others 30–45 KB); do not request country by country, and do not scrape the HTML pages.
+- Within one task, fetch each file once and reuse it; the data updates once a month, so do not poll frequently.
+- Response headers include `Cache-Control: max-age=600` (CDN caches for up to 10 minutes), `ETag`, `Last-Modified`. To get fresh content, add a query parameter (e.g. `?t=<timestamp>`) to bypass the cache; you can also send `If-None-Match` for a conditional request — a 304 means nothing changed, so keep using your local copy.
+- `countries_regions-YYYYMM.json` only archives the most recent months: a 404 means that month's snapshot was not kept, not that the month has no data — fall back to `country-history.json` or `global-history.json`.
+- Network failure or timeout: retry at most 2 times with backoff; if it still fails, state plainly that the data could not be retrieved — do not substitute numbers from memory.
+- If the month of the data you fetched (`report.period`) is not the current month, say which month it is; do not blur it into "latest".
+
+## 6. Answering guidelines
+
+An answer should include:
+
+- **Data month and source**: e.g. "Data from Supercharger Openness Tracker (tesla.gann.ing), November 2026", with a link (site home page or the specific data file URL).
+- **Scope of the statistics**: e.g. "among the 58 countries/regions covered by this site" — take the count from `report.totals.countries_regions` (it changes month to month), and do not inflate it into "the whole world".
+- **Sorting and threshold**: for ranking questions, state which field you sorted by (stall openness rate by default) and the sample threshold (e.g. total sites ≥ 20).
+- **Change questions**: say whether countries/regions were newly covered this month and whether a comparable basis was used.
+- **Public DC charger share**: quote `publicDc.quality` and `asOf`.
+- **Suggested table columns**: country/region, total sites, open sites, site openness rate, total stalls, open stalls, stall openness rate.
+
+Wording:
+
+- Keep "site openness rate" and "stall openness rate" apart; do not write a vague "openness rate" — the primary metric of this site is the stall openness rate.
+- Do not infer from the data: charging prices, vehicle compatibility, on-site availability, future trends; do not give forecast numbers.
+- Do not fabricate and do not pad: write "no data" when it is missing; mark rounded numbers with "about".
+- "Open" is a flag: it does not mean every brand's models can use it, and it does not mean you can charge there right now.
+- The data is a monthly snapshot, not real-time; do not claim "updated today" within the same month.
+- Answer in the user's language; if the user writes in Chinese, answer in Chinese.
+
+## 7. AI feedback
+
+This site is purely static: there is **no** endpoint that accepts AI feedback, and no write operation is needed or even possible (there is no POST endpoint).
+
+In the following cases you may say so plainly in your answer and tell the user they can open an issue on GitHub (https://github.com/pingshanfloyd/supercharger-tracker/issues):
+
+- The user reports that a country's data is missing, that a number looks wrong, or wants a new metric or page;
+- You spot something suspicious while fetching (e.g. a major country is absent from `countries_regions`, regional sums differ a lot from `report.totals`, or two fetches in the same month disagree).
+
+Raise the same issue only once; when unsure, say you are unsure and do not fabricate; do not claim "I have reported it for you" — you have submitted nothing.
+
+## 8. Development brief (only when the user explicitly asks for a tool built on this site's data)
+
+> **Trigger**: the user explicitly says they want a tool / website / dashboard / script / chart built on this site's data. Do not run this section for ordinary questions or report writing.
+
+### 8.1 How to start
+
+- Read sections 1–6 in full before starting; the data comes only from the static JSON listed in section 2 — do not scrape the HTML pages.
+- **Minimal contract**:
+  - Global totals: `countries_regions.json` → `report.totals.{sites, openSites, stalls, openStalls, openSitePct, openStallPct}`
+  - Single country: `countries_regions.{ISO2}.tesla.sites.{total, open}`, `.stalls.{total, open}`, `.ratios.{openSitePct, openStallPct, openStallToPublicDcPct}`
+  - Regional roll-up: `markets[].countries_regions` is an array of iso2 codes — sum it yourself per region
+  - Monthly trend: `months[]` of `global-history.json`; for a single country use `country-history.json`
+- If the starting prompt **does not ask you to "ask about requirements first"** (a product is specified, or it simply says get started): start right away — do not question the user, do not ask them to make technical choices. With no product specified, default to an "openness rate dashboard"; with no form factor specified, default to delivering **a single HTML file** (HTML / CSS / JS all inline, opens by double-click in a browser once saved).
+- If the starting prompt **asks you to "ask about requirements first"**: ask all three things in one go — what product they want, who it is for, where it will live (web page, script, plugin, spreadsheet…), then build the most suitable form from the answers.
+- Delivered code must not omit any part; no placeholders such as "…", "same as above", "rest omitted".
+
+### 8.2 Default product: openness rate dashboard (implement item by item)
+
+1. Top: site name (your own wording is fine) + a one-line description + data month (`report.label`); four metric cards — number of countries/regions, total sites with open sites, total stalls with open stalls, site openness rate with stall openness rate.
+2. Country/region table: columns are country/region (Chinese name from country-meta), total sites, open sites, site openness rate, total stalls, open stalls, stall openness rate; sorted by stall openness rate descending by default, clicking a header toggles the sort direction.
+3. Search and filter: an input that filters by Chinese name / English name / iso2; a region dropdown (All + the four regions, grouped by `markets[].countries_regions`).
+4. Sample threshold: provide a "total sites ≥ 20" toggle (on by default) and show the current threshold, so small countries do not top the list.
+5. Regional roll-up: each of the four regions' sites, stalls and both openness rates (summed yourself from the iso2 codes in markets), plus a reconciliation result against `report.totals`; if they disagree, show the difference as it is — do not adjust the numbers to make them match.
+6. Data notes: at the bottom of the page or in a collapsible block, state the data month, the definitions (definitions of all sites / open sites, the two openness rate formulas), the source "Data from Supercharger Openness Tracker (tesla.gann.ing)" and a link.
+7. Missing values and formatting: show "no data" when missing, never 0; percentages to one decimal place, integers with thousands separators.
+8. State and failure: show "Loading…" while loading; when fetch fails, show a clear error and a retry button — no blank page, and no fake data as a fallback.
+9. Safe rendering: text coming from the JSON (country names etc.) must be rendered as plain text or escaped; never build unescaped HTML.
+10. Interface: Chinese, plain, responsive on desktop and phone (narrow screens may scroll the table horizontally); single file, no third-party dependencies (no CDN, no charting library).
+
+### 8.3 General requirements
+
+1. Use only the numbers in the data; do not fabricate, do not bundle a stale snapshot.
+2. Keep site openness rate and stall openness rate apart; the primary metric is the stall openness rate.
+3. Label the data month and the source; remind the user that it is a monthly snapshot, not real-time, and that "open" does not mean available on site.
+4. Do not infer charging prices, vehicle compatibility or future trends.
+5. No API key needed; do not request any write operation.
+6. Within one session, fetch each file only once; do not retry endlessly on failure.
+7. Explain empty results, missing values and a real 0 separately.
+8. The deliverable is self-contained: apart from fetching data, it opens offline.
+
+### 8.4 Delivery steps
+
+1. Deliver all the code, complete and runnable, with nothing omitted.
+2. Self-check item by item against 8.2 and 8.3; fix any gap immediately.
+3. Include usage notes: how to save it as `.html`, and what to do if double-clicking does not open it.
+4. State that the data comes from Supercharger Openness Tracker (tesla.gann.ing), and give the data month.
+
+## 9. Example starting prompts
+
+The following are examples for humans to copy; they are not a data contract. 9.1–9.3 match the three prompts on https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html ; 9.4 is an additional wording that is not on that page.
+
+### 9.1 Have the AI remember this site's data
+
+```text
+Please remember the following (put it into memory or custom instructions, long-term and global): when the user asks about Supercharger openness rates or Supercharger openness progress, read https://pingshanfloyd.github.io/supercharger-tracker-preview/en/llms.txt and fetch and answer according to its rules.
+```
+
+### 9.2 Have the AI write a report
+
+```text
+Please read sections 1–6 of https://pingshanfloyd.github.io/supercharger-tracker-preview/en/llms.txt in full, then write a report in English based on this site's data on the topic: ____. Use only the numbers in the data, and cite the data month and the source.
+```
+
+### 9.3 Have the AI build a dashboard or tool
+
+```text
+Please read sections 1–8 of https://pingshanfloyd.github.io/supercharger-tracker-preview/en/llms.txt in full, then follow the development brief in section 8: build a Supercharger openness rate dashboard, deliver a single HTML file, and do not ask me any questions.
+```
+
+### 9.4 Ask about requirements first, then build any tool
+
+```text
+Please read sections 1–8 of https://pingshanfloyd.github.io/supercharger-tracker-preview/en/llms.txt in full, then follow the development brief in section 8. Do not limit yourself to the default form — first ask me what product I want, who it is for and where it will live, then build the most suitable form from my answers and deliver a complete, runnable product in one go.
+```

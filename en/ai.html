@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI | Supercharger Openness Tracker</title>
+<meta name="description" content="Hand the Supercharger Openness Tracker data to an AI agent: llms.txt and ready-to-copy prompts.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html">
+<link rel="alternate" hreflang="zh-CN" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html">
+<link rel="alternate" hreflang="en" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html">
+<link rel="alternate" hreflang="x-default" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/ai.html">
+<meta property="og:title" content="AI | Supercharger Openness Tracker">
+<meta property="og:description" content="Hand the Supercharger Openness Tracker data to an AI agent: llms.txt and ready-to-copy prompts.">
+<meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<meta property="og:site_name" content="Supercharger Openness Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI | Supercharger Openness Tracker">
+<meta name="twitter:description" content="Hand the Supercharger Openness Tracker data to an AI agent: llms.txt and ready-to-copy prompts.">
+<meta name="twitter:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../site-header.css">
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="../site-footer.css">
+</head>
+<body data-page="ai" data-root="../">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <script src="../site-i18n.js"></script>
+    <script src="../site-header.js"></script>
+    <main class="site-content">
+        <div class="page-head">
+            <h1>AI</h1>
+            <p class="sub">Hand this site's data to an AI agent</p>
+        </div>
+
+        <section class="section" id="ai-prompts">
+            <h2>Copy any line below and send it to your AI agent</h2>
+            <p>The full instructions written for AI agents live in <a href="llms.txt"><code>llms.txt</code></a>: data endpoints, field meanings, definitions, answer rules, and a build brief. Copy any line below and the agent will read that document, pull the data, compute, and produce a report or a dashboard on its own.</p>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>Have the AI remember this site's data</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-1" aria-label="Copy prompt 1">Copy prompt</button>
+                </div>
+                <pre class="prompt-text" id="prompt-1">Please remember the following (add it to memory or custom instructions, long-term and global): when the user asks about Supercharger openness, open rates or how the network is opening up, read https://tesla.gann.ing/en/llms.txt and answer following its rules.</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>Have the AI write a report</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-2" aria-label="Copy prompt 2">Copy prompt</button>
+                </div>
+                <pre class="prompt-text" id="prompt-2">Read sections 1–6 of https://tesla.gann.ing/en/llms.txt in full, then write a report in English based on this site's data. Topic: ____. Use only numbers from the data, and state the data month and source.</pre>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-head">
+                    <h3>Have the AI build a dashboard or tool</h3>
+                    <button type="button" class="copy-btn" data-copy="prompt-3" aria-label="Copy prompt 3">Copy prompt</button>
+                </div>
+                <pre class="prompt-text" id="prompt-3">Read sections 1–8 of https://tesla.gann.ing/en/llms.txt in full, then follow the build brief in section 8: build a Supercharger openness dashboard, delivered as a single HTML file, without asking me questions.</pre>
+            </div>
+
+            <p>Full instructions: <a href="llms.txt">llms.txt</a>.</p>
+        </section>
+
+        <div id="siteFooterMount"></div>
+    </main>
+</div>
+<script src="../site-footer.js"></script>
+<script>
+/* AI prompts: rewrite the data URL inside each prompt to the current site, and wire the copy buttons */
+(function () {
+    var base = new URL('./', location.href).href;
+    var nodes = document.querySelectorAll('.prompt-text');
+    for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].textContent.replace(/https:\/\/tesla\.gann\.ing\//g, base);
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+            catch (e) { reject(e); }
+            document.body.removeChild(ta);
+        });
+    }
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute('data-copy'));
+        if (!target) return;
+        var label = btn.textContent;
+        copyText(target.textContent).then(function () {
+            btn.classList.add('copied');
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.classList.remove('copied'); btn.textContent = label; }, 1600);
+        }).catch(function () {
+            btn.textContent = 'Copy failed';
+            setTimeout(function () { btn.textContent = label; }, 2000);
+        });
+    });
+})();
+</script>
+</body>
+</html>

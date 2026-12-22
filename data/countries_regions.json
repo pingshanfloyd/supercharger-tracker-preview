@@ -1,19 +1,19 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-16T13:55:00+08:00",
+  "generatedAt": "2026-12-16T14:25:00+08:00",
   "report": {
-    "period": "2026-11",
-    "label": "2026年11月",
+    "period": "2026-12",
+    "label": "2026年12月",
     "type": "月度更新",
     "dataSource": "supercharge.info",
     "totals": {
       "countries_regions": 58,
-      "sites": 10879,
-      "openSites": 7131,
-      "stalls": 100700,
-      "openStalls": 73828,
-      "openSitePct": 65.5,
-      "openStallPct": 73.31
+      "sites": 10968,
+      "openSites": 7230,
+      "stalls": 101249,
+      "openStalls": 74459,
+      "openSitePct": 65.9,
+      "openStallPct": 73.54
     }
   },
   "publicDcMeta": {
@@ -66,8 +66,8 @@
         "TR",
         "HU",
         "RO",
-        "IS",
         "PT",
+        "IS",
         "CZ",
         "SK",
         "EE",
@@ -112,8 +112,8 @@
         "SG",
         "JP",
         "TH",
-        "MO",
-        "PH"
+        "PH",
+        "MO"
       ]
     },
     {
@@ -135,25 +135,25 @@
       "market": "americas",
       "tesla": {
         "sites": {
-          "total": 4290,
-          "open": 3198
+          "total": 4310,
+          "open": 3229
         },
         "stalls": {
-          "total": 49492,
-          "open": 37598
+          "total": 49656,
+          "open": 37858
         },
         "plugTypes": {
           "nacs": {
-            "total": 39131,
-            "open": 37586
+            "total": 39343,
+            "open": 37846
           },
           "tpc": {
-            "total": 10337,
+            "total": 10289,
             "open": 0
           },
           "ccs1": {
-            "total": 4998,
-            "open": 4966
+            "total": 5104,
+            "open": 5072
           },
           "other": {
             "total": 24,
@@ -163,16 +163,16 @@
         "generations": {
           "all": {
             "v2": {
-              "sites": 594,
-              "stalls": 5377
+              "sites": 587,
+              "stalls": 5333
             },
             "v3": {
-              "sites": 1700,
-              "stalls": 20419
+              "sites": 1699,
+              "stalls": 20411
             },
             "v4": {
-              "sites": 1526,
-              "stalls": 21683
+              "sites": 1547,
+              "stalls": 21899
             },
             "urban": {
               "sites": 151,
@@ -189,17 +189,17 @@
               "stalls": 17225
             },
             "v4": {
-              "sites": 1446,
-              "stalls": 20361
+              "sites": 1469,
+              "stalls": 20609
             },
             "other": {
-              "sites": 1,
-              "stalls": 12
+              "sites": 2,
+              "stalls": 24
             }
           },
           "zeroStall": {
-            "sites": 415,
-            "openSites": 338
+            "sites": 422,
+            "openSites": 346
           }
         }
       },
@@ -214,9 +214,9 @@
         "note": "DC Fast 端口 82,110；Level 2 185,685；Level 1 643；总端口 268,450（84,905 个站点，不含住宅充电；AFDC 页面 2026-12-16）"
       },
       "ratios": {
-        "openSitePct": 74.55,
-        "openStallPct": 75.97,
-        "openStallToPublicDcPct": 45.79
+        "openSitePct": 74.92,
+        "openStallPct": 76.24,
+        "openStallToPublicDcPct": 46.11
       }
     },
     "CA": {
@@ -224,24 +224,24 @@
       "market": "americas",
       "tesla": {
         "sites": {
-          "total": 375,
-          "open": 256
+          "total": 378,
+          "open": 263
         },
         "stalls": {
-          "total": 3766,
-          "open": 2560
+          "total": 3790,
+          "open": 2600
         },
         "plugTypes": {
           "nacs": {
-            "total": 2716,
-            "open": 2544
+            "total": 2756,
+            "open": 2584
           },
           "tpc": {
-            "total": 930,
+            "total": 922,
             "open": 0
           },
           "other": {
-            "total": 120,
+            "total": 112,
             "open": 16
           },
           "ccs1": {
@@ -260,26 +260,26 @@
               "stalls": 1620
             },
             "v4": {
-              "sites": 97,
-              "stalls": 1240
+              "sites": 101,
+              "stalls": 1272
             },
             "urban": {
               "sites": 8,
               "stalls": 108
             },
             "other": {
-              "sites": 11,
-              "stalls": 168
+              "sites": 10,
+              "stalls": 160
             }
           },
           "open": {
             "v3": {
-              "sites": 151,
-              "stalls": 1428
+              "sites": 152,
+              "stalls": 1436
             },
             "v4": {
-              "sites": 89,
-              "stalls": 1116
+              "sites": 93,
+              "stalls": 1148
             },
             "other": {
               "sites": 1,
@@ -288,7 +288,7 @@
           },
           "zeroStall": {
             "sites": 31,
-            "openSites": 15
+            "openSites": 17
           }
         }
       },
@@ -303,9 +303,9 @@
         "note": "公共直流快充端口 9,615，2,740 站；官方 NRCan 充电站定位器截至 2025 年底为 8,431 个 DCFC 端口"
       },
       "ratios": {
-        "openSitePct": 68.27,
-        "openStallPct": 67.98,
-        "openStallToPublicDcPct": 26.63
+        "openSitePct": 69.58,
+        "openStallPct": 68.6,
+        "openStallToPublicDcPct": 27.04
       }
     },
     "MX": {
@@ -534,17 +534,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 152,
-          "open": 152
+          "total": 153,
+          "open": 153
         },
         "stalls": {
-          "total": 2063,
-          "open": 2063
+          "total": 2091,
+          "open": 2091
         },
         "plugTypes": {
           "ccs2": {
-            "total": 2063,
-            "open": 2063
+            "total": 2091,
+            "open": 2091
           },
           "type2": {
             "total": 54,
@@ -562,8 +562,8 @@
               "stalls": 686
             },
             "v4": {
-              "sites": 101,
-              "stalls": 1323
+              "sites": 103,
+              "stalls": 1351
             }
           },
           "open": {
@@ -576,13 +576,13 @@
               "stalls": 686
             },
             "v4": {
-              "sites": 101,
-              "stalls": 1323
+              "sites": 103,
+              "stalls": 1351
             }
           },
           "zeroStall": {
-            "sites": 12,
-            "openSites": 12
+            "sites": 11,
+            "openSites": 11
           }
         }
       },
@@ -599,7 +599,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 17.06
+        "openStallToPublicDcPct": 17.29
       }
     },
     "AT": {
@@ -607,42 +607,42 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 67,
-          "open": 67
+          "total": 69,
+          "open": 69
         },
         "stalls": {
-          "total": 693,
-          "open": 693
+          "total": 710,
+          "open": 710
         },
         "plugTypes": {
           "ccs2": {
-            "total": 693,
-            "open": 693
+            "total": 710,
+            "open": 710
           },
           "type2": {
-            "total": 79,
-            "open": 79
+            "total": 49,
+            "open": 49
           }
         },
         "generations": {
           "all": {
             "v2": {
-              "sites": 7,
-              "stalls": 79
+              "sites": 5,
+              "stalls": 49
             },
             "v4": {
-              "sites": 58,
-              "stalls": 614
+              "sites": 62,
+              "stalls": 661
             }
           },
           "open": {
             "v2": {
-              "sites": 7,
-              "stalls": 79
+              "sites": 5,
+              "stalls": 49
             },
             "v4": {
-              "sites": 58,
-              "stalls": 614
+              "sites": 62,
+              "stalls": 661
             }
           },
           "zeroStall": {
@@ -664,7 +664,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 7.33
+        "openStallToPublicDcPct": 7.51
       }
     },
     "NL": {
@@ -672,17 +672,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 58,
-          "open": 58
+          "total": 59,
+          "open": 59
         },
         "stalls": {
-          "total": 992,
-          "open": 992
+          "total": 1000,
+          "open": 1000
         },
         "plugTypes": {
           "ccs2": {
-            "total": 992,
-            "open": 992
+            "total": 1000,
+            "open": 1000
           },
           "type2": {
             "total": 322,
@@ -700,8 +700,8 @@
               "stalls": 356
             },
             "v4": {
-              "sites": 23,
-              "stalls": 314
+              "sites": 24,
+              "stalls": 322
             }
           },
           "open": {
@@ -714,8 +714,8 @@
               "stalls": 356
             },
             "v4": {
-              "sites": 23,
-              "stalls": 314
+              "sites": 24,
+              "stalls": 322
             }
           },
           "zeroStall": {
@@ -737,7 +737,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 12.01
+        "openStallToPublicDcPct": 12.11
       }
     },
     "TR": {
@@ -745,17 +745,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 54,
-          "open": 54
+          "total": 56,
+          "open": 56
         },
         "stalls": {
-          "total": 406,
-          "open": 406
+          "total": 422,
+          "open": 422
         },
         "plugTypes": {
           "ccs2": {
-            "total": 406,
-            "open": 406
+            "total": 422,
+            "open": 422
           }
         },
         "generations": {
@@ -765,8 +765,8 @@
               "stalls": 78
             },
             "v4": {
-              "sites": 34,
-              "stalls": 328
+              "sites": 36,
+              "stalls": 344
             }
           },
           "open": {
@@ -775,8 +775,8 @@
               "stalls": 78
             },
             "v4": {
-              "sites": 34,
-              "stalls": 328
+              "sites": 36,
+              "stalls": 344
             }
           },
           "zeroStall": {
@@ -798,7 +798,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 2.13
+        "openStallToPublicDcPct": 2.22
       }
     },
     "HU": {
@@ -935,6 +935,71 @@
         "openStallToPublicDcPct": 3.89
       }
     },
+    "PT": {
+      "iso2": "PT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 23,
+          "open": 23
+        },
+        "stalls": {
+          "total": 268,
+          "open": 268
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 268,
+            "open": 268
+          },
+          "type2": {
+            "total": 8,
+            "open": 8
+          }
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 260
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 260
+            }
+          },
+          "zeroStall": {
+            "sites": 8,
+            "openSites": 8
+          }
+        }
+      },
+      "publicDc": {
+        "count": 6513,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-10",
+        "quality": "official",
+        "source": "EAFO（欧盟替代燃料观察站）",
+        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/portugal",
+        "note": "DC 充电点 6,513；AC 充电点 11,440（EAFO 2026年10月口径）"
+      },
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": 4.11
+      }
+    },
     "IS": {
       "iso2": "IS",
       "market": "europe",
@@ -944,13 +1009,13 @@
           "open": 23
         },
         "stalls": {
-          "total": 191,
-          "open": 191
+          "total": 189,
+          "open": 189
         },
         "plugTypes": {
           "ccs2": {
-            "total": 191,
-            "open": 191
+            "total": 189,
+            "open": 189
           }
         },
         "generations": {
@@ -961,7 +1026,7 @@
             },
             "v4": {
               "sites": 19,
-              "stalls": 157
+              "stalls": 155
             }
           },
           "open": {
@@ -971,7 +1036,7 @@
             },
             "v4": {
               "sites": 19,
-              "stalls": 157
+              "stalls": 155
             }
           },
           "zeroStall": {
@@ -993,72 +1058,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 21.53
-      }
-    },
-    "PT": {
-      "iso2": "PT",
-      "market": "europe",
-      "tesla": {
-        "sites": {
-          "total": 20,
-          "open": 20
-        },
-        "stalls": {
-          "total": 260,
-          "open": 260
-        },
-        "plugTypes": {
-          "ccs2": {
-            "total": 260,
-            "open": 260
-          },
-          "type2": {
-            "total": 8,
-            "open": 8
-          }
-        },
-        "generations": {
-          "all": {
-            "v2": {
-              "sites": 1,
-              "stalls": 8
-            },
-            "v4": {
-              "sites": 14,
-              "stalls": 252
-            }
-          },
-          "open": {
-            "v2": {
-              "sites": 1,
-              "stalls": 8
-            },
-            "v4": {
-              "sites": 14,
-              "stalls": 252
-            }
-          },
-          "zeroStall": {
-            "sites": 5,
-            "openSites": 5
-          }
-        }
-      },
-      "publicDc": {
-        "count": 6513,
-        "unit": "charging_point",
-        "unitLabel": "充电点",
-        "asOf": "2026-10",
-        "quality": "official",
-        "source": "EAFO（欧盟替代燃料观察站）",
-        "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/portugal",
-        "note": "DC 充电点 6,513；AC 充电点 11,440（EAFO 2026年10月口径）"
-      },
-      "ratios": {
-        "openSitePct": 100.0,
-        "openStallPct": 100.0,
-        "openStallToPublicDcPct": 3.99
+        "openStallToPublicDcPct": 21.31
       }
     },
     "CZ": {
@@ -1261,26 +1261,26 @@
           "open": 3
         },
         "stalls": {
-          "total": 28,
-          "open": 28
+          "total": 36,
+          "open": 36
         },
         "plugTypes": {
           "ccs2": {
-            "total": 28,
-            "open": 28
+            "total": 36,
+            "open": 36
           }
         },
         "generations": {
           "all": {
             "v4": {
               "sites": 3,
-              "stalls": 28
+              "stalls": 36
             }
           },
           "open": {
             "v4": {
               "sites": 3,
-              "stalls": 28
+              "stalls": 36
             }
           },
           "zeroStall": {
@@ -1302,7 +1302,7 @@
       "ratios": {
         "openSitePct": 100.0,
         "openStallPct": 100.0,
-        "openStallToPublicDcPct": 1.11
+        "openStallToPublicDcPct": 1.43
       }
     },
     "LU": {
@@ -1363,17 +1363,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 417,
-          "open": 416
+          "total": 416,
+          "open": 415
         },
         "stalls": {
-          "total": 4849,
-          "open": 4837
+          "total": 4791,
+          "open": 4779
         },
         "plugTypes": {
           "ccs2": {
-            "total": 4849,
-            "open": 4837
+            "total": 4791,
+            "open": 4779
           }
         },
         "generations": {
@@ -1384,7 +1384,7 @@
             },
             "v4": {
               "sites": 299,
-              "stalls": 3024
+              "stalls": 2966
             }
           },
           "open": {
@@ -1394,12 +1394,12 @@
             },
             "v4": {
               "sites": 299,
-              "stalls": 3024
+              "stalls": 2966
             }
           },
           "zeroStall": {
-            "sites": 11,
-            "openSites": 11
+            "sites": 10,
+            "openSites": 10
           }
         }
       },
@@ -1416,7 +1416,7 @@
       "ratios": {
         "openSitePct": 99.76,
         "openStallPct": 99.75,
-        "openStallToPublicDcPct": 8.02
+        "openStallToPublicDcPct": 7.93
       }
     },
     "NO": {
@@ -1428,46 +1428,46 @@
           "open": 199
         },
         "stalls": {
-          "total": 3133,
-          "open": 3077
+          "total": 3101,
+          "open": 3045
         },
         "plugTypes": {
           "ccs2": {
-            "total": 3133,
-            "open": 3077
+            "total": 3101,
+            "open": 3045
           },
           "type2": {
-            "total": 550,
-            "open": 494
+            "total": 506,
+            "open": 450
           }
         },
         "generations": {
           "all": {
             "v2": {
-              "sites": 41,
-              "stalls": 550
+              "sites": 40,
+              "stalls": 506
             },
             "v3": {
               "sites": 68,
               "stalls": 957
             },
             "v4": {
-              "sites": 119,
-              "stalls": 1626
+              "sites": 120,
+              "stalls": 1638
             }
           },
           "open": {
             "v2": {
-              "sites": 38,
-              "stalls": 494
+              "sites": 37,
+              "stalls": 450
             },
             "v3": {
               "sites": 68,
               "stalls": 957
             },
             "v4": {
-              "sites": 119,
-              "stalls": 1626
+              "sites": 120,
+              "stalls": 1638
             }
           },
           "zeroStall": {
@@ -1488,8 +1488,8 @@
       },
       "ratios": {
         "openSitePct": 98.51,
-        "openStallPct": 98.21,
-        "openStallToPublicDcPct": 24.47
+        "openStallPct": 98.19,
+        "openStallToPublicDcPct": 24.22
       }
     },
     "DK": {
@@ -1501,13 +1501,13 @@
           "open": 52
         },
         "stalls": {
-          "total": 904,
-          "open": 898
+          "total": 896,
+          "open": 890
         },
         "plugTypes": {
           "ccs2": {
-            "total": 904,
-            "open": 898
+            "total": 896,
+            "open": 890
           },
           "type2": {
             "total": 80,
@@ -1526,7 +1526,7 @@
             },
             "v4": {
               "sites": 30,
-              "stalls": 484
+              "stalls": 476
             }
           },
           "open": {
@@ -1540,7 +1540,7 @@
             },
             "v4": {
               "sites": 30,
-              "stalls": 484
+              "stalls": 476
             }
           },
           "zeroStall": {
@@ -1561,8 +1561,8 @@
       },
       "ratios": {
         "openSitePct": 98.11,
-        "openStallPct": 99.34,
-        "openStallToPublicDcPct": 8.75
+        "openStallPct": 99.33,
+        "openStallToPublicDcPct": 8.68
       }
     },
     "CH": {
@@ -1574,13 +1574,13 @@
           "open": 46
         },
         "stalls": {
-          "total": 548,
-          "open": 528
+          "total": 556,
+          "open": 536
         },
         "plugTypes": {
           "ccs2": {
-            "total": 548,
-            "open": 528
+            "total": 556,
+            "open": 536
           },
           "type2": {
             "total": 206,
@@ -1598,8 +1598,8 @@
               "stalls": 203
             },
             "v4": {
-              "sites": 13,
-              "stalls": 139
+              "sites": 14,
+              "stalls": 147
             }
           },
           "open": {
@@ -1612,13 +1612,13 @@
               "stalls": 191
             },
             "v4": {
-              "sites": 13,
-              "stalls": 139
+              "sites": 14,
+              "stalls": 147
             }
           },
           "zeroStall": {
-            "sites": 1,
-            "openSites": 1
+            "sites": 0,
+            "openSites": 0
           }
         }
       },
@@ -1634,8 +1634,8 @@
       },
       "ratios": {
         "openSitePct": 97.87,
-        "openStallPct": 96.35,
-        "openStallToPublicDcPct": 10.12
+        "openStallPct": 96.4,
+        "openStallToPublicDcPct": 10.27
       }
     },
     "BE": {
@@ -1716,17 +1716,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 329,
-          "open": 317
+          "total": 332,
+          "open": 320
         },
         "stalls": {
-          "total": 4575,
-          "open": 4458
+          "total": 4652,
+          "open": 4535
         },
         "plugTypes": {
           "ccs2": {
-            "total": 4575,
-            "open": 4458
+            "total": 4652,
+            "open": 4535
           },
           "type2": {
             "total": 350,
@@ -1744,8 +1744,8 @@
               "stalls": 1385
             },
             "v4": {
-              "sites": 220,
-              "stalls": 2840
+              "sites": 223,
+              "stalls": 2917
             }
           },
           "open": {
@@ -1758,13 +1758,13 @@
               "stalls": 1338
             },
             "v4": {
-              "sites": 220,
-              "stalls": 2840
+              "sites": 223,
+              "stalls": 2917
             }
           },
           "zeroStall": {
-            "sites": 11,
-            "openSites": 11
+            "sites": 12,
+            "openSites": 12
           }
         }
       },
@@ -1779,9 +1779,9 @@
         "note": "DC 充电点 47,981；AC 充电点 161,190（EAFO 2026年10月口径）"
       },
       "ratios": {
-        "openSitePct": 96.35,
-        "openStallPct": 97.44,
-        "openStallToPublicDcPct": 9.29
+        "openSitePct": 96.39,
+        "openStallPct": 97.48,
+        "openStallToPublicDcPct": 9.45
       }
     },
     "ES": {
@@ -1789,32 +1789,32 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 144,
-          "open": 138
+          "total": 142,
+          "open": 136
         },
         "stalls": {
-          "total": 1512,
-          "open": 1468
+          "total": 1498,
+          "open": 1454
         },
         "plugTypes": {
           "ccs2": {
-            "total": 1512,
-            "open": 1468
+            "total": 1498,
+            "open": 1454
           },
           "type2": {
-            "total": 87,
-            "open": 77
+            "total": 77,
+            "open": 67
           }
         },
         "generations": {
           "all": {
             "v2": {
-              "sites": 16,
-              "stalls": 87
+              "sites": 14,
+              "stalls": 77
             },
             "v3": {
-              "sites": 32,
-              "stalls": 300
+              "sites": 31,
+              "stalls": 296
             },
             "v4": {
               "sites": 110,
@@ -1823,12 +1823,12 @@
           },
           "open": {
             "v2": {
-              "sites": 12,
-              "stalls": 77
+              "sites": 10,
+              "stalls": 67
             },
             "v3": {
-              "sites": 29,
-              "stalls": 274
+              "sites": 28,
+              "stalls": 270
             },
             "v4": {
               "sites": 109,
@@ -1852,9 +1852,9 @@
         "note": "DC 充电点 14,166；AC 充电点 36,372（EAFO 2026年10月口径）"
       },
       "ratios": {
-        "openSitePct": 95.83,
-        "openStallPct": 97.09,
-        "openStallToPublicDcPct": 10.36
+        "openSitePct": 95.77,
+        "openStallPct": 97.06,
+        "openStallToPublicDcPct": 10.26
       }
     },
     "IT": {
@@ -1862,50 +1862,50 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 146,
-          "open": 135
+          "total": 147,
+          "open": 136
         },
         "stalls": {
-          "total": 1552,
-          "open": 1414
+          "total": 1558,
+          "open": 1420
         },
         "plugTypes": {
           "ccs2": {
-            "total": 1552,
-            "open": 1414
+            "total": 1558,
+            "open": 1420
           },
           "type2": {
-            "total": 188,
-            "open": 126
+            "total": 178,
+            "open": 116
           }
         },
         "generations": {
           "all": {
             "v2": {
-              "sites": 22,
-              "stalls": 196
+              "sites": 21,
+              "stalls": 186
             },
             "v3": {
               "sites": 49,
               "stalls": 462
             },
             "v4": {
-              "sites": 93,
-              "stalls": 894
+              "sites": 95,
+              "stalls": 910
             }
           },
           "open": {
             "v2": {
-              "sites": 16,
-              "stalls": 134
+              "sites": 15,
+              "stalls": 124
             },
             "v3": {
               "sites": 43,
               "stalls": 410
             },
             "v4": {
-              "sites": 92,
-              "stalls": 870
+              "sites": 94,
+              "stalls": 886
             }
           },
           "zeroStall": {
@@ -1925,9 +1925,9 @@
         "note": "DC 充电点 19,332；AC 充电点 58,978（EAFO 2026年10月口径）"
       },
       "ratios": {
-        "openSitePct": 92.47,
-        "openStallPct": 91.11,
-        "openStallToPublicDcPct": 7.31
+        "openSitePct": 92.52,
+        "openStallPct": 91.14,
+        "openStallToPublicDcPct": 7.35
       }
     },
     "FI": {
@@ -2008,17 +2008,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 25,
-          "open": 22
+          "total": 26,
+          "open": 23
         },
         "stalls": {
-          "total": 186,
-          "open": 164
+          "total": 190,
+          "open": 168
         },
         "plugTypes": {
           "ccs2": {
-            "total": 186,
-            "open": 164
+            "total": 190,
+            "open": 168
           },
           "type2": {
             "total": 30,
@@ -2036,8 +2036,8 @@
               "stalls": 22
             },
             "v4": {
-              "sites": 16,
-              "stalls": 134
+              "sites": 17,
+              "stalls": 138
             }
           },
           "open": {
@@ -2050,8 +2050,8 @@
               "stalls": 22
             },
             "v4": {
-              "sites": 16,
-              "stalls": 134
+              "sites": 17,
+              "stalls": 138
             }
           },
           "zeroStall": {
@@ -2071,9 +2071,9 @@
         "note": "DC 充电点 1,708；AC 充电点 2,829（EAFO 2026年10月口径）"
       },
       "ratios": {
-        "openSitePct": 88.0,
-        "openStallPct": 88.17,
-        "openStallToPublicDcPct": 9.6
+        "openSitePct": 88.46,
+        "openStallPct": 88.42,
+        "openStallToPublicDcPct": 9.84
       }
     },
     "HR": {
@@ -2284,17 +2284,17 @@
       "market": "europe",
       "tesla": {
         "sites": {
-          "total": 324,
-          "open": 221
+          "total": 328,
+          "open": 226
         },
         "stalls": {
-          "total": 3250,
-          "open": 2030
+          "total": 3282,
+          "open": 2070
         },
         "plugTypes": {
           "ccs2": {
-            "total": 3250,
-            "open": 2030
+            "total": 3282,
+            "open": 2070
           },
           "type2": {
             "total": 430,
@@ -2308,12 +2308,12 @@
               "stalls": 430
             },
             "v3": {
-              "sites": 89,
-              "stalls": 1065
+              "sites": 90,
+              "stalls": 1073
             },
             "v4": {
-              "sites": 177,
-              "stalls": 1731
+              "sites": 181,
+              "stalls": 1755
             },
             "other": {
               "sites": 2,
@@ -2326,12 +2326,12 @@
               "stalls": 123
             },
             "v3": {
-              "sites": 33,
-              "stalls": 339
+              "sites": 34,
+              "stalls": 347
             },
             "v4": {
-              "sites": 165,
-              "stalls": 1552
+              "sites": 170,
+              "stalls": 1584
             },
             "other": {
               "sites": 1,
@@ -2339,8 +2339,8 @@
             }
           },
           "zeroStall": {
-            "sites": 16,
-            "openSites": 12
+            "sites": 15,
+            "openSites": 11
           }
         }
       },
@@ -2355,9 +2355,9 @@
         "note": "DC 充电点 25,594；AC 充电点 89,095（EAFO 2026年10月口径）"
       },
       "ratios": {
-        "openSitePct": 68.21,
-        "openStallPct": 62.46,
-        "openStallToPublicDcPct": 7.93
+        "openSitePct": 68.9,
+        "openStallPct": 63.07,
+        "openStallToPublicDcPct": 8.09
       }
     },
     "GR": {
@@ -2860,25 +2860,25 @@
       "market": "asia_pacific",
       "tesla": {
         "sites": {
-          "total": 211,
-          "open": 159
+          "total": 214,
+          "open": 162
         },
         "stalls": {
-          "total": 1385,
-          "open": 1042
+          "total": 1423,
+          "open": 1080
         },
         "plugTypes": {
+          "ccs1": {
+            "total": 1112,
+            "open": 1076
+          },
           "tpc": {
             "total": 1079,
             "open": 760
           },
-          "ccs1": {
-            "total": 1074,
-            "open": 1038
-          },
           "nacs": {
-            "total": 306,
-            "open": 282
+            "total": 344,
+            "open": 320
           }
         },
         "generations": {
@@ -2892,8 +2892,8 @@
               "stalls": 1001
             },
             "v4": {
-              "sites": 44,
-              "stalls": 243
+              "sites": 48,
+              "stalls": 281
             },
             "other": {
               "sites": 2,
@@ -2910,8 +2910,8 @@
               "stalls": 799
             },
             "v4": {
-              "sites": 42,
-              "stalls": 227
+              "sites": 46,
+              "stalls": 265
             },
             "other": {
               "sites": 2,
@@ -2919,8 +2919,8 @@
             }
           },
           "zeroStall": {
-            "sites": 1,
-            "openSites": 1
+            "sites": 0,
+            "openSites": 0
           }
         }
       },
@@ -2935,9 +2935,9 @@
         "note": "全国已安装快充（≥50kW）56,599 台，含少量非公共；充电器总数 543,037 台；公共快充约 53,153 台（evplace 2026-08 第三方）"
       },
       "ratios": {
-        "openSitePct": 75.36,
-        "openStallPct": 75.23,
-        "openStallToPublicDcPct": 1.84
+        "openSitePct": 75.7,
+        "openStallPct": 75.9,
+        "openStallToPublicDcPct": 1.91
       }
     },
     "AU": {
@@ -2945,54 +2945,54 @@
       "market": "asia_pacific",
       "tesla": {
         "sites": {
-          "total": 186,
-          "open": 122
+          "total": 191,
+          "open": 125
         },
         "stalls": {
-          "total": 1312,
-          "open": 866
+          "total": 1388,
+          "open": 918
         },
         "plugTypes": {
           "ccs2": {
-            "total": 1312,
-            "open": 866
+            "total": 1388,
+            "open": 918
           },
           "type2": {
-            "total": 180,
-            "open": 58
+            "total": 174,
+            "open": 52
           }
         },
         "generations": {
           "all": {
             "v2": {
-              "sites": 33,
-              "stalls": 180
+              "sites": 32,
+              "stalls": 174
             },
             "v3": {
-              "sites": 66,
-              "stalls": 425
+              "sites": 65,
+              "stalls": 415
             },
             "v4": {
-              "sites": 86,
-              "stalls": 707
+              "sites": 94,
+              "stalls": 799
             }
           },
           "open": {
             "v2": {
-              "sites": 12,
-              "stalls": 58
+              "sites": 11,
+              "stalls": 52
             },
             "v3": {
-              "sites": 42,
-              "stalls": 261
+              "sites": 41,
+              "stalls": 251
             },
             "v4": {
-              "sites": 68,
-              "stalls": 547
+              "sites": 73,
+              "stalls": 615
             }
           },
           "zeroStall": {
-            "sites": 3,
+            "sites": 2,
             "openSites": 1
           }
         }
@@ -3008,9 +3008,9 @@
         "note": "公共 DC 连接器 5,417，DC 地点 1,562；全国公共连接器 11,602"
       },
       "ratios": {
-        "openSitePct": 65.59,
-        "openStallPct": 66.01,
-        "openStallToPublicDcPct": 15.99
+        "openSitePct": 65.45,
+        "openStallPct": 66.14,
+        "openStallToPublicDcPct": 16.95
       }
     },
     "IN": {
@@ -3022,31 +3022,31 @@
           "open": 6
         },
         "stalls": {
-          "total": 36,
-          "open": 20
+          "total": 40,
+          "open": 24
         },
         "plugTypes": {
           "ccs2": {
-            "total": 36,
-            "open": 20
+            "total": 40,
+            "open": 24
           }
         },
         "generations": {
           "all": {
             "v4": {
-              "sites": 9,
-              "stalls": 36
+              "sites": 10,
+              "stalls": 40
             }
           },
           "open": {
             "v4": {
-              "sites": 5,
-              "stalls": 20
+              "sites": 6,
+              "stalls": 24
             }
           },
           "zeroStall": {
-            "sites": 1,
-            "openSites": 1
+            "sites": 0,
+            "openSites": 0
           }
         }
       },
@@ -3062,8 +3062,8 @@
       },
       "ratios": {
         "openSitePct": 60.0,
-        "openStallPct": 55.56,
-        "openStallToPublicDcPct": 0.06
+        "openStallPct": 60.0,
+        "openStallToPublicDcPct": 0.07
       }
     },
     "CN": {
@@ -3071,17 +3071,17 @@
       "market": "asia_pacific",
       "tesla": {
         "sites": {
-          "total": 2728,
-          "open": 1125
+          "total": 2765,
+          "open": 1163
         },
         "stalls": {
-          "total": 13228,
-          "open": 5388
+          "total": 13349,
+          "open": 5515
         },
         "plugTypes": {
           "gbt": {
-            "total": 13228,
-            "open": 5388
+            "total": 13349,
+            "open": 5515
           },
           "ccs2": {
             "total": 12,
@@ -3091,30 +3091,30 @@
         "generations": {
           "all": {
             "v2": {
-              "sites": 700,
-              "stalls": 4164
+              "sites": 699,
+              "stalls": 4160
             },
             "v3": {
               "sites": 1514,
-              "stalls": 7256
+              "stalls": 7253
             },
             "v4": {
-              "sites": 530,
-              "stalls": 1808
+              "sites": 568,
+              "stalls": 1936
             }
           },
           "open": {
             "v2": {
-              "sites": 590,
-              "stalls": 3542
+              "sites": 589,
+              "stalls": 3538
             },
             "v3": {
-              "sites": 9,
-              "stalls": 38
+              "sites": 10,
+              "stalls": 41
             },
             "v4": {
-              "sites": 530,
-              "stalls": 1808
+              "sites": 568,
+              "stalls": 1936
             }
           },
           "zeroStall": {
@@ -3134,8 +3134,8 @@
         "note": "公共充电枪 528.3 万（NEA 2026-10），官方未拆分交直流；按约 45% 为公共直流枪估算 DC≈237.7 万"
       },
       "ratios": {
-        "openSitePct": 41.24,
-        "openStallPct": 40.73,
+        "openSitePct": 42.06,
+        "openStallPct": 41.31,
         "openStallToPublicDcPct": 0.23
       }
     },
@@ -3367,17 +3367,17 @@
       "market": "asia_pacific",
       "tesla": {
         "sites": {
-          "total": 22,
-          "open": 1
+          "total": 23,
+          "open": 2
         },
         "stalls": {
-          "total": 66,
-          "open": 4
+          "total": 74,
+          "open": 8
         },
         "plugTypes": {
           "ccs2": {
-            "total": 66,
-            "open": 4
+            "total": 74,
+            "open": 8
           }
         },
         "generations": {
@@ -3387,18 +3387,18 @@
               "stalls": 27
             },
             "v4": {
-              "sites": 10,
-              "stalls": 39
+              "sites": 12,
+              "stalls": 47
             }
           },
           "open": {
             "v4": {
-              "sites": 1,
-              "stalls": 4
+              "sites": 2,
+              "stalls": 8
             }
           },
           "zeroStall": {
-            "sites": 3,
+            "sites": 2,
             "openSites": 0
           }
         }
@@ -3414,9 +3414,9 @@
         "note": "约 28,300 个充电点 = AC 24,900 + DC 3,200 + 换电 200；90%+ 的 DC 为 50kW 及以上"
       },
       "ratios": {
-        "openSitePct": 4.55,
-        "openStallPct": 6.06,
-        "openStallToPublicDcPct": 0.12
+        "openSitePct": 8.7,
+        "openStallPct": 10.81,
+        "openStallToPublicDcPct": 0.25
       }
     },
     "JP": {
@@ -3428,16 +3428,16 @@
           "open": 0
         },
         "stalls": {
-          "total": 802,
+          "total": 806,
           "open": 0
         },
         "plugTypes": {
           "tpc": {
-            "total": 660,
+            "total": 656,
             "open": 0
           },
           "nacs": {
-            "total": 142,
+            "total": 150,
             "open": 0
           }
         },
@@ -3452,17 +3452,17 @@
               "stalls": 494
             },
             "v4": {
-              "sites": 32,
-              "stalls": 151
+              "sites": 34,
+              "stalls": 159
             },
             "urban": {
-              "sites": 9,
-              "stalls": 47
+              "sites": 8,
+              "stalls": 43
             }
           },
           "open": {},
           "zeroStall": {
-            "sites": 1,
+            "sites": 0,
             "openSites": 0
           }
         }
@@ -3488,16 +3488,16 @@
       "market": "asia_pacific",
       "tesla": {
         "sites": {
-          "total": 58,
+          "total": 61,
           "open": 0
         },
         "stalls": {
-          "total": 305,
+          "total": 313,
           "open": 0
         },
         "plugTypes": {
           "ccs2": {
-            "total": 305,
+            "total": 313,
             "open": 0
           }
         },
@@ -3508,13 +3508,13 @@
               "stalls": 205
             },
             "v4": {
-              "sites": 23,
-              "stalls": 100
+              "sites": 24,
+              "stalls": 108
             }
           },
           "open": {},
           "zeroStall": {
-            "sites": 0,
+            "sites": 2,
             "openSites": 0
           }
         }
@@ -3528,6 +3528,54 @@
         "source": "泰国电动车协会 EVAT（thai.news 报道）",
         "url": "https://thai.news/news/economy/evat-20-partners-ev-charging-roaming",
         "note": "公共充电 15,290 枪，其中 DC 9,753 枪；共 5,021 个站点"
+      },
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": 0.0
+      }
+    },
+    "PH": {
+      "iso2": "PH",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 8,
+          "open": 0
+        },
+        "stalls": {
+          "total": 32,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": {
+            "total": 32,
+            "open": 0
+          }
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 8,
+              "stalls": 32
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": {
+        "count": 340,
+        "unit": "charging_point",
+        "unitLabel": "充电点",
+        "asOf": "2026-12-14",
+        "quality": "industry",
+        "source": "RideNetwork.ph（基于 DOE 注册表）",
+        "url": "https://ridenetwork.ph/ridenetwork-ph-expands-national-ev-directory/",
+        "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）"
       },
       "ratios": {
         "openSitePct": 0.0,
@@ -3588,54 +3636,6 @@
         "source": "澳门电力（CEM）官网 FAQ",
         "url": "https://ev.cem-macau.com/en/News",
         "note": "公共停车场及街道 1,622 桩 = 快充 246 + 中充 10 + 慢充 1,366（CEM 英文页面 2026-11-25；中文页 2026-08-05 为 1,578/217）"
-      },
-      "ratios": {
-        "openSitePct": 0.0,
-        "openStallPct": 0.0,
-        "openStallToPublicDcPct": 0.0
-      }
-    },
-    "PH": {
-      "iso2": "PH",
-      "market": "asia_pacific",
-      "tesla": {
-        "sites": {
-          "total": 7,
-          "open": 0
-        },
-        "stalls": {
-          "total": 28,
-          "open": 0
-        },
-        "plugTypes": {
-          "ccs2": {
-            "total": 28,
-            "open": 0
-          }
-        },
-        "generations": {
-          "all": {
-            "v4": {
-              "sites": 7,
-              "stalls": 28
-            }
-          },
-          "open": {},
-          "zeroStall": {
-            "sites": 0,
-            "openSites": 0
-          }
-        }
-      },
-      "publicDc": {
-        "count": 340,
-        "unit": "charging_point",
-        "unitLabel": "充电点",
-        "asOf": "2026-12-14",
-        "quality": "industry",
-        "source": "RideNetwork.ph（基于 DOE 注册表）",
-        "url": "https://ridenetwork.ph/ridenetwork-ph-expands-national-ev-directory/",
-        "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）"
       },
       "ratios": {
         "openSitePct": 0.0,
@@ -3708,7 +3708,7 @@
       "market": "middle_east_africa",
       "tesla": {
         "sites": {
-          "total": 14,
+          "total": 15,
           "open": 0
         },
         "stalls": {
@@ -3730,7 +3730,7 @@
           },
           "open": {},
           "zeroStall": {
-            "sites": 4,
+            "sites": 5,
             "openSites": 0
           }
         }
@@ -3912,64 +3912,78 @@
         "总站点 = Status(Open/Expanding/Construction/Permit/Plan)的所有站点",
         "开放站点 = 上述站点中 otherEVs=True 的站点",
         "开放率 = 开放站点 / 总站点",
-        "本月新增追踪: 中国内地, 中国香港, 中国台湾, 中国澳门（+2969站，其中1164个开放）",
-        "剔除新增后可比口径（开放站点）: 上月7,121 → 本月5,967（净增-1154站）"
-      ]
-    },
-    {
-      "type": "🆕 新增追踪国家/地区",
-      "flag": "🆕",
-      "items": [
-        "中国内地 新增（开放1125/2728）",
-        "中国台湾 新增（开放18/141）",
-        "中国澳门 新增（开放0/7）",
-        "中国香港 新增（开放21/93）"
+        "可比口径（开放站点）: 上月7,131 → 本月7,230（净增+99站）"
       ]
     },
     {
       "type": "📈 开放站点增加",
       "flag": "📈",
       "items": [
-        "墨西哥 +2站（开放28→30）",
-        "美国 +1站（开放3197→3198）",
-        "英国 +2站（开放219→221）"
+        "中国内地 +38站（开放1125→1163）",
+        "加拿大 +7站（开放256→263）",
+        "土耳其 +2站（开放54→56）",
+        "奥地利 +2站（开放67→69）",
+        "意大利 +1站（开放135→136）",
+        "新加坡 +1站（开放1→2）",
+        "法国 +3站（开放317→320）",
+        "澳大利亚 +3站（开放122→125）",
+        "爱尔兰 +1站（开放22→23）",
+        "瑞典 +1站（开放152→153）",
+        "美国 +31站（开放3198→3229）",
+        "英国 +5站（开放221→226）",
+        "荷兰 +1站（开放58→59）",
+        "葡萄牙 +3站（开放20→23）",
+        "韩国 +3站（开放159→162）"
       ]
     },
     {
       "type": "📉 开放站点减少",
       "flag": "📉",
       "items": [
-        "中国 -1139站",
-        "台湾地区 -18站",
-        "澳大利亚 -1站（开放123→122）",
-        "罗马尼亚 -1站（开放28→27）"
+        "德国 -1站（开放416→415）",
+        "西班牙 -2站（开放138→136）"
       ]
     },
     {
       "type": "🏗️ 总站点增加",
       "flag": "🏗️",
       "items": [
-        "中国内地 +2728站",
-        "中国台湾 +141站",
-        "中国澳门 +7站",
-        "中国香港 +93站",
-        "墨西哥 +2站",
-        "英国 +3站"
+        "中国内地 +37站",
+        "加拿大 +3站",
+        "土耳其 +2站",
+        "奥地利 +2站",
+        "意大利 +1站",
+        "新加坡 +1站",
+        "沙特阿拉伯 +1站",
+        "法国 +3站",
+        "泰国 +3站",
+        "澳大利亚 +5站",
+        "爱尔兰 +1站",
+        "瑞典 +1站",
+        "美国 +20站",
+        "英国 +4站",
+        "荷兰 +1站",
+        "菲律宾 +1站",
+        "葡萄牙 +3站",
+        "韩国 +3站"
       ]
     },
     {
       "type": "📉 总站点减少",
       "flag": "📉",
       "items": [
-        "中国 -2824站",
-        "台湾地区 -141站",
-        "澳大利亚 -1站",
-        "罗马尼亚 -1站",
-        "美国 -1站"
+        "德国 -1站",
+        "西班牙 -2站"
       ]
     }
   ],
   "archive": [
+    {
+      "label": "2026年12月",
+      "stats": "58个国家/地区 · 10,968站 · 开放率65.9%",
+      "ym": "202612",
+      "url": "https://tesla.gann.ing"
+    },
     {
       "label": "2026年11月",
       "stats": "58个国家/地区 · 10,879站 · 开放率65.5%",

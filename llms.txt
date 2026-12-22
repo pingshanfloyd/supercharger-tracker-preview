@@ -4,6 +4,8 @@
 
 本文档写给 AI Agent：读第 1–6 节就能取数、回答、写报告；要动手做工具、看板或脚本，再按第 8 节执行。人类入口：https://pingshanfloyd.github.io/supercharger-tracker-preview/ai.html （可复制的提示词）。
 
+本文档有英文版：https://pingshanfloyd.github.io/supercharger-tracker-preview/en/llms.txt （同一份文档的英文版，字段与数据完全一致；英文回答请用英文版）。
+
 ## 文档结构与阅读方式
 
 - **只要取数、回答用户问题、写报告**：阅读第 1–6 节。
@@ -59,9 +61,12 @@
 
 ### 3.1 countries_regions.json
 
+本文件的 `schemaVersion` 为 `2.0`。中文字段保持不变；上面标注的 `*En` 字段是本版新增的英文平行字段，与对应中文字段一一对应（同索引、同顺序、同长度），按回答语言任选一套即可。
+
 | 字段 | 含义 |
 |---|---|
 | `report.period` / `report.label` | 统计月份，如 `2026-11` / `2026年11月` |
+| `report.labelEn` / `report.typeEn` | 上两个字段的英文版，如 `November 2026` / `Monthly update` |
 | `report.totals` | 全球合计：`countries_regions`（国家/地区数）、`sites`、`openSites`、`stalls`、`openStalls`、`openSitePct`、`openStallPct` |
 | `countries_regions.{ISO2}` | 单个国家/地区节点，键为两位 ISO 代码 |
 | `…tesla.sites.total` / `.open` | 站点总数 / 开放站点数 |
@@ -71,9 +76,9 @@
 | `…tesla.plugTypes.{nacs,tpc,ccs1,other}` | 按接口的桩数，含 `total` / `open` |
 | `…ratios` | `openSitePct`（站点开放率）、`openStallPct`（桩开放率）、`openStallToPublicDcPct`（开放桩占当地公共直流桩比例） |
 | `…publicDc` | 当地公共直流桩：`count`、`unit` / `unitLabel`（端口/枪/桩等，见顶层 `unitLegend`）、`asOf`、`quality`（`official` 官方统计 / `industry` 行业或第三方 / `estimate` 估算） |
-| `markets[]` | 四个区域（`americas` 美洲 / `europe` 欧洲 / `asia_pacific` 亚太 / `middle_east_africa` 中东及非洲）及各自包含的国家/地区 iso2 列表 |
-| `changes[]` | 本月变化条目：每条含 `type`、`flag` 与 `items`（字符串数组） |
-| `archive[]` | 历史月份归档：`ym`、`label`、`stats`、`url` |
+| `markets[]` / `markets[].labelEn` | 四个区域（`americas` 美洲 / `europe` 欧洲 / `asia_pacific` 亚太 / `middle_east_africa` 中东及非洲）及各自包含的国家/地区 iso2 列表；`labelEn` 为区域英文名 |
+| `changes[]` | 本月变化条目：每条含 `type`、`flag` 与 `items`（字符串数组）；`typeEn`、`itemsEn` 为对应英文（同序同长度） |
+| `archive[]` | 历史月份归档：`ym`、`label`、`stats`、`url`；`labelEn`、`statsEn` 为对应英文 |
 
 ### 3.2 其他文件
 

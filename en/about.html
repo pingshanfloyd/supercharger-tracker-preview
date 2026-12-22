@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Supercharger Openness Tracker</title>
+<meta name="description" content="About Supercharger Openness Tracker: why the site exists, how the numbers are calculated, legal notice and data credit.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/about.html">
+<link rel="alternate" hreflang="zh-CN" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/about.html">
+<link rel="alternate" hreflang="en" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/about.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/about.html">
+<meta property="og:title" content="About | Supercharger Openness Tracker">
+<meta property="og:description" content="About Supercharger Openness Tracker: why the site exists, how the numbers are calculated, legal notice and data credit.">
+<meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<meta property="og:site_name" content="Supercharger Openness Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About | Supercharger Openness Tracker">
+<meta name="twitter:description" content="About Supercharger Openness Tracker: why the site exists, how the numbers are calculated, legal notice and data credit.">
+<meta name="twitter:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
+<script>/* 主题预置：首帧前设置 data-theme，避免浅色模式先闪一帧深色 */
+(function(){try{var t=localStorage.getItem('tesla-tracker-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(t==='dark')document.documentElement.removeAttribute('data-theme');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../site-header.css">
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="../site-footer.css">
+</head>
+<body data-page="about" data-root="../">
+<div class="site-shell">
+    <div id="siteHeaderMount"></div>
+    <script src="../site-i18n.js"></script>
+    <script src="../site-header.js"></script>
+    <main class="site-content">
+        <div class="page-head">
+            <h1>About</h1>
+            <p class="sub">Why this site exists, how the numbers work, legal notice and data credit</p>
+        </div>
+
+        <section class="section">
+            <h2>Why this site exists</h2>
+            <p>The point of this site is to track how the Supercharger network is opening up around the world, and what that opening means for the availability of public DC charging in each market.</p>
+            <p>While researching the topic we found that supercharge.info publishes its data openly and keeps it current. Inspired by that, we built this site to follow Supercharger openness at the country and region level, month after month.</p>
+        </section>
+
+        <section class="section" id="method">
+            <h2>How the numbers are calculated</h2>
+            <p>We do not re-judge station status. We aggregate public fields from <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a>. The definitions are:</p>
+            <ul>
+                <li><strong>All sites:</strong> every site whose Status is Open, Expanding, Construction, Permit or Plan.</li>
+                <li><strong>Open sites:</strong> those sites flagged <code>otherEVs = True</code>, meaning supercharge.info marks them as open to other-brand electric vehicles.</li>
+                <li><strong>Site open rate:</strong> open sites ÷ all sites × 100%.</li>
+                <li><strong>Open stalls:</strong> the open stalls inside open sites; <strong>stall open rate</strong> = open stalls ÷ all Supercharger stalls × 100%.</li>
+                <li><strong>Regions:</strong> aggregated into Americas, Europe, Asia Pacific, and Middle East &amp; Africa; Mainland China, Hong Kong China, Taiwan China and Macao China are listed separately.</li>
+                <li><strong>Month-over-month change:</strong> compares the same field with the previous month. When countries or regions are added to coverage this month, the total change includes them; we flag that separately and also give a comparable figure excluding the additions.</li>
+                <li><strong>Data updates:</strong> we sync supercharge.info's data for the previous month at the start of each month. Because of how the source updates, figures may lag behind.</li>
+            </ul>
+            <h3>What “open” means here</h3>
+            <p>“Open” reflects only the <code>otherEVs</code> flag in supercharge.info. It does not mean every stall is usable in real time, and it does not mean every other-brand vehicle is compatible. For real-world availability, pricing and compatibility, check with the operator and on site.</p>
+        </section>
+
+        <section class="section">
+            <h2>Legal notice</h2>
+            <p><strong>Independence:</strong> This site is an independent third-party data tracker. It has no affiliation with, authorization from, endorsement by, or sponsorship from Tesla, Inc. or any of its affiliates.</p>
+            <p><strong>Trademarks:</strong> “Tesla”, “Supercharger” and related marks are trademarks of their respective owners; we use them only to describe the subject of the data objectively.</p>
+            <p><strong>Data and disclaimer:</strong> The data comes from supercharge.info, a third-party public source, and is updated monthly. It is provided “as is”, with no guarantee of completeness, timeliness or accuracy; for charging information, Tesla's official sources prevail. Nothing on this site is travel, investment or business advice.</p>
+            <p><strong>Privacy:</strong> This is a display-only site. It requires no registration and collects no personally identifying information; it uses only cookieless, anonymous traffic statistics.</p>
+            <p><strong>External links:</strong> This site may link to third-party websites. Their content and services are the responsibility of their respective operators.</p>
+            <p><strong>Content use:</strong> Original content on this site is protected by copyright. When quoting or republishing, please credit tesla.gann.ing; third-party data remains the property of supercharge.info and its rights holders.</p>
+        </section>
+
+        <section class="section">
+            <h2>Data credit</h2>
+            <p>The global Supercharger data used every month comes from <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a>. Our thanks to its maintainers, data contributors and community volunteers, who have kept this public database going for years.</p>
+            <p>Without their steady work checking site status, open flags and stall counts, this project could not exist.</p>
+            <p>Thanks as well to operators who publish their charging network information, and to the owners and community members who share charging experiences and help improve the map data.</p>
+        </section>
+
+        <div id="siteFooterMount"></div>
+    </main>
+</div>
+<script src="../site-footer.js"></script>
+</body>
+</html>

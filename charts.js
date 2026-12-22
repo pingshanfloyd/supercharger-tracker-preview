@@ -1,6 +1,29 @@
 (function () {
     'use strict';
 
+    var I18N = window.SITE_I18N || { lang: 'cn', T: function (c, e) { return c; }, name: function (m) { return (m && m.name) || ''; }, match: function () { return true; }, dataBase: 'data/' };
+    var T = I18N.T;
+
+    // 数据文件里的市场 / 单位 / 报告期标签是中文：英文站优先用数据自带的 *En 字段，缺省时用本地映射兜底
+    var MARKET_EN = { americas: 'Americas', europe: 'Europe', asia_pacific: 'Asia-Pacific', middle_east_africa: 'Middle East & Africa' };
+    var UNIT_EN = { port: 'ports', charging_point: 'charging points', connector: 'connectors', gun: 'guns', pile: 'piles', station: 'stations', outlet: 'outlets', device: 'units', unit: 'units' };
+    var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // 「2026-11」→「Nov 2026」，给英文站用
+    function enMonthLabel(period) {
+        const matched = /^(\d{4})-(\d{1,2})/.exec(String(period || ''));
+        if (!matched) return '';
+        const month = MONTH_EN[Number(matched[2]) - 1];
+        return month ? month + ' ' + matched[1] : '';
+    }
+
+    // 数据质量标签：中文页沿用数据里的 qualityLegend，英文页用本地标签
+    var QUALITY_LABELS = {
+        official: T('官方统计', 'Official statistics'),
+        industry: T('行业/第三方统计', 'Industry / third-party statistics'),
+        estimate: T('估算', 'Estimate')
+    };
+
     const $ = (sel, root = document) => root.querySelector(sel);
     const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif";
     const fmtInt = d3.format(',');
@@ -14,26 +37,26 @@
 
     const METRICS = {
         totalStalls: {
-            label: '超充桩总数',
-            desc: '超充桩总数量',
+            label: T('超充桩总数', 'Supercharger stalls'),
+            desc: T('超充桩总数量', 'Total number of supercharger stalls'),
             type: 'count',
             get: (r) => r.totalStalls
         },
         openStalls: {
-            label: '开放桩数量',
-            desc: '向其他品牌车型开放的超充桩数量',
+            label: T('开放桩数量', 'Open stalls'),
+            desc: T('向其他品牌车型开放的超充桩数量', 'Supercharger stalls open to other brands'),
             type: 'count',
             get: (r) => r.openStalls
         },
         stallOpenPct: {
-            label: '桩开放率',
-            desc: '开放桩 ÷ 超充桩总数',
+            label: T('桩开放率', 'Stall open rate'),
+            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total supercharger stalls'),
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
-            label: '开放桩占公共直流桩比例',
-            desc: '开放桩 ÷ 当地公共直流桩数量（含全部品牌）',
+            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
+            desc: T('开放桩 ÷ 当地公共直流桩数量（含全部品牌）', 'Open stalls ÷ local public DC chargers (all brands)'),
             type: 'pct',
             get: (r) => r.publicDcSharePct
         }
@@ -43,28 +66,28 @@
 
     const COUNTRY_METRICS = {
         totalStalls: {
-            label: '超充桩总数',
+            label: T('超充桩总数', 'Supercharger stalls'),
             type: 'count',
             svg: '#countryTotalChart',
             stage: '#countryTotalStage',
             tip: '#countryTotalTooltip'
         },
         openStalls: {
-            label: '开放桩数量',
+            label: T('开放桩数量', 'Open stalls'),
             type: 'count',
             svg: '#countryOpenChart',
             stage: '#countryOpenStage',
             tip: '#countryOpenTooltip'
         },
         stallOpenPct: {
-            label: '桩开放率',
+            label: T('桩开放率', 'Stall open rate'),
             type: 'pct',
             svg: '#countryRateChart',
             stage: '#countryRateStage',
             tip: '#countryRateTooltip'
         },
         publicDcSharePct: {
-            label: '开放桩占公共直流桩比例',
+            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
             type: 'pct',
             svg: '#countryShareChart',
             stage: '#countryShareStage',
@@ -79,6 +102,7 @@
         rows: [],
         months: [],
         marketLabels: {},
+        marketLabelsEn: {},
         qualityLabels: {},
         metric: 'stallOpenPct',
         market: 'all',
@@ -119,14 +143,32 @@
         };
     }
 
+    // 市场名：中文页用数据里的 label，英文页优先 labelEn，其次本地映射
+    function marketText(id) {
+        const cn = state.marketLabels[id] || id || '';
+        if (I18N.lang !== 'en') return cn;
+        return state.marketLabelsEn[id] || MARKET_EN[id] || cn;
+    }
+
+    function qualityLabel(quality) {
+        if (!quality) return '—';
+        if (I18N.lang === 'en') return QUALITY_LABELS[quality] || quality;
+        return state.qualityLabels[quality] || QUALITY_LABELS[quality] || quality;
+    }
+
     function buildRows(data, meta) {
-        const nameByIso = new Map();
+        const metaByIso = new Map();
         Object.values((meta && meta.countries) || {}).forEach((c) => {
-            if (c && c.iso2) nameByIso.set(c.iso2, c.name || c.nameEn || c.iso2);
+            if (c && c.iso2) metaByIso.set(c.iso2, c);
         });
         const marketLabels = {};
-        (data.markets || []).forEach((m) => { marketLabels[m.id] = m.label; });
+        const marketLabelsEn = {};
+        (data.markets || []).forEach((m) => {
+            marketLabels[m.id] = m.label;
+            marketLabelsEn[m.id] = m.labelEn || MARKET_EN[m.id] || '';
+        });
         state.marketLabels = marketLabels;
+        state.marketLabelsEn = marketLabelsEn;
         state.qualityLabels = (data.publicDcMeta && data.publicDcMeta.qualityLegend) || {};
 
         const rows = [];
@@ -140,17 +182,21 @@
             if (stallOpenPct === null && totalStalls && openStalls !== null) {
                 stallOpenPct = openStalls / totalStalls * 100;
             }
+            const metaEntry = metaByIso.get(c.iso2) || { iso2: c.iso2, name: c.iso2 };
             rows.push({
                 iso2: c.iso2,
-                name: nameByIso.get(c.iso2) || c.iso2,
+                name: I18N.name(metaEntry) || c.iso2,
+                cnName: metaEntry.name || c.iso2,
+                meta: metaEntry,
                 market: c.market,
-                marketLabel: marketLabels[c.market] || c.market,
+                marketLabel: marketText(c.market),
                 totalStalls,
                 openStalls,
                 stallOpenPct,
                 publicDcSharePct: toNum(ratios.openStallToPublicDcPct),
                 publicDcCount: toNum(publicDc.count),
                 publicDcUnitLabel: publicDc.unitLabel || publicDc.unit || '',
+                publicDcUnitLabelEn: publicDc.unitLabelEn || UNIT_EN[publicDc.unit] || '',
                 publicDcAsOf: publicDc.asOf || '',
                 publicDcQuality: publicDc.quality || ''
             });
@@ -167,27 +213,41 @@
         if (prev === null || prev === undefined || !Number.isFinite(prev)) return '';
         if (type === 'pct') {
             const diff = cur - prev;
-            return `环比 ${diff >= 0 ? '+' : ''}${diff.toFixed(2)}pp`;
+            return T('环比 ', 'MoM ') + `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}pp`;
         }
         if (prev === 0) return '';
         const diff = (cur - prev) / prev * 100;
-        return `环比 ${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%`;
+        return T('环比 ', 'MoM ') + `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%`;
     }
 
     function initMeta(data) {
-        $('#periodLabel').textContent = (data.report && data.report.label) || '—';
+        $('#periodLabel').textContent = reportLabelText();
         $('#dcUpdated').textContent = (data.publicDcMeta && data.publicDcMeta.updated) || '—';
         const marketSelect = $('#rankMarket');
-        marketSelect.innerHTML = '<option value="all">全部市场</option>' + (data.markets || [])
-            .map((m) => `<option value="${m.id}">${m.label}</option>`)
+        marketSelect.innerHTML = '<option value="all">' + T('全部市场', 'All markets') + '</option>' + (data.markets || [])
+            .map((m) => `<option value="${m.id}">${T(m.label, m.labelEn || MARKET_EN[m.id] || m.label)}</option>`)
             .join('');
+    }
+
+    // 报告期文案：「2026年11月」/「Nov 2026」
+    function reportLabelText() {
+        const report = state.report || {};
+        const cn = report.label || report.period || '—';
+        return T(cn, report.labelEn || enMonthLabel(report.period) || cn);
+    }
+
+    // 月度标签：数据里是「2026年11月」，英文站按 period 转
+    function monthText(m) {
+        if (!m) return '—';
+        const cn = m.label || m.period || '';
+        return T(cn, m.labelEn || enMonthLabel(m.period) || cn);
     }
 
     function initTrendLegend() {
         const items = [
-            { key: 'totalStalls', label: '超充桩总数', cls: 'total' },
-            { key: 'openStalls', label: '开放桩数量', cls: 'open' },
-            { key: 'stallOpenPct', label: '开放率', cls: 'rate' }
+            { key: 'totalStalls', label: T('超充桩总数', 'Supercharger stalls'), cls: 'total' },
+            { key: 'openStalls', label: T('开放桩数量', 'Open stalls'), cls: 'open' },
+            { key: 'stallOpenPct', label: T('开放率', 'Open rate'), cls: 'rate' }
         ];
         const legend = $('#trendLegend');
         legend.innerHTML = items.map((it) => (
@@ -336,7 +396,7 @@
                 .attr('text-anchor', 'middle')
                 .attr('fill', colors.axis)
                 .attr('font-size', 13)
-                .text('暂无月度历史数据');
+                .text(T('暂无月度历史数据', 'No monthly history yet'));
             $('#trendFoot').textContent = '';
             return;
         }
@@ -371,7 +431,7 @@
                 .attr('stroke-width', 1);
         });
 
-        const xAxis = d3.axisBottom(x).tickSizeOuter(0).tickFormat((p) => `${Number(p.slice(5))}月`);
+        const xAxis = d3.axisBottom(x).tickSizeOuter(0).tickFormat((p) => T(`${Number(p.slice(5))}月`, MONTH_EN[Number(p.slice(5)) - 1] || p));
         const yAxisLeft = d3.axisLeft(yLeft).ticks(5).tickFormat((d) => fmtInt(Math.round(d)));
         const yAxisRight = d3.axisRight(yRight).ticks(5).tickFormat((d) => `${d.toFixed(1)}%`);
 
@@ -390,17 +450,17 @@
         svg.append('text')
             .attr('x', margin.left).attr('y', margin.top - 5)
             .attr('fill', colors.axis).attr('font-size', 10.5)
-            .text('桩数');
+            .text(T('桩数', 'Stalls'));
         svg.append('text')
             .attr('x', width - margin.right).attr('y', margin.top - 5)
             .attr('fill', colors.axis).attr('font-size', 10.5)
             .attr('text-anchor', 'end')
-            .text('开放率');
+            .text(T('开放率', 'Open rate'));
 
         const series = [
-            { key: 'totalStalls', label: '超充桩总数', color: colors.total, axis: 'left', dashed: false, get: (d) => d.totalStalls },
-            { key: 'openStalls', label: '开放桩数量', color: colors.open, axis: 'left', dashed: false, get: (d) => d.openStalls },
-            { key: 'stallOpenPct', label: '开放率', color: colors.rate, axis: 'right', dashed: true, get: (d) => d.openRatePct }
+            { key: 'totalStalls', label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, axis: 'left', dashed: false, get: (d) => d.totalStalls },
+            { key: 'openStalls', label: T('开放桩数量', 'Open stalls'), color: colors.open, axis: 'left', dashed: false, get: (d) => d.openStalls },
+            { key: 'stallOpenPct', label: T('开放率', 'Open rate'), color: colors.rate, axis: 'right', dashed: true, get: (d) => d.openRatePct }
         ];
 
         series.forEach((s) => {
@@ -469,7 +529,12 @@
 
         const first = months[0];
         const last = months[months.length - 1];
-        $('#trendFoot').textContent = `数据范围：${first.label} — ${last.label} · 共 ${months.length} 个月 · 纵轴为截断刻度，便于观察变化趋势`;
+        const firstText = monthText(first);
+        const lastText = monthText(last);
+        $('#trendFoot').textContent = T(
+            `数据范围：${firstText} — ${lastText} · 共 ${months.length} 个月 · 纵轴为截断刻度，便于观察变化趋势`,
+            `Range: ${firstText} — ${lastText} · ${months.length} months · y axes are truncated to make the trend easier to read`
+        );
     }
 
     function showTrendTooltip(event, d) {
@@ -479,17 +544,17 @@
         const idx = state.months.findIndex((m) => m.period === d.period);
         const prev = idx > 0 ? state.months[idx - 1] : null;
         const rows = [
-            { label: '超充桩总数', color: colors.total, value: fmtInt(d.totalStalls), delta: deltaText(d.totalStalls, prev && prev.totalStalls, 'count') },
-            { label: '开放桩数量', color: colors.open, value: fmtInt(d.openStalls), delta: deltaText(d.openStalls, prev && prev.openStalls, 'count') },
-            { label: '开放率', color: colors.rate, value: fmtPct(d.openRatePct), delta: deltaText(d.openRatePct, prev && prev.openRatePct, 'pct') }
+            { label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, value: fmtInt(d.totalStalls), delta: deltaText(d.totalStalls, prev && prev.totalStalls, 'count') },
+            { label: T('开放桩数量', 'Open stalls'), color: colors.open, value: fmtInt(d.openStalls), delta: deltaText(d.openStalls, prev && prev.openStalls, 'count') },
+            { label: T('开放率', 'Open rate'), color: colors.rate, value: fmtPct(d.openRatePct), delta: deltaText(d.openRatePct, prev && prev.openRatePct, 'pct') }
         ];
         tip.innerHTML =
-            `<div class="tt-title"><span>${d.label}</span></div>` +
+            `<div class="tt-title"><span>${monthText(d)}</span></div>` +
             rows.map((r) => (
                 `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${r.color}"></span>${r.label}</span>` +
                 `<span class="tt-val">${r.value}${r.delta ? `<span class="tt-delta">${r.delta}</span>` : ''}</span></div>`
             )).join('') +
-            `<div class="tt-sub">超充桩月度快照</div>`;
+            `<div class="tt-sub">${T('超充桩月度快照', 'Monthly supercharger snapshot')}</div>`;
         tip.hidden = false;
 
         const [px, py] = d3.pointer(event, stage);
@@ -504,19 +569,25 @@
         tip.style.top = `${top}px`;
     }
 
+    // 搜索命中：先判精确 iso2 / 别名（US、UK、UAE…），两位字母代码不再参与名称子串匹配，
+    // 否则英文名里带 "us" 的国家（Belarus、Cyprus…）会被 "US" 一起搜出来
+    function searchHit(row, q) {
+        if (!q) return true;
+        if (I18N.match({ iso2: row.iso2, name: '', nameEn: '' }, q)) return true;
+        if (/^[a-z]{2}$/.test(q)) return false;
+        const hay = `${row.name} ${row.cnName || ''} ${row.iso2} ${row.marketLabel}`.toLowerCase();
+        return hay.includes(q) || I18N.match(row.meta, q);
+    }
+
     function getRankRows() {
         const metric = METRICS[state.metric];
         let rows = state.rows.filter((r) => {
             if (state.market !== 'all' && r.market !== state.market) return false;
-            if (state.search) {
-                const q = state.search.toLowerCase();
-                const hay = `${r.name} ${r.iso2} ${r.marketLabel}`.toLowerCase();
-                if (!hay.includes(q)) return false;
-            }
+            if (!searchHit(r, state.search.toLowerCase())) return false;
             const v = metric.get(r);
             return v !== null && v !== undefined && Number.isFinite(v);
         });
-        rows.sort((a, b) => metric.get(b) - metric.get(a) || a.name.localeCompare(b.name, 'zh-CN'));
+        rows.sort((a, b) => metric.get(b) - metric.get(a) || a.name.localeCompare(b.name, I18N.lang === 'en' ? 'en' : 'zh-CN'));
         const total = rows.length;
         if (state.topN !== 'all') rows = rows.slice(0, Number(state.topN));
         rows = rows.map((r, i) => ({ ...r, rank: i + 1, value: metric.get(r) }));
@@ -528,13 +599,15 @@
         const stage = $('#rankStage');
         const colors = state.colors;
         const { rows, total, metric } = getRankRows();
-        const marketLabel = state.market === 'all' ? '全部市场' : (state.marketLabels[state.market] || state.market);
+        const marketLabel = state.market === 'all' ? T('全部市场', 'All markets') : marketText(state.market);
 
         $('#rankSub').textContent = `${metric.label} · ${marketLabel}` +
-            `${state.search ? ` · 搜索“${state.search}”` : ''}` +
-            ` · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`;
-        $('#rankLegend').innerHTML = `<span class="legend-note">${metric.desc}${metric.type === 'pct' ? '（单位：%）' : '（单位：桩）'}</span>`;
-        $('#rankFoot').textContent = `数据截至 ${state.report.label} · 悬停条形查看四项指标与公共直流桩数量`;
+            `${state.search ? T(` · 搜索“${state.search}”`, ` · search "${state.search}"`) : ''}` +
+            T(` · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`,
+                ` · ${total} in total${rows.length < total ? `, showing top ${rows.length}` : ''}`);
+        $('#rankLegend').innerHTML = `<span class="legend-note">${metric.desc}${metric.type === 'pct' ? T('（单位：%）', ' (unit: %)') : T('（单位：桩）', ' (unit: stalls)')}</span>`;
+        $('#rankFoot').textContent = T(`数据截至 ${reportLabelText()} · 悬停条形查看四项指标与公共直流桩数量`,
+            `Data as of ${reportLabelText()} · hover a bar to see all four metrics and the public DC charger count`);
 
         const width = Math.max(320, stage.clientWidth || 760);
         const compact = width < 620;
@@ -558,7 +631,7 @@
                 .attr('text-anchor', 'middle')
                 .attr('fill', colors.axis)
                 .attr('font-size', 13)
-                .text('当前筛选条件下没有数据');
+                .text(T('当前筛选条件下没有数据', 'No data for the current filters'));
             return;
         }
 
@@ -621,7 +694,8 @@
             .tickFormat((iso) => {
                 const r = rows.find((x) => x.iso2 === iso);
                 const name = r ? r.name : iso;
-                return name.length > 8 ? `${name.slice(0, 7)}…` : name;
+                const limit = I18N.lang === 'en' ? 13 : 8;
+                return name.length > limit ? `${name.slice(0, limit - 1)}…` : name;
             });
         const gy = svg.append('g').attr('transform', `translate(${margin.left},0)`).call(yAxis);
         gy.select('.domain').remove();
@@ -635,7 +709,9 @@
             .tickSizeOuter(0)
             .tickFormat((d) => {
                 if (metric.type === 'pct') return `${Math.round(d)}%`;
-                return d >= 10000 ? `${(d / 10000).toFixed(1).replace('.0', '')}万` : fmtInt(d);
+                return d >= 10000
+                    ? T(`${(d / 10000).toFixed(1).replace('.0', '')}万`, `${Math.round(d / 1000)}k`)
+                    : fmtInt(d);
             });
         const gx = svg.append('g').attr('transform', `translate(0,${height - margin.bottom})`).call(xAxis);
         gx.selectAll('path,line').attr('stroke', colors.axis);
@@ -648,22 +724,22 @@
     function showRankTooltip(event, r) {
         const stage = $('#rankStage');
         const tip = $('#rankTooltip');
-        const quality = state.qualityLabels[r.publicDcQuality] || r.publicDcQuality || '—';
+        const quality = qualityLabel(r.publicDcQuality);
         const metricRows = Object.keys(METRICS).map((key) => (
             `<div class="tt-row"><span class="tt-label">${METRICS[key].label}</span>` +
             `<span class="tt-val">${formatMetric(key, METRICS[key].get(r))}</span></div>`
         )).join('');
         const denominator = r.publicDcCount === null || r.publicDcCount === undefined
             ? '—'
-            : `${fmtInt(r.publicDcCount)}${r.publicDcUnitLabel ? ` ${r.publicDcUnitLabel}` : ''}`;
+            : `${fmtInt(r.publicDcCount)}${r.publicDcUnitLabel ? ` ${T(r.publicDcUnitLabel, r.publicDcUnitLabelEn || r.publicDcUnitLabel)}` : ''}`;
 
         tip.innerHTML =
             `<div class="tt-title"><span>#${r.rank} ${r.name}</span><span class="tt-tag">${r.marketLabel}</span></div>` +
             metricRows +
             `<div class="tt-sep"></div>` +
-            `<div class="tt-row"><span class="tt-label">公共直流桩数量</span><span class="tt-val">${denominator}</span></div>` +
-            `<div class="tt-row"><span class="tt-label">数量更新</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
-            `<div class="tt-row"><span class="tt-label">数据质量</span><span class="tt-val">${quality}</span></div>`;
+            `<div class="tt-row"><span class="tt-label">${T('公共直流桩数量', 'Public DC chargers')}</span><span class="tt-val">${denominator}</span></div>` +
+            `<div class="tt-row"><span class="tt-label">${T('数量更新', 'Count updated')}</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
+            `<div class="tt-row"><span class="tt-label">${T('数据质量', 'Data quality')}</span><span class="tt-val">${quality}</span></div>`;
         tip.hidden = false;
 
         const [px, py] = d3.pointer(event, stage);
@@ -683,7 +759,7 @@
     function monthLabel(period) {
         if (!period) return '—';
         const parts = String(period).split('-');
-        return `${parts[0]}年${Number(parts[1])}月`;
+        return T(`${parts[0]}年${Number(parts[1])}月`, `${MONTH_EN[Number(parts[1]) - 1] || ''} ${parts[0]}`.trim());
     }
 
     function initCountryHistory(data) {
@@ -702,10 +778,12 @@
         const marketOrder = ((state.meta && state.meta.markets) || []).map((m) => m.id);
         const list = Object.values(data.countries).map((c) => ({
             iso2: c.iso2,
-            name: c.name || c.nameEn || c.iso2,
+            name: I18N.name(c) || c.iso2,
+            cnName: c.name || c.iso2,
             nameEn: c.nameEn || '',
+            meta: c,
             market: c.market || '',
-            marketLabel: state.marketLabels[c.market] || c.market || '其他'
+            marketLabel: marketText(c.market) || T('其他', 'Other')
         }));
         list.sort((a, b) => {
             const ia = marketOrder.indexOf(a.market);
@@ -713,7 +791,7 @@
             const sa = ia < 0 ? 99 : ia;
             const sb = ib < 0 ? 99 : ib;
             if (sa !== sb) return sa - sb;
-            return a.name.localeCompare(b.name, 'zh-CN');
+            return a.name.localeCompare(b.name, I18N.lang === 'en' ? 'en' : 'zh-CN');
         });
         state.countryList = list;
         if (!state.countrySelected.length && list.some((c) => c.iso2 === 'US')) {
@@ -760,7 +838,7 @@
         } else {
             if (forceRemove) return;
             if (state.countrySelected.length >= MAX_COUNTRIES) {
-                showCountryNotice(`最多同时选择 ${MAX_COUNTRIES} 个国家/地区`);
+                showCountryNotice(T(`最多同时选择 ${MAX_COUNTRIES} 个国家/地区`, `You can compare up to ${MAX_COUNTRIES} countries/regions`));
                 return;
             }
             state.countrySelected.push(iso);
@@ -775,14 +853,14 @@
         const box = $('#countrySelected');
         const countries = state.countryHistory ? state.countryHistory.countries : {};
         if (!state.countrySelected.length) {
-            box.innerHTML = '<span class="country-empty-option" style="padding:0;text-align:left">未选择国家/地区</span>';
+            box.innerHTML = '<span class="country-empty-option" style="padding:0;text-align:left">' + T('未选择国家/地区', 'No country/region selected') + '</span>';
             return;
         }
         box.innerHTML = state.countrySelected.map((iso) => {
             const c = countries[iso] || { name: iso };
-            const name = c.name || iso;
+            const name = I18N.name(c) || iso;
             return `<span class="country-chip"><span class="chip-dot" style="background:${countryColor(iso)}"></span>${name}` +
-                `<button type="button" class="chip-remove" data-iso="${iso}" aria-label="移除 ${name}">×</button></span>`;
+                `<button type="button" class="chip-remove" data-iso="${iso}" aria-label="${T('移除 ', 'Remove ') + name}">×</button></span>`;
         }).join('');
     }
 
@@ -794,31 +872,26 @@
             const hidden = state.countryHidden.has(iso);
             return `<button type="button" class="legend-item" data-iso="${iso}" aria-pressed="${hidden ? 'false' : 'true'}"` +
                 `${hidden ? ' style="opacity:.45"' : ''}>` +
-                `<span class="chip-dot" style="background:${countryColor(iso)}"></span>${c.name || iso}</button>`;
+                `<span class="chip-dot" style="background:${countryColor(iso)}"></span>${I18N.name(c) || iso}</button>`;
         }).join('');
     }
 
     function renderCountryDropdown() {
         const dropdown = $('#countryDropdown');
         if (!state.countryList.length) {
-            dropdown.innerHTML = '<div class="country-empty-option">暂无国家/地区数据</div>';
+            dropdown.innerHTML = '<div class="country-empty-option">' + T('暂无国家/地区数据', 'No country/region data') + '</div>';
             return;
         }
         const q = state.countrySearch.trim().toLowerCase();
-        const list = state.countryList.filter((c) => {
-            if (!q) return true;
-            return c.name.toLowerCase().includes(q) ||
-                (c.nameEn || '').toLowerCase().includes(q) ||
-                c.iso2.toLowerCase().includes(q);
-        });
+        const list = state.countryList.filter((c) => searchHit(c, q));
         if (!list.length) {
-            dropdown.innerHTML = '<div class="country-empty-option">没有匹配的国家/地区</div>';
+            dropdown.innerHTML = '<div class="country-empty-option">' + T('没有匹配的国家/地区', 'No matching country/region') + '</div>';
             return;
         }
         const groups = [];
         const map = new Map();
         list.forEach((c) => {
-            const key = c.marketLabel || '其他';
+            const key = c.marketLabel || T('其他', 'Other');
             if (!map.has(key)) {
                 const g = { label: key, items: [] };
                 map.set(key, g);
@@ -830,7 +903,10 @@
             `<div class="country-group-label">${g.label}</div>` +
             g.items.map((c) => {
                 const on = state.countrySelected.includes(c.iso2);
-                const sub = c.nameEn ? `${c.iso2} · ${c.nameEn}` : c.iso2;
+                const sub = T(
+                    c.nameEn ? `${c.iso2} · ${c.nameEn}` : c.iso2,
+                    c.cnName ? `${c.iso2} · ${c.cnName}` : c.iso2
+                );
                 return `<button type="button" class="country-option" data-iso="${c.iso2}" role="option" aria-selected="${on}">` +
                     `<span class="country-check">${on ? '✓' : ''}</span>` +
                     `<span class="country-option-name">${c.name}</span>` +
@@ -844,9 +920,13 @@
         const missing = state.countrySelected.filter((iso) => {
             const h = (countries[iso] && countries[iso].history) || {};
             return !state.countryMonths.some((m) => toNum(h[m] && h[m].totalStalls) !== null);
-        }).map((iso) => (countries[iso] && countries[iso].name) || iso);
-        let text = `数据截至 ${state.report.label} · 共 ${state.countryMonths.length} 个月 · 缺失月份断线不补值`;
-        if (missing.length) text += ` · ${missing.join('、')} 暂无历史数据`;
+        }).map((iso) => I18N.name(countries[iso]) || iso);
+        let text = T(`数据截至 ${reportLabelText()} · 共 ${state.countryMonths.length} 个月 · 缺失月份断线不补值`,
+            `Data as of ${reportLabelText()} · ${state.countryMonths.length} months · gaps are left unconnected, not filled`);
+        if (missing.length) {
+            text += T(` · ${missing.join('、')} 暂无历史数据`,
+                ` · no history for ${missing.join(', ')}`);
+        }
         $('#countryFoot').textContent = text;
     }
 
@@ -912,7 +992,7 @@
             const hist = c.history || {};
             return {
                 iso,
-                name: c.name || iso,
+                name: I18N.name(c) || iso,
                 color: countryColor(iso),
                 values: months.map((m) => toNum(hist[m] && hist[m][key]))
             };
@@ -925,7 +1005,9 @@
                 .attr('text-anchor', 'middle')
                 .attr('fill', colors.axis)
                 .attr('font-size', 12)
-                .text(selected.length ? '暂无该指标历史数据' : '请选择国家/地区');
+                .text(selected.length
+                    ? T('暂无该指标历史数据', 'No history for this metric yet')
+                    : T('请选择国家/地区', 'Select a country/region'));
             return;
         }
 
@@ -951,7 +1033,7 @@
             if (i % step === 0 || i === months.length - 1) tickSet.add(m);
         });
         const tickValues = months.filter((m) => tickSet.has(m));
-        const xAxis = d3.axisBottom(x).tickValues(tickValues).tickSizeOuter(0).tickFormat((p) => `${Number(p.slice(5))}月`);
+        const xAxis = d3.axisBottom(x).tickValues(tickValues).tickSizeOuter(0).tickFormat((p) => T(`${Number(p.slice(5))}月`, MONTH_EN[Number(p.slice(5)) - 1] || p));
         const yAxis = d3.axisLeft(y).ticks(4).tickFormat((d) => {
             if (meta.type === 'pct') return `${Math.round(d)}%`;
             if (d >= 1000) return `${(d / 1000).toFixed(d >= 10000 ? 0 : 1)}k`;
@@ -1034,7 +1116,7 @@
         if (!state.countryHistory || !state.countryMonths.length) {
             grid.hidden = true;
             empty.hidden = false;
-            empty.textContent = '暂无国家/地区历史数据';
+            empty.textContent = T('暂无国家/地区历史数据', 'No country/region history yet');
             $('#countryLegend').innerHTML = '';
             $('#countryFoot').textContent = '';
             renderCountryChips();
@@ -1043,7 +1125,7 @@
         if (!state.countrySelected.length) {
             grid.hidden = true;
             empty.hidden = false;
-            empty.textContent = '请选择至少一个国家/地区';
+            empty.textContent = T('请选择至少一个国家/地区', 'Select at least one country/region');
             $('#countryLegend').innerHTML = '';
             $('#countryFoot').textContent = '';
             renderCountryChips();
@@ -1096,7 +1178,7 @@
                     canvas.toBlob((blob) => {
                         URL.revokeObjectURL(url);
                         if (blob) resolve(blob);
-                        else reject(new Error('PNG 生成失败'));
+                        else reject(new Error(T('PNG 生成失败', 'Failed to generate PNG')));
                     }, 'image/png');
                 } catch (err) {
                     URL.revokeObjectURL(url);
@@ -1105,7 +1187,7 @@
             };
             img.onerror = () => {
                 URL.revokeObjectURL(url);
-                reject(new Error('SVG 转图片失败'));
+                reject(new Error(T('SVG 转图片失败', 'Failed to convert SVG to an image')));
             };
             img.src = url;
         });
@@ -1131,15 +1213,16 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = titleColor;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText('全球超充桩与开放趋势', pad, 46);
+            ctx.fillText(T('全球超充桩与开放趋势', 'Global supercharger stalls and open rate trend'), pad, 46);
             ctx.fillStyle = colors.axis;
             ctx.font = `13px ${FONT}`;
-            ctx.fillText(`数据截至 ${state.report.label} · 超充桩总数 / 开放桩数量 / 开放率`, pad, 72);
+            ctx.fillText(T(`数据截至 ${reportLabelText()} · 超充桩总数 / 开放桩数量 / 开放率`,
+                `Data as of ${reportLabelText()} · supercharger stalls / open stalls / open rate`), pad, 72);
 
             const legendItems = [
-                { label: '超充桩总数', color: colors.total, dashed: false, key: 'totalStalls' },
-                { label: '开放桩数量', color: colors.open, dashed: false, key: 'openStalls' },
-                { label: '开放率', color: colors.rate, dashed: true, key: 'stallOpenPct' }
+                { label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, dashed: false, key: 'totalStalls' },
+                { label: T('开放桩数量', 'Open stalls'), color: colors.open, dashed: false, key: 'openStalls' },
+                { label: T('开放率', 'Open rate'), color: colors.rate, dashed: true, key: 'stallOpenPct' }
             ].filter((it) => !state.trendHidden.has(it.key));
             let lx = pad;
             const ly = 98;
@@ -1167,14 +1250,19 @@
             downloadBlob(blob, `supercharger-trend-${state.report.period}.png`);
         }).catch((err) => {
             console.error(err);
-            alert('PNG 导出失败，请稍后重试');
+            alert(T('PNG 导出失败，请稍后重试', 'PNG export failed. Please try again later.'));
         });
     }
 
     function exportTrendCsv() {
-        const rows = [['月份', '超充桩总数', '开放桩数量', '开放率(%)']];
+        const rows = [[
+            T('月份', 'Month'),
+            T('超充桩总数', 'Supercharger stalls'),
+            T('开放桩数量', 'Open stalls'),
+            T('开放率(%)', 'Open rate (%)')
+        ]];
         state.months.forEach((m) => {
-            rows.push([m.label, m.totalStalls, m.openStalls, m.openRatePct]);
+            rows.push([monthText(m), m.totalStalls, m.openStalls, m.openRatePct]);
         });
         downloadCsv(rows, `supercharger-global-trend-${state.report.period}.csv`);
     }
@@ -1183,7 +1271,7 @@
         const svgEl = $('#rankChart');
         const { rows, total, metric } = getRankRows();
         if (!rows.length) {
-            alert('当前筛选条件下没有数据');
+            alert(T('当前筛选条件下没有数据', 'No data for the current filters'));
             return;
         }
         const width = Number(svgEl.getAttribute('width'));
@@ -1198,16 +1286,18 @@
         const bg = isLight() ? '#ffffff' : '#141420';
         const titleColor = isLight() ? '#141420' : '#ffffff';
         const colors = state.colors;
-        const marketLabel = state.market === 'all' ? '全部市场' : (state.marketLabels[state.market] || state.market);
-        const subtitle = `${metric.label} · 数据截至 ${state.report.label} · ${marketLabel}` +
-            `${state.search ? ` · 搜索“${state.search}”` : ''} · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`;
+        const marketLabel = state.market === 'all' ? T('全部市场', 'All markets') : marketText(state.market);
+        const subtitle = T(
+            `${metric.label} · 数据截至 ${reportLabelText()} · ${marketLabel}${state.search ? ` · 搜索“${state.search}”` : ''} · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`,
+            `${metric.label} · data as of ${reportLabelText()} · ${marketLabel}${state.search ? ` · search "${state.search}"` : ''} · ${total} in total${rows.length < total ? `, showing top ${rows.length}` : ''}`
+        );
 
         svgToPng(svgEl, canvas, (img) => {
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = titleColor;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText('国家/地区指标排名', pad, 44);
+            ctx.fillText(T('国家/地区指标排名', 'Country/region ranking'), pad, 44);
             ctx.fillStyle = colors.axis;
             ctx.font = `13px ${FONT}`;
             ctx.fillText(subtitle, pad, 70);
@@ -1216,15 +1306,28 @@
             downloadBlob(blob, `supercharger-rank-${state.report.period}-${state.metric}.png`);
         }).catch((err) => {
             console.error(err);
-            alert('PNG 导出失败，请稍后重试');
+            alert(T('PNG 导出失败，请稍后重试', 'PNG export failed. Please try again later.'));
         });
     }
 
     function exportRankCsv() {
         const { rows } = getRankRows();
-        const header = ['排名', '国家/地区', '市场', '超充桩总数', '开放桩数量', '桩开放率(%)', '开放桩占公共直流桩比例(%)', '公共直流桩数量', '公共直流桩单位', '公共直流桩更新日期', '数据质量'];
+        const header = [
+            T('排名', 'Rank'),
+            T('国家/地区', 'Country/Region'),
+            T('市场', 'Market'),
+            T('超充桩总数', 'Supercharger stalls'),
+            T('开放桩数量', 'Open stalls'),
+            T('桩开放率(%)', 'Stall open rate (%)'),
+            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)'),
+            T('公共直流桩数量', 'Public DC chargers'),
+            T('公共直流桩单位', 'Public DC charger unit'),
+            T('公共直流桩更新日期', 'Public DC data date'),
+            T('数据质量', 'Data quality')
+        ];
         const csvRows = [header];
         rows.forEach((r, i) => {
+            const quality = qualityLabel(r.publicDcQuality);
             csvRows.push([
                 i + 1,
                 r.name,
@@ -1234,9 +1337,9 @@
                 r.stallOpenPct,
                 r.publicDcSharePct,
                 r.publicDcCount,
-                r.publicDcUnitLabel,
+                T(r.publicDcUnitLabel, r.publicDcUnitLabelEn || r.publicDcUnitLabel),
                 r.publicDcAsOf,
-                state.qualityLabels[r.publicDcQuality] || r.publicDcQuality || ''
+                quality === '—' ? '' : quality
             ]);
         });
         downloadCsv(csvRows, `supercharger-rank-${state.report.period}-${state.metric}.csv`);
@@ -1258,7 +1361,7 @@
             img.onload = () => resolve({ img, width, height, url });
             img.onerror = () => {
                 URL.revokeObjectURL(url);
-                reject(new Error('SVG 转图片失败'));
+                reject(new Error(T('SVG 转图片失败', 'Failed to convert SVG to an image')));
             };
             img.src = url;
         });
@@ -1266,7 +1369,7 @@
 
     function exportCountryPng() {
         if (!state.countrySelected.length) {
-            alert('请先选择国家/地区');
+            alert(T('请先选择国家/地区', 'Please select a country/region first'));
             return;
         }
         const keys = Object.keys(COUNTRY_METRICS);
@@ -1294,19 +1397,19 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = titleColor;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText('国家/地区历史', pad, 46);
+            ctx.fillText(T('国家/地区历史', 'Country/region history'), pad, 46);
             const names = state.countrySelected
-                .map((iso) => (state.countryHistory.countries[iso] || {}).name || iso)
-                .join('、');
+                .map((iso) => I18N.name(state.countryHistory.countries[iso]) || iso)
+                .join(T('、', ', '));
             ctx.fillStyle = colors.axis;
             ctx.font = `13px ${FONT}`;
-            ctx.fillText(`数据截至 ${state.report.label} · ${names}`, pad, 72);
+            ctx.fillText(T(`数据截至 ${reportLabelText()} · ${names}`, `Data as of ${reportLabelText()} · ${names}`), pad, 72);
 
             let lx = pad;
             const ly = 100;
             state.countrySelected.forEach((iso) => {
                 const c = state.countryHistory.countries[iso] || { name: iso };
-                const label = c.name || iso;
+                const label = I18N.name(c) || iso;
                 const hidden = state.countryHidden.has(iso);
                 ctx.globalAlpha = hidden ? 0.4 : 1;
                 ctx.fillStyle = countryColor(iso);
@@ -1334,29 +1437,36 @@
             imgs.forEach((it) => URL.revokeObjectURL(it.url));
             canvas.toBlob((blob) => {
                 if (blob) downloadBlob(blob, `supercharger-country-history-${state.report.period}.png`);
-                else alert('PNG 导出失败，请稍后重试');
+                else alert(T('PNG 导出失败，请稍后重试', 'PNG export failed. Please try again later.'));
             }, 'image/png');
         }).catch((err) => {
             console.error(err);
-            alert('PNG 导出失败，请稍后重试');
+            alert(T('PNG 导出失败，请稍后重试', 'PNG export failed. Please try again later.'));
         });
     }
 
     function exportCountryCsv() {
         if (!state.countrySelected.length) {
-            alert('请先选择国家/地区');
+            alert(T('请先选择国家/地区', 'Please select a country/region first'));
             return;
         }
         const countries = state.countryHistory.countries;
         const cell = (v) => (v === null || v === undefined ? '' : v);
-        const rows = [['月份', '国家/地区', '超充桩总数', '开放桩数量', '桩开放率(%)', '开放桩占公共直流桩比例(%)']];
+        const rows = [[
+            T('月份', 'Month'),
+            T('国家/地区', 'Country/Region'),
+            T('超充桩总数', 'Supercharger stalls'),
+            T('开放桩数量', 'Open stalls'),
+            T('桩开放率(%)', 'Stall open rate (%)'),
+            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)')
+        ]];
         state.countryMonths.forEach((m) => {
             state.countrySelected.forEach((iso) => {
                 const c = countries[iso] || { name: iso };
                 const h = (c.history && c.history[m]) || {};
                 rows.push([
-                    m,
-                    c.name || iso,
+                    T(m, enMonthLabel(m) || m),
+                    I18N.name(c) || iso,
                     cell(toNum(h.totalStalls)),
                     cell(toNum(h.openStalls)),
                     cell(toNum(h.stallOpenPct)),
@@ -1370,19 +1480,19 @@
     async function init() {
         try {
             const [history, data, meta, countryHistory] = await Promise.all([
-                fetch('data/global-history.json', { cache: 'no-store' }).then((r) => {
+                fetch(I18N.dataBase + 'global-history.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) throw new Error(`global-history.json ${r.status}`);
                     return r.json();
                 }),
-                fetch('data/countries_regions.json', { cache: 'no-store' }).then((r) => {
+                fetch(I18N.dataBase + 'countries_regions.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) throw new Error(`countries_regions.json ${r.status}`);
                     return r.json();
                 }),
-                fetch('data/country-meta.json', { cache: 'no-store' }).then((r) => {
+                fetch(I18N.dataBase + 'country-meta.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) throw new Error(`country-meta.json ${r.status}`);
                     return r.json();
                 }),
-                fetch('data/country-history.json', { cache: 'no-store' }).then((r) => {
+                fetch(I18N.dataBase + 'country-history.json', { cache: 'no-store' }).then((r) => {
                     if (!r.ok) return null;
                     return r.json();
                 }).catch(() => null)
@@ -1406,7 +1516,7 @@
             console.error(err);
             $('#trendLoading').hidden = true;
             const error = $('#trendError');
-            error.textContent = '图表数据加载失败，请稍后重试';
+            error.textContent = T('图表数据加载失败，请稍后重试', 'Failed to load chart data. Please try again later.');
             error.hidden = false;
             $('#trendChart').style.display = 'none';
         }
