@@ -37,8 +37,8 @@
 
     const METRICS = {
         totalStalls: {
-            label: T('超充桩总数', 'Supercharger stalls'),
-            desc: T('超充桩总数量', 'Total number of supercharger stalls'),
+            label: T('超充桩总数', 'Total stalls'),
+            desc: T('超充桩总数量', 'Total number of Supercharger stalls'),
             type: 'count',
             get: (r) => r.totalStalls
         },
@@ -55,7 +55,7 @@
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
-            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
+            label: T('开放桩占公共直流桩比例', 'Share of public DC'),
             desc: T('开放桩 ÷ 当地公共直流桩数量（含全部品牌）', 'Open stalls ÷ local public DC chargers (all brands)'),
             type: 'pct',
             get: (r) => r.publicDcSharePct
@@ -433,10 +433,10 @@
         tooltip.innerHTML =
             '<div class="tt-head"><strong>' + esc(row.name) + '</strong><em>' + esc(marketLabel(row.market)) + '</em></div>' +
             '<div class="tt-grid">' +
-                ttItem('totalStalls', T('超充桩总数', 'Supercharger stalls')) +
+                ttItem('totalStalls', T('超充桩总数', 'Total stalls')) +
                 ttItem('openStalls', T('开放桩数量', 'Open stalls')) +
                 ttItem('stallOpenPct', T('桩开放率', 'Stall open rate')) +
-                ttItem('publicDcSharePct', T('占公共直流桩', 'Of public DC')) +
+                ttItem('publicDcSharePct', T('占公共直流桩', 'Share of public DC')) +
             '</div>' +
             '<div class="tt-note">' + dcLine + '<br>' + esc(T('更新 ', 'Updated ')) + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>';
 
@@ -510,10 +510,10 @@
                 '<button type="button" class="detail-close" data-close-detail aria-label="' + esc(T('关闭详情', 'Close details')) + '">×</button>' +
             '</div>' +
             '<div class="detail-grid">' +
-                detailItem('totalStalls', T('超充桩总数', 'Supercharger stalls')) +
+                detailItem('totalStalls', T('超充桩总数', 'Total stalls')) +
                 detailItem('openStalls', T('开放桩数量', 'Open stalls')) +
                 detailItem('stallOpenPct', T('桩开放率', 'Stall open rate')) +
-                detailItem('publicDcSharePct', T('占公共直流桩', 'Of public DC')) +
+                detailItem('publicDcSharePct', T('占公共直流桩', 'Share of public DC')) +
             '</div>' +
             '<div class="detail-note">' + esc(T('公共直流桩：', 'Public DC chargers: ')) + dcText + '<br>' + esc(T('更新 ', 'Updated ')) + esc(row.publicDcAsOf || '—') + ' · ' + esc(qualityLabel(row.publicDcQuality)) + '</div>' +
             '<a class="detail-link" href="./?q=' + encodeURIComponent(row.iso2) + '">' + esc(T('在主页查看该国站点 →', 'View this country on the home page →')) + '</a>';
@@ -623,15 +623,15 @@
         const rows = state.rows.slice().sort((a, b) => a.name.localeCompare(b.name, I18N.lang === 'en' ? 'en' : 'zh'));
         const headers = [
             'ISO2',
-            T('国家/地区', 'Country/Region'),
+            T('国家/地区', 'Country/region'),
             T('市场', 'Market'),
-            T('超充桩总数', 'Supercharger stalls'),
+            T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
             T('公共直流桩数量', 'Public DC chargers'),
             T('公共直流桩单位', 'Public DC charger unit'),
-            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)'),
-            T('公共直流桩日期', 'Public DC data date'),
+            T('开放桩占公共直流桩比例(%)', 'Share of public DC (%)'),
+            T('公共直流桩日期', 'Public DC chargers updated'),
             T('公共直流桩数据质量', 'Public DC data quality')
         ];
 

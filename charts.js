@@ -37,8 +37,8 @@
 
     const METRICS = {
         totalStalls: {
-            label: T('超充桩总数', 'Supercharger stalls'),
-            desc: T('超充桩总数量', 'Total number of supercharger stalls'),
+            label: T('超充桩总数', 'Total stalls'),
+            desc: T('超充桩总数量', 'Total number of Supercharger stalls'),
             type: 'count',
             get: (r) => r.totalStalls
         },
@@ -50,12 +50,12 @@
         },
         stallOpenPct: {
             label: T('桩开放率', 'Stall open rate'),
-            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total supercharger stalls'),
+            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total Supercharger stalls'),
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
-            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
+            label: T('开放桩占公共直流桩比例', 'Share of public DC'),
             desc: T('开放桩 ÷ 当地公共直流桩数量（含全部品牌）', 'Open stalls ÷ local public DC chargers (all brands)'),
             type: 'pct',
             get: (r) => r.publicDcSharePct
@@ -66,7 +66,7 @@
 
     const COUNTRY_METRICS = {
         totalStalls: {
-            label: T('超充桩总数', 'Supercharger stalls'),
+            label: T('超充桩总数', 'Total stalls'),
             type: 'count',
             svg: '#countryTotalChart',
             stage: '#countryTotalStage',
@@ -87,7 +87,7 @@
             tip: '#countryRateTooltip'
         },
         publicDcSharePct: {
-            label: T('开放桩占公共直流桩比例', 'Open stalls / public DC chargers'),
+            label: T('开放桩占公共直流桩比例', 'Share of public DC'),
             type: 'pct',
             svg: '#countryShareChart',
             stage: '#countryShareStage',
@@ -224,7 +224,7 @@
         $('#periodLabel').textContent = reportLabelText();
         $('#dcUpdated').textContent = (data.publicDcMeta && data.publicDcMeta.updated) || '—';
         const marketSelect = $('#rankMarket');
-        marketSelect.innerHTML = '<option value="all">' + T('全部市场', 'All markets') + '</option>' + (data.markets || [])
+        marketSelect.innerHTML = '<option value="all">' + T('全部市场', 'All regions') + '</option>' + (data.markets || [])
             .map((m) => `<option value="${m.id}">${T(m.label, m.labelEn || MARKET_EN[m.id] || m.label)}</option>`)
             .join('');
     }
@@ -245,9 +245,9 @@
 
     function initTrendLegend() {
         const items = [
-            { key: 'totalStalls', label: T('超充桩总数', 'Supercharger stalls'), cls: 'total' },
+            { key: 'totalStalls', label: T('超充桩总数', 'Total stalls'), cls: 'total' },
             { key: 'openStalls', label: T('开放桩数量', 'Open stalls'), cls: 'open' },
-            { key: 'stallOpenPct', label: T('开放率', 'Open rate'), cls: 'rate' }
+            { key: 'stallOpenPct', label: T('开放率', 'Stall open rate'), cls: 'rate' }
         ];
         const legend = $('#trendLegend');
         legend.innerHTML = items.map((it) => (
@@ -455,12 +455,12 @@
             .attr('x', width - margin.right).attr('y', margin.top - 5)
             .attr('fill', colors.axis).attr('font-size', 10.5)
             .attr('text-anchor', 'end')
-            .text(T('开放率', 'Open rate'));
+            .text(T('开放率', 'Stall open rate'));
 
         const series = [
-            { key: 'totalStalls', label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, axis: 'left', dashed: false, get: (d) => d.totalStalls },
+            { key: 'totalStalls', label: T('超充桩总数', 'Total stalls'), color: colors.total, axis: 'left', dashed: false, get: (d) => d.totalStalls },
             { key: 'openStalls', label: T('开放桩数量', 'Open stalls'), color: colors.open, axis: 'left', dashed: false, get: (d) => d.openStalls },
-            { key: 'stallOpenPct', label: T('开放率', 'Open rate'), color: colors.rate, axis: 'right', dashed: true, get: (d) => d.openRatePct }
+            { key: 'stallOpenPct', label: T('开放率', 'Stall open rate'), color: colors.rate, axis: 'right', dashed: true, get: (d) => d.openRatePct }
         ];
 
         series.forEach((s) => {
@@ -544,9 +544,9 @@
         const idx = state.months.findIndex((m) => m.period === d.period);
         const prev = idx > 0 ? state.months[idx - 1] : null;
         const rows = [
-            { label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, value: fmtInt(d.totalStalls), delta: deltaText(d.totalStalls, prev && prev.totalStalls, 'count') },
+            { label: T('超充桩总数', 'Total stalls'), color: colors.total, value: fmtInt(d.totalStalls), delta: deltaText(d.totalStalls, prev && prev.totalStalls, 'count') },
             { label: T('开放桩数量', 'Open stalls'), color: colors.open, value: fmtInt(d.openStalls), delta: deltaText(d.openStalls, prev && prev.openStalls, 'count') },
-            { label: T('开放率', 'Open rate'), color: colors.rate, value: fmtPct(d.openRatePct), delta: deltaText(d.openRatePct, prev && prev.openRatePct, 'pct') }
+            { label: T('开放率', 'Stall open rate'), color: colors.rate, value: fmtPct(d.openRatePct), delta: deltaText(d.openRatePct, prev && prev.openRatePct, 'pct') }
         ];
         tip.innerHTML =
             `<div class="tt-title"><span>${monthText(d)}</span></div>` +
@@ -599,7 +599,7 @@
         const stage = $('#rankStage');
         const colors = state.colors;
         const { rows, total, metric } = getRankRows();
-        const marketLabel = state.market === 'all' ? T('全部市场', 'All markets') : marketText(state.market);
+        const marketLabel = state.market === 'all' ? T('全部市场', 'All regions') : marketText(state.market);
 
         $('#rankSub').textContent = `${metric.label} · ${marketLabel}` +
             `${state.search ? T(` · 搜索“${state.search}”`, ` · search "${state.search}"`) : ''}` +
@@ -738,7 +738,7 @@
             metricRows +
             `<div class="tt-sep"></div>` +
             `<div class="tt-row"><span class="tt-label">${T('公共直流桩数量', 'Public DC chargers')}</span><span class="tt-val">${denominator}</span></div>` +
-            `<div class="tt-row"><span class="tt-label">${T('数量更新', 'Count updated')}</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
+            `<div class="tt-row"><span class="tt-label">${T('数量更新', 'Public DC chargers updated')}</span><span class="tt-val">${r.publicDcAsOf || '—'}</span></div>` +
             `<div class="tt-row"><span class="tt-label">${T('数据质量', 'Data quality')}</span><span class="tt-val">${quality}</span></div>`;
         tip.hidden = false;
 
@@ -1213,16 +1213,16 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = titleColor;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText(T('全球超充桩与开放趋势', 'Global supercharger stalls and open rate trend'), pad, 46);
+            ctx.fillText(T('全球超充桩与开放趋势', 'Global Supercharger trend: total stalls, open stalls and stall open rate'), pad, 46);
             ctx.fillStyle = colors.axis;
             ctx.font = `13px ${FONT}`;
             ctx.fillText(T(`数据截至 ${reportLabelText()} · 超充桩总数 / 开放桩数量 / 开放率`,
-                `Data as of ${reportLabelText()} · supercharger stalls / open stalls / open rate`), pad, 72);
+                `Data as of ${reportLabelText()} · total stalls / open stalls / stall open rate`), pad, 72);
 
             const legendItems = [
-                { label: T('超充桩总数', 'Supercharger stalls'), color: colors.total, dashed: false, key: 'totalStalls' },
+                { label: T('超充桩总数', 'Total stalls'), color: colors.total, dashed: false, key: 'totalStalls' },
                 { label: T('开放桩数量', 'Open stalls'), color: colors.open, dashed: false, key: 'openStalls' },
-                { label: T('开放率', 'Open rate'), color: colors.rate, dashed: true, key: 'stallOpenPct' }
+                { label: T('开放率', 'Stall open rate'), color: colors.rate, dashed: true, key: 'stallOpenPct' }
             ].filter((it) => !state.trendHidden.has(it.key));
             let lx = pad;
             const ly = 98;
@@ -1257,9 +1257,9 @@
     function exportTrendCsv() {
         const rows = [[
             T('月份', 'Month'),
-            T('超充桩总数', 'Supercharger stalls'),
+            T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
-            T('开放率(%)', 'Open rate (%)')
+            T('开放率(%)', 'Stall open rate (%)')
         ]];
         state.months.forEach((m) => {
             rows.push([monthText(m), m.totalStalls, m.openStalls, m.openRatePct]);
@@ -1286,7 +1286,7 @@
         const bg = isLight() ? '#ffffff' : '#141420';
         const titleColor = isLight() ? '#141420' : '#ffffff';
         const colors = state.colors;
-        const marketLabel = state.market === 'all' ? T('全部市场', 'All markets') : marketText(state.market);
+        const marketLabel = state.market === 'all' ? T('全部市场', 'All regions') : marketText(state.market);
         const subtitle = T(
             `${metric.label} · 数据截至 ${reportLabelText()} · ${marketLabel}${state.search ? ` · 搜索“${state.search}”` : ''} · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`,
             `${metric.label} · data as of ${reportLabelText()} · ${marketLabel}${state.search ? ` · search "${state.search}"` : ''} · ${total} in total${rows.length < total ? `, showing top ${rows.length}` : ''}`
@@ -1314,15 +1314,15 @@
         const { rows } = getRankRows();
         const header = [
             T('排名', 'Rank'),
-            T('国家/地区', 'Country/Region'),
-            T('市场', 'Market'),
-            T('超充桩总数', 'Supercharger stalls'),
+            T('国家/地区', 'Country/region'),
+            T('市场', 'Region'),
+            T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
-            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)'),
+            T('开放桩占公共直流桩比例(%)', 'Share of public DC (%)'),
             T('公共直流桩数量', 'Public DC chargers'),
             T('公共直流桩单位', 'Public DC charger unit'),
-            T('公共直流桩更新日期', 'Public DC data date'),
+            T('公共直流桩更新日期', 'Public DC chargers updated'),
             T('数据质量', 'Data quality')
         ];
         const csvRows = [header];
@@ -1454,11 +1454,11 @@
         const cell = (v) => (v === null || v === undefined ? '' : v);
         const rows = [[
             T('月份', 'Month'),
-            T('国家/地区', 'Country/Region'),
-            T('超充桩总数', 'Supercharger stalls'),
+            T('国家/地区', 'Country/region'),
+            T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
-            T('开放桩占公共直流桩比例(%)', 'Open stalls / public DC chargers (%)')
+            T('开放桩占公共直流桩比例(%)', 'Share of public DC (%)')
         ]];
         state.countryMonths.forEach((m) => {
             state.countrySelected.forEach((iso) => {

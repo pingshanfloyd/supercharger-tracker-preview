@@ -30,13 +30,13 @@
         const rate = d.totalStalls > 0 ? (d.openStalls / d.totalStalls * 100) : 0;
         const tt = T('统计口径说明', 'How the numbers are counted');
         return `
-            <span><b>${d.totalCountries}</b> ${T('国/地区', 'countries')}</span>
+            <span><b>${d.totalCountries}</b> ${T('国/地区', 'countries/regions')}</span>
             <span class="sep">·</span>
             <span>${T('全部', 'All')} <b>${fmt(d.totalSites)}</b> ${T('站', 'sites')} / <b>${fmt(d.totalStalls)}</b> ${T('桩', 'stalls')}</span>
             <span class="sep">·</span>
             <span>${T('开放', 'Open')} <b>${fmt(d.openSites)}</b> ${T('站', 'sites')} / <b>${fmt(d.openStalls)}</b> ${T('桩', 'stalls')}</span>
             <span class="sep">·</span>
-            <span>${T('桩开放率', 'Open stall rate')} <b>${rate.toFixed(1)}%</b></span>
+            <span>${T('桩开放率', 'Stall open rate')} <b>${rate.toFixed(1)}%</b></span>
             <span class="sub-wrapper" tabindex="0" role="button" aria-label="${T('查看统计口径', 'How numbers are counted')}">
                 <span class="info-btn" aria-hidden="true">ⓘ</span>
                 <span class="sub-tooltip" role="tooltip">
@@ -44,8 +44,8 @@
                     <ul>
                         <li>${T('全部站点 = Status（Open / Expanding / Construction / Permit / Plan）的所有站点', 'All sites = every site whose Status is Open, Expanding, Construction, Permit or Plan')}</li>
                         <li>${T('开放站点 = 上述站点中 otherEVs=True 的站点', 'Open sites = those sites with otherEVs=True')}</li>
-                        <li>${T('站点开放率 = 开放站点 / 全部站点', 'Open site rate = open sites / all sites')}</li>
-                        <li>${T('桩开放率 = 开放充电桩 / 全部超充桩', 'Open stall rate = open stalls / all stalls')}</li>
+                        <li>${T('站点开放率 = 开放站点 / 全部站点', 'Site open rate = open sites / all sites')}</li>
+                        <li>${T('桩开放率 = 开放充电桩 / 全部超充桩', 'Stall open rate = open stalls / all stalls')}</li>
                     </ul>
                 </span>
             </span>`;

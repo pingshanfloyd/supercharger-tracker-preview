@@ -126,13 +126,13 @@
             html += '<div class="region-section" id="region-' + ridx + '"><div class="region-header"><span class="icon">' + region.icon + '</span><h2>' + esc(region.name) + '</h2><span class="count">' + region.countries.length + ' ' + T('个国家/地区', 'countries and regions') + '</span></div>';
             html += '<div class="region-countries"><span>' + T('包含：', 'Includes: ') + '</span>' + countryList + '</div>';
             html += '<div class="scroll-hint">' + T('← 左右滑动查看完整数据 →', '← Scroll sideways for the full table →') + '</div><div class="table-scroll"><table class="data-table" data-region="' + ridx + '"><thead><tr>';
-            html += '<th>' + T('国家/地区', 'Country/Region') + '</th>';
+            html += '<th>' + T('国家/地区', 'Country/region') + '</th>';
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'total\')' + (ss.col === 'total' ? ' sort-active' : '') + '">' + T('全部站点', 'All sites') + (ss.col === 'total' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
-            html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'totalStalls\')' + (ss.col === 'totalStalls' ? ' sort-active' : '') + '">' + T('全部充电桩', 'All stalls') + (ss.col === 'totalStalls' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
+            html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'totalStalls\')' + (ss.col === 'totalStalls' ? ' sort-active' : '') + '">' + T('全部充电桩', 'Total stalls') + (ss.col === 'totalStalls' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'open\')' + (ss.col === 'open' ? ' sort-active' : '') + '">' + T('开放站点', 'Open sites') + (ss.col === 'open' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'openStalls\')' + (ss.col === 'openStalls' ? ' sort-active' : '') + '">' + T('开放充电桩', 'Open stalls') + (ss.col === 'openStalls' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
-            html += '<th class="sortable pct-cell" title="' + T('开放充电桩 ÷ 全部超充桩', 'Open stalls ÷ all Supercharger stalls') + '" onclick="handleSort(' + ridx + ',\'stallRate\')' + (ss.col === 'stallRate' ? ' sort-active' : '') + '">' + T('开放桩占超充桩比例', 'Open stalls / all stalls') + (ss.col === 'stallRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
-            html += '<th class="sortable pct-cell dc-share" title="' + T('开放充电桩 ÷ 当地公共直流充电桩数量', 'Open stalls ÷ public DC chargers in this market') + '" onclick="handleSort(' + ridx + ',\'dcRate\')' + (ss.col === 'dcRate' ? ' sort-active' : '') + '">' + T('开放桩占公共直流桩比例', 'Open stalls / public DC') + (ss.col === 'dcRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
+            html += '<th class="sortable pct-cell" title="' + T('开放充电桩 ÷ 全部超充桩', 'Open stalls ÷ all Supercharger stalls') + '" onclick="handleSort(' + ridx + ',\'stallRate\')' + (ss.col === 'stallRate' ? ' sort-active' : '') + '">' + T('开放桩占超充桩比例', 'Stall open rate') + (ss.col === 'stallRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
+            html += '<th class="sortable pct-cell dc-share" title="' + T('开放充电桩 ÷ 当地公共直流充电桩数量', 'Open stalls ÷ public DC chargers in this market') + '" onclick="handleSort(' + ridx + ',\'dcRate\')' + (ss.col === 'dcRate' ? ' sort-active' : '') + '">' + T('开放桩占公共直流桩比例', 'Share of public DC') + (ss.col === 'dcRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '</tr></thead><tbody>';
             var countries = region.countries.slice();
             if (ss.col) {
@@ -174,7 +174,7 @@
                     var sum = function (o, i) { return GK.reduce(function (s, kv) { return s + ((o[kv[0]] && o[kv[0]][i]) || 0); }, 0); };
                     var tA = sum(A, 1), tO = sum(O, 1);
                     var srrT = c.totalStalls > 0 ? c.openStalls / c.totalStalls * 100 : 0;
-                    html += '<div class="dsec"><div class="dsec-hd">' + T('充电桩代际', 'Hardware generation') + '</div><table class="gen-table"><thead><tr><th>' + T('代际', 'Gen') + '</th><th>' + T('全部站点', 'All sites') + '</th><th>' + T('全部充电桩', 'All stalls') + '</th><th>' + T('开放站点', 'Open sites') + '</th><th>' + T('开放充电桩', 'Open stalls') + '</th><th class="gsep">' + T('全部桩占比', 'Share of all stalls') + '</th><th>' + T('开放桩占比', 'Share of open stalls') + '</th><th>' + T('站点开放率', 'Open site rate') + '</th><th>' + T('桩开放率', 'Open stall rate') + '</th></tr></thead><tbody>';
+                    html += '<div class="dsec"><div class="dsec-hd">' + T('充电桩代际', 'Hardware generation') + '</div><table class="gen-table"><thead><tr><th>' + T('代际', 'Gen') + '</th><th>' + T('全部站点', 'All sites') + '</th><th>' + T('全部充电桩', 'Total stalls') + '</th><th>' + T('开放站点', 'Open sites') + '</th><th>' + T('开放充电桩', 'Open stalls') + '</th><th class="gsep">' + T('全部桩占比', 'Share of all stalls') + '</th><th>' + T('开放桩占比', 'Share of open stalls') + '</th><th>' + T('站点开放率', 'Site open rate') + '</th><th>' + T('桩开放率', 'Stall open rate') + '</th></tr></thead><tbody>';
                     GK.forEach(function (kv) {
                         var k = kv[0], label = kv[1];
                         var a = A[k] || [0, 0], o = O[k] || [0, 0];
@@ -206,11 +206,11 @@
                     if (parts.length) html += '<div class="dsec"><div class="dsec-hd">' + T('充电桩接口类型', 'Connector types') + '</div><div class="plug-chips">' + parts.join('') + '</div><div class="plug-note">' + T('桩数按接口拆分，一桩支持多标准时在多个类型下重复计入', 'Stalls are split by connector: one stall supporting several standards is counted under each of them.') + '</div></div>';
                 }
                 if (dcInfo) {
-                    var qmap = { official: T('官方数据', 'Official'), industry: T('行业/第三方', 'Industry / third-party'), estimate: T('估算', 'Estimate') };
+                    var qmap = { official: T('官方数据', 'Official statistics'), industry: T('行业/第三方', 'Industry / third-party statistics'), estimate: T('估算', 'Estimate') };
                     var qlabel = qmap[dcInfo.quality] || T('数据', 'Data');
                     html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this market') + '</div>';
                     html += '<div class="plug-chips"><span class="plug-chip"><span class="pc-name">' + T('公共直流桩', 'Public DC') + '</span><b>' + fmt(dcInfo.dc) + '</b><span class="pc-open">' + T('单位：', 'Unit: ') + (dcInfo.unit || '') + '</span></span></div>';
-                    html += '<div class="dc-meta">' + T('数据来源：', 'Source: ') + '<a href="' + dcInfo.url + '" target="_blank" rel="noopener">' + dcInfo.source + '</a> <span class="dc-badge ' + (dcInfo.quality || '') + '">' + qlabel + '</span> ｜ ' + T('数据截至：', 'As of: ') + dcInfo.asOf + '</div>';
+                    html += '<div class="dc-meta">' + T('数据来源：', 'Source: ') + '<a href="' + dcInfo.url + '" target="_blank" rel="noopener">' + dcInfo.source + '</a> <span class="dc-badge ' + (dcInfo.quality || '') + '">' + qlabel + '</span> ｜ ' + T('数据截至：', 'Data as of ') + dcInfo.asOf + '</div>';
                     html += '<div class="dc-note">“' + (dcInfo.note || '') + '”</div></div>';
                 } else {
                     html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this market') + '</div><div class="dc-meta">' + T('暂无数据', 'No data') + '</div></div>';
@@ -321,7 +321,7 @@
         var m = D.reportDate || '';
         if (m) document.title = 'Supercharger Openness Tracker - ' + m;
         var desc = 'Supercharger Openness Tracker: as of ' + m + ', ' + D.totalCountries + ' countries/regions, ' +
-            D.totalSites + ' Supercharger stations, ' + D.openSites + ' open to other-brand EVs (open rate ' +
+            D.totalSites + ' sites, ' + D.openSites + ' open to other-brand EVs (stall open rate ' +
             D.openRate + '%).';
         var el = document.querySelector('meta[name="description"]');
         if (el) el.setAttribute('content', desc);

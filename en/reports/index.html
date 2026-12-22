@@ -19,16 +19,17 @@
 body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0a0a0f; color:#c8c8d8; line-height:1.7; -webkit-text-size-adjust:100%; }
 .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 72px; }
 .page-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid #1e1e30; }
-h1 { font-size:28px; color:#fff; font-weight:700; }
+h1 { font-size:28px; color:#fff; font-weight:700; margin:0; letter-spacing:-0.3px; }
 .sub { font-size:14px; color:#8a8aa8; } .sub b { color:#c8c8d8; font-weight:600; }
 .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
-.card { display:block; background:#141420; border:1px solid #1e1e30; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; transition:border-color .18s, transform .18s; }
+.card { display:block; background:#141420; border:1px solid #1e1e30; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; transition:border-color .18s, transform .18s, box-shadow .18s; }
 .card[id] { scroll-margin-top:120px; }
-.card.linkable:hover { border-color:#2f2f4a; transform:translateY(-2px); }
+.card.linkable:hover { border-color:#2f2f4a; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.35); }
 .chart { padding:18px 20px 16px; background:linear-gradient(180deg,#171728 0%,#141420 100%); }
-.ctitle { font-size:10.5px; color:#6a6a8a; letter-spacing:.5px; margin-bottom:12px; display:flex; justify-content:space-between; }
+.ctitle { font-size:10.5px; color:#6a6a8a; letter-spacing:.5px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
 .ctitle em { font-style:normal; color:#5a5a7a; font-size:10px; }
 .brow { display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+.brow:last-child { margin-bottom:0; }
 .blab { width:44px; flex:none; font-size:11.5px; color:#9a9ab8; }
 .btrack { flex:1; height:8px; background:#26263c; border-radius:4px; position:relative; }
 .c-eu { background:#00d2d3; } .c-am { background:#54a0ff; } .c-ap { background:#ff9f43; } .c-me { background:#8a8aa8; }
@@ -38,15 +39,18 @@ h1 { font-size:28px; color:#fff; font-weight:700; }
 .body { padding:15px 18px 17px; border-top:1px solid #1e1e30; }
 .head { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
 .head h2 { font-size:15px; color:#fff; font-weight:600; }
+.tag { font-size:11px; color:#8a8aa8; background:#1e1e30; padding:2px 8px; border-radius:20px; }
 .nums { display:flex; align-items:baseline; gap:4px; margin-bottom:12px; flex-wrap:wrap; }
-.big { font-size:25px; font-weight:700; color:#fff; }
+.big { font-size:25px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.5px; }
 .unit { font-size:13px; color:#8a8aa8; margin-right:4px; }
 .sep-dot { color:#3a3a55; margin:0 3px; }
-.cnt { font-size:12.5px; color:#8a8aa8; }
+.cnt { font-size:12.5px; color:#8a8aa8; font-variant-numeric:tabular-nums; }
 .foot { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; }
+.delta { font-variant-numeric:tabular-nums; }
 .delta.up { color:#00d2d3; } .delta.flat { color:#8a8aa8; } .delta.down { color:#ff9f43; }
 .go { color:#54a0ff; }
 footer { margin-top:44px; padding-top:22px; border-top:1px solid #1e1e30; font-size:12px; color:#8a8aa8; }
+footer a { color:#8a8aa8; }
 @media (max-width:760px) {
   .grid { grid-template-columns:1fr; }
   h1 { font-size:23px; }
@@ -101,7 +105,7 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
 <div class="grid">
   <a class="card linkable" id="month-202612" href="202612.html">
     <div class="chart">
-      <div class="ctitle"><span>Regional Stall Openness</span><em>Line = Global 73.5%</em></div>
+      <div class="ctitle"><span>Regional stall open rate</span><em>Line = Global 73.5%</em></div>
       <div class="brow">
         <span class="blab">Europe</span>
         <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-eu" style="width:92.5%"></i></span>
@@ -118,20 +122,20 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
         <span class="bval">41.9%</span>
       </div>
       <div class="brow">
-        <span class="blab">Mid</span>
+        <span class="blab" title="Middle East & Africa">MEA</span>
         <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-me" style="width:0.0%"></i></span>
         <span class="bval">0.0%</span>
       </div>
     </div>
     <div class="body">
       <div class="head"><h2>December 2026</h2></div>
-      <div class="nums"><span class="big">101,249</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.5%</span></div>
-      <div class="foot"><span class="delta up">+0.2pt vs prev month</span><span class="go">View report &rarr;</span></div>
+      <div class="nums"><span class="big">101,249</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries/regions</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.5%</span></div>
+      <div class="foot"><span class="delta up">+0.2pp vs prev month</span><span class="go">View report &rarr;</span></div>
     </div>
   </a>
   <a class="card linkable" id="month-202611" href="202611.html">
     <div class="chart">
-      <div class="ctitle"><span>Regional Stall Openness</span><em>Line = Global 73.3%</em></div>
+      <div class="ctitle"><span>Regional stall open rate</span><em>Line = Global 73.3%</em></div>
       <div class="brow">
         <span class="blab">Europe</span>
         <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-eu" style="width:92.4%"></i></span>
@@ -148,15 +152,15 @@ html[data-theme="light"] .delta.down { color:#a8560a; }
         <span class="bval">41.3%</span>
       </div>
       <div class="brow">
-        <span class="blab">Mid</span>
+        <span class="blab" title="Middle East & Africa">MEA</span>
         <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-me" style="width:0.0%"></i></span>
         <span class="bval">0.0%</span>
       </div>
     </div>
     <div class="body">
       <div class="head"><h2>November 2026</h2></div>
-      <div class="nums"><span class="big">100,700</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.3%</span></div>
-      <div class="foot"><span class="delta flat">+0.0pt vs prev month</span><span class="go">View report &rarr;</span></div>
+      <div class="nums"><span class="big">100,700</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries/regions</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.3%</span></div>
+      <div class="foot"><span class="delta flat">+0.0pp vs prev month</span><span class="go">View report &rarr;</span></div>
     </div>
   </a>
 

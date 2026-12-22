@@ -51,8 +51,8 @@
         <section class="chart-card" id="trendCard">
             <div class="chart-head">
                 <div>
-                    <h2>Global Supercharger stalls and openness trend</h2>
-                    <p class="chart-sub">Total stalls, open stalls and open rate</p>
+                    <h2>Global Supercharger trend: total stalls, open stalls and stall open rate</h2>
+                    <p class="chart-sub">Total stalls, open stalls and stall open rate</p>
                 </div>
                 <div class="chart-actions">
                     <button type="button" class="chart-btn" id="trendPng">Export PNG</button>
@@ -61,7 +61,7 @@
             </div>
             <div class="chart-legend" id="trendLegend" role="group" aria-label="Legend"></div>
             <div class="chart-stage" id="trendStage">
-                <svg id="trendChart" role="img" aria-label="Monthly trend of total Supercharger stalls, open stalls and open rate"></svg>
+                <svg id="trendChart" role="img" aria-label="Monthly trend of total stalls, open stalls and stall open rate"></svg>
                 <div class="chart-tooltip" id="trendTooltip" hidden></div>
                 <div class="chart-loading" id="trendLoading">Loading chart data…</div>
                 <div class="chart-error" id="trendError" hidden></div>
@@ -109,14 +109,14 @@
                     </div>
                 </div>
                 <div class="country-mini" data-metric="stallOpenPct">
-                    <div class="mini-head"><h3>Open rate</h3><span>%</span></div>
+                    <div class="mini-head"><h3>Stall open rate</h3><span>%</span></div>
                     <div class="mini-stage" id="countryRateStage">
                         <svg id="countryRateChart" role="img" aria-label="Historical stall open rate for selected countries"></svg>
                         <div class="chart-tooltip" id="countryRateTooltip" hidden></div>
                     </div>
                 </div>
                 <div class="country-mini" data-metric="publicDcSharePct">
-                    <div class="mini-head"><h3>Open stalls as share of public DC</h3><span>%</span></div>
+                    <div class="mini-head"><h3>Share of public DC</h3><span>%</span></div>
                     <div class="mini-stage" id="countryShareStage">
                         <svg id="countryShareChart" role="img" aria-label="Historical share of open stalls in public DC chargers for selected countries"></svg>
                         <div class="chart-tooltip" id="countryShareTooltip" hidden></div>
@@ -130,7 +130,7 @@
             <div class="chart-head">
                 <div>
                     <h2>Country/region rankings</h2>
-                    <p class="chart-sub" id="rankSub">Sorted by open rate, highest first</p>
+                    <p class="chart-sub" id="rankSub">Sorted by stall open rate, highest first</p>
                 </div>
                 <div class="chart-actions">
                     <button type="button" class="chart-btn" id="rankPng">Export PNG</button>
@@ -142,12 +142,12 @@
                 <div class="metric-tabs" id="rankMetrics" role="tablist" aria-label="Ranking metric">
                     <button type="button" class="metric-tab" data-metric="totalStalls" role="tab" aria-selected="false">Total stalls</button>
                     <button type="button" class="metric-tab" data-metric="openStalls" role="tab" aria-selected="false">Open stalls</button>
-                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">Open rate</button>
+                    <button type="button" class="metric-tab" data-metric="stallOpenPct" role="tab" aria-selected="true">Stall open rate</button>
                     <button type="button" class="metric-tab" data-metric="publicDcSharePct" role="tab" aria-selected="false">Share of public DC</button>
                 </div>
                 <div class="rank-filters">
                     <select id="rankMarket" class="chart-select" aria-label="Filter by market">
-                        <option value="all">All markets</option>
+                        <option value="all">All regions</option>
                     </select>
                     <input id="rankSearch" class="chart-input" type="search" placeholder="Search countries/regions…" aria-label="Search countries or regions" autocomplete="off">
                     <select id="rankTopN" class="chart-select" aria-label="Number of rows">
