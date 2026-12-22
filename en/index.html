@@ -1071,8 +1071,119 @@ body {
 .anchor-nav { flex-wrap: wrap; }
 .anchor-btn { white-space: nowrap; }
 @media (max-width: 560px) { [data-lang="en"] .site-header .brand { font-size: 13px; } }
+#app{min-height:100vh}
 </style>
-<link rel="stylesheet" href="../site-footer.css">
+<style>.site-footer {
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding: 24px 20px 36px;
+    border-top: 1px solid #1e1e30;
+    color: #8a8aa8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.site-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.site-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    text-decoration: none;
+}
+.site-footer-logo svg {
+    width: 18px;
+    height: 18px;
+    color: #ff7a59;
+    flex: none;
+}
+.site-footer .grad {
+    background: linear-gradient(135deg, #ff7a59 0%, #ffb86b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.site-footer-tagline {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6a6a8a;
+}
+.site-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+}
+.site-footer-nav a {
+    color: #8a8aa8;
+    font-size: 13px;
+    text-decoration: none;
+    padding: 2px 0;
+}
+.site-footer-nav a:hover {
+    color: #54a0ff;
+}
+.site-footer-nav a.active {
+    color: #fff;
+    font-weight: 600;
+}
+.site-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #1e1e30;
+    font-size: 12px;
+    color: #6a6a8a;
+}
+html[data-theme="light"] .site-footer {
+    border-color: #e4e7ec;
+    color: #5f6673;
+}
+html[data-theme="light"] .site-footer-logo,
+html[data-theme="light"] .site-footer .site-footer-logo {
+    color: #141420;
+}
+html[data-theme="light"] .site-footer-tagline {
+    color: #6b7280;
+}
+html[data-theme="light"] .site-footer-nav a {
+    color: #5f6673;
+}
+html[data-theme="light"] .site-footer-nav a:hover {
+    color: #2e6cdb;
+}
+html[data-theme="light"] .site-footer-nav a.active {
+    color: #141420;
+}
+html[data-theme="light"] .site-footer-bottom {
+    border-color: #e4e7ec;
+    color: #6b7280;
+}
+@media (max-width: 760px) {
+    .site-footer {
+        margin-top: 28px;
+        padding: 20px 16px 28px;
+    }
+    .site-footer-inner {
+        flex-direction: column;
+        gap: 14px;
+    }
+    .site-footer-nav {
+        gap: 4px 14px;
+    }
+}
+</style>
 </head>
 <body data-page="home" data-root="../">
 <div class="container" id="app"></div>
@@ -1084,10 +1195,5585 @@ body {
 <p>Direct links: <a href="reports/">monthly reports</a> · <a href="map.html">map</a> · <a href="charts.html">charts</a> · <a href="ai.html">AI</a> · <a href="about.html">about</a></p>
 </div>
 </noscript>
-<script src="../public-dc.js"></script>
-<script src="../site-i18n.js"></script>
-<script src="../site-header.js"></script>
-<script src="../index-render.js"></script>
-<script src="../site-footer.js"></script>
+<script defer src="../public-dc.js"></script>
+<script defer src="../site-i18n.js"></script>
+<script defer src="../site-header.js"></script>
+<script>window.__EN_INLINE_DATA = {
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-22T12:01:52+08:00",
+  "report": {
+    "period": "2026-12",
+    "label": "2026年12月",
+    "labelEn": "December 2026",
+    "type": "月度更新",
+    "typeEn": "Monthly update",
+    "dataSource": "supercharge.info",
+    "totals": {
+      "countries_regions": 58,
+      "sites": 11074,
+      "openSites": 7361,
+      "stalls": 101649,
+      "openStalls": 75061,
+      "openSitePct": 66.5,
+      "openStallPct": 73.84
+    }
+  },
+  "publicDcMeta": {
+    "updated": "2026-12-22",
+    "note": "本脚本不管理公共直流数据，publicDc 字段均为 null。详见 public-dc.json。",
+    "sourcePriority": [
+      "official",
+      "industry",
+      "estimate"
+    ]
+  },
+  "unitLegend": {
+    "port": "端口",
+    "charging_point": "充电点",
+    "connector": "连接器/连接位",
+    "gun": "枪",
+    "pile": "桩",
+    "station": "站",
+    "outlet": "口",
+    "device": "台",
+    "unit": "支"
+  },
+  "unitLegendEn": {
+    "port": "port",
+    "charging_point": "charging point",
+    "connector": "connector",
+    "gun": "gun",
+    "pile": "stall",
+    "station": "site",
+    "outlet": "outlet",
+    "device": "device",
+    "unit": "unit"
+  },
+  "markets": [
+    {
+      "id": "americas",
+      "label": "美洲",
+      "icon": "🌎",
+      "countries_regions": [
+        "CA",
+        "CL",
+        "CO",
+        "MX",
+        "US",
+        "UY"
+      ],
+      "labelEn": "Americas"
+    },
+    {
+      "id": "europe",
+      "label": "欧洲",
+      "icon": "🌍",
+      "countries_regions": [
+        "AT",
+        "BE",
+        "BG",
+        "CH",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "GR",
+        "HR",
+        "HU",
+        "IE",
+        "IL",
+        "IS",
+        "IT",
+        "KZ",
+        "LI",
+        "LT",
+        "LU",
+        "LV",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "SE",
+        "SI",
+        "SK",
+        "TR"
+      ],
+      "labelEn": "Europe"
+    },
+    {
+      "id": "asia_pacific",
+      "label": "亚太",
+      "icon": "🌏",
+      "countries_regions": [
+        "AU",
+        "CN",
+        "HK",
+        "IN",
+        "JP",
+        "KR",
+        "MO",
+        "MY",
+        "NZ",
+        "PH",
+        "SG",
+        "TH",
+        "TW"
+      ],
+      "labelEn": "Asia-Pacific"
+    },
+    {
+      "id": "middle_east_africa",
+      "label": "中东及非洲",
+      "icon": "🌍",
+      "countries_regions": [
+        "AE",
+        "JO",
+        "MA",
+        "QA",
+        "SA"
+      ],
+      "labelEn": "Middle East & Africa"
+    }
+  ],
+  "countries_regions": {
+    "US": {
+      "iso2": "US",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 4340,
+          "open": 3268
+        },
+        "stalls": {
+          "total": 49718,
+          "open": 38008
+        },
+        "plugTypes": {
+          "nacs": [
+            39458,
+            37993
+          ],
+          "tpc": [
+            10233,
+            0
+          ],
+          "ccs1": [
+            5253,
+            5221
+          ],
+          "other": [
+            24,
+            12
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 582,
+              "stalls": 5295
+            },
+            "v3": {
+              "sites": 1700,
+              "stalls": 20415
+            },
+            "v4": {
+              "sites": 1570,
+              "stalls": 22013
+            },
+            "urban": {
+              "sites": 148,
+              "stalls": 1895
+            },
+            "other": {
+              "sites": 9,
+              "stalls": 100
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1451,
+              "stalls": 17229
+            },
+            "v4": {
+              "sites": 1494,
+              "stalls": 20755
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 24
+            }
+          },
+          "zeroStall": {
+            "sites": 436,
+            "openSites": 359
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 75.3,
+        "openStallPct": 76.45,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "NO": {
+      "iso2": "NO",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 203,
+          "open": 200
+        },
+        "stalls": {
+          "total": 3087,
+          "open": 3031
+        },
+        "plugTypes": {
+          "ccs2": [
+            3087,
+            3031
+          ],
+          "type2": [
+            498,
+            442
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 39,
+              "stalls": 498
+            },
+            "v3": {
+              "sites": 68,
+              "stalls": 931
+            },
+            "v4": {
+              "sites": 119,
+              "stalls": 1638
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 20
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 36,
+              "stalls": 442
+            },
+            "v3": {
+              "sites": 68,
+              "stalls": 931
+            },
+            "v4": {
+              "sites": 119,
+              "stalls": 1638
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 20
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 98.52,
+        "openStallPct": 98.19,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CA": {
+      "iso2": "CA",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 378,
+          "open": 263
+        },
+        "stalls": {
+          "total": 3814,
+          "open": 2624
+        },
+        "plugTypes": {
+          "nacs": [
+            2780,
+            2608
+          ],
+          "tpc": [
+            922,
+            0
+          ],
+          "other": [
+            112,
+            16
+          ],
+          "ccs1": [
+            36,
+            36
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 57,
+              "stalls": 630
+            },
+            "v3": {
+              "sites": 171,
+              "stalls": 1620
+            },
+            "v4": {
+              "sites": 103,
+              "stalls": 1296
+            },
+            "urban": {
+              "sites": 8,
+              "stalls": 108
+            },
+            "other": {
+              "sites": 10,
+              "stalls": 160
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 152,
+              "stalls": 1436
+            },
+            "v4": {
+              "sites": 95,
+              "stalls": 1172
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 29,
+            "openSites": 15
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 69.58,
+        "openStallPct": 68.8,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CN": {
+      "iso2": "CN",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 2802,
+          "open": 1201
+        },
+        "stalls": {
+          "total": 13459,
+          "open": 5631
+        },
+        "plugTypes": {
+          "gbt": [
+            13459,
+            5631
+          ],
+          "ccs2": [
+            12,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 698,
+              "stalls": 4154
+            },
+            "v3": {
+              "sites": 1513,
+              "stalls": 7247
+            },
+            "v4": {
+              "sites": 607,
+              "stalls": 2058
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 588,
+              "stalls": 3532
+            },
+            "v3": {
+              "sites": 10,
+              "stalls": 41
+            },
+            "v4": {
+              "sites": 607,
+              "stalls": 2058
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 42.86,
+        "openStallPct": 41.84,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "DE": {
+      "iso2": "DE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 416,
+          "open": 415
+        },
+        "stalls": {
+          "total": 4787,
+          "open": 4775
+        },
+        "plugTypes": {
+          "ccs2": [
+            4787,
+            4775
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 132,
+              "stalls": 1825
+            },
+            "v4": {
+              "sites": 299,
+              "stalls": 2962
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 131,
+              "stalls": 1813
+            },
+            "v4": {
+              "sites": 299,
+              "stalls": 2962
+            }
+          },
+          "zeroStall": {
+            "sites": 10,
+            "openSites": 10
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 99.76,
+        "openStallPct": 99.75,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "ES": {
+      "iso2": "ES",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 143,
+          "open": 137
+        },
+        "stalls": {
+          "total": 1512,
+          "open": 1468
+        },
+        "plugTypes": {
+          "ccs2": [
+            1512,
+            1468
+          ],
+          "type2": [
+            75,
+            65
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 13,
+              "stalls": 75
+            },
+            "v3": {
+              "sites": 31,
+              "stalls": 296
+            },
+            "v4": {
+              "sites": 111,
+              "stalls": 1141
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 9,
+              "stalls": 65
+            },
+            "v3": {
+              "sites": 28,
+              "stalls": 270
+            },
+            "v4": {
+              "sites": 110,
+              "stalls": 1133
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 95.8,
+        "openStallPct": 97.09,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "GB": {
+      "iso2": "GB",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 334,
+          "open": 232
+        },
+        "stalls": {
+          "total": 3340,
+          "open": 2128
+        },
+        "plugTypes": {
+          "ccs2": [
+            3340,
+            2128
+          ],
+          "type2": [
+            442,
+            135
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 53,
+              "stalls": 442
+            },
+            "v3": {
+              "sites": 90,
+              "stalls": 1073
+            },
+            "v4": {
+              "sites": 183,
+              "stalls": 1801
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 24
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 15,
+              "stalls": 135
+            },
+            "v3": {
+              "sites": 34,
+              "stalls": 347
+            },
+            "v4": {
+              "sites": 172,
+              "stalls": 1630
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 18,
+            "openSites": 14
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 69.46,
+        "openStallPct": 63.71,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "AU": {
+      "iso2": "AU",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 196,
+          "open": 131
+        },
+        "stalls": {
+          "total": 1438,
+          "open": 986
+        },
+        "plugTypes": {
+          "ccs2": [
+            1438,
+            986
+          ],
+          "type2": [
+            174,
+            52
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 32,
+              "stalls": 174
+            },
+            "v3": {
+              "sites": 65,
+              "stalls": 415
+            },
+            "v4": {
+              "sites": 100,
+              "stalls": 849
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 11,
+              "stalls": 52
+            },
+            "v3": {
+              "sites": 41,
+              "stalls": 251
+            },
+            "v4": {
+              "sites": 79,
+              "stalls": 683
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 66.84,
+        "openStallPct": 68.57,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "PT": {
+      "iso2": "PT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 25,
+          "open": 25
+        },
+        "stalls": {
+          "total": 267,
+          "open": 267
+        },
+        "plugTypes": {
+          "ccs2": [
+            267,
+            267
+          ],
+          "type2": [
+            8,
+            8
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 259
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 259
+            }
+          },
+          "zeroStall": {
+            "sites": 10,
+            "openSites": 10
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "IS": {
+      "iso2": "IS",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 24,
+          "open": 24
+        },
+        "stalls": {
+          "total": 205,
+          "open": 205
+        },
+        "plugTypes": {
+          "ccs2": [
+            205,
+            205
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 6,
+              "stalls": 34
+            },
+            "v4": {
+              "sites": 20,
+              "stalls": 171
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 6,
+              "stalls": 34
+            },
+            "v4": {
+              "sites": 20,
+              "stalls": 171
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "TR": {
+      "iso2": "TR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 59,
+          "open": 59
+        },
+        "stalls": {
+          "total": 438,
+          "open": 438
+        },
+        "plugTypes": {
+          "ccs2": [
+            438,
+            438
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 10,
+              "stalls": 78
+            },
+            "v4": {
+              "sites": 37,
+              "stalls": 360
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 10,
+              "stalls": 78
+            },
+            "v4": {
+              "sites": 37,
+              "stalls": 360
+            }
+          },
+          "zeroStall": {
+            "sites": 15,
+            "openSites": 15
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "FR": {
+      "iso2": "FR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 332,
+          "open": 320
+        },
+        "stalls": {
+          "total": 4664,
+          "open": 4547
+        },
+        "plugTypes": {
+          "ccs2": [
+            4664,
+            4547
+          ],
+          "type2": [
+            348,
+            278
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 45,
+              "stalls": 348
+            },
+            "v3": {
+              "sites": 89,
+              "stalls": 1385
+            },
+            "v4": {
+              "sites": 223,
+              "stalls": 2931
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 36,
+              "stalls": 278
+            },
+            "v3": {
+              "sites": 85,
+              "stalls": 1338
+            },
+            "v4": {
+              "sites": 223,
+              "stalls": 2931
+            }
+          },
+          "zeroStall": {
+            "sites": 12,
+            "openSites": 12
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 96.39,
+        "openStallPct": 97.49,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "FI": {
+      "iso2": "FI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 61,
+          "open": 55
+        },
+        "stalls": {
+          "total": 490,
+          "open": 454
+        },
+        "plugTypes": {
+          "ccs2": [
+            490,
+            454
+          ],
+          "type2": [
+            28,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 6,
+              "stalls": 28
+            },
+            "v3": {
+              "sites": 23,
+              "stalls": 188
+            },
+            "v4": {
+              "sites": 35,
+              "stalls": 274
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 21,
+              "stalls": 180
+            },
+            "v4": {
+              "sites": 35,
+              "stalls": 274
+            }
+          },
+          "zeroStall": {
+            "sites": 4,
+            "openSites": 4
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 90.16,
+        "openStallPct": 92.65,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "LT": {
+      "iso2": "LT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 3
+        },
+        "stalls": {
+          "total": 36,
+          "open": 36
+        },
+        "plugTypes": {
+          "ccs2": [
+            36,
+            36
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 36
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 3,
+              "stalls": 36
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "HK": {
+      "iso2": "HK",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 94,
+          "open": 21
+        },
+        "stalls": {
+          "total": 479,
+          "open": 120
+        },
+        "plugTypes": {
+          "ccs2": [
+            479,
+            120
+          ],
+          "other": [
+            48,
+            20
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 26,
+              "stalls": 142
+            },
+            "v3": {
+              "sites": 50,
+              "stalls": 233
+            },
+            "v4": {
+              "sites": 18,
+              "stalls": 79
+            },
+            "other": {
+              "sites": 6,
+              "stalls": 25
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 20
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 31
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 65
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 4
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 22.34,
+        "openStallPct": 25.05,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "IT": {
+      "iso2": "IT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 149,
+          "open": 139
+        },
+        "stalls": {
+          "total": 1574,
+          "open": 1448
+        },
+        "plugTypes": {
+          "ccs2": [
+            1574,
+            1448
+          ],
+          "type2": [
+            178,
+            116
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 21,
+              "stalls": 186
+            },
+            "v3": {
+              "sites": 49,
+              "stalls": 462
+            },
+            "v4": {
+              "sites": 97,
+              "stalls": 926
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 15,
+              "stalls": 124
+            },
+            "v3": {
+              "sites": 44,
+              "stalls": 422
+            },
+            "v4": {
+              "sites": 96,
+              "stalls": 902
+            }
+          },
+          "zeroStall": {
+            "sites": 9,
+            "openSites": 9
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 93.29,
+        "openStallPct": 91.99,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "MX": {
+      "iso2": "MX",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 51,
+          "open": 29
+        },
+        "stalls": {
+          "total": 210,
+          "open": 104
+        },
+        "plugTypes": {
+          "tpc": [
+            118,
+            16
+          ],
+          "nacs": [
+            92,
+            88
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 13,
+              "stalls": 74
+            },
+            "v3": {
+              "sites": 20,
+              "stalls": 92
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "urban": {
+              "sites": 3,
+              "stalls": 24
+            },
+            "other": {
+              "sites": 4,
+              "stalls": 16
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 19,
+              "stalls": 88
+            },
+            "other": {
+              "sites": 4,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 10,
+            "openSites": 6
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 56.86,
+        "openStallPct": 49.52,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "SE": {
+      "iso2": "SE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 154,
+          "open": 154
+        },
+        "stalls": {
+          "total": 2107,
+          "open": 2107
+        },
+        "plugTypes": {
+          "ccs2": [
+            2107,
+            2107
+          ],
+          "type2": [
+            54,
+            54
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 54
+            },
+            "v3": {
+              "sites": 48,
+              "stalls": 686
+            },
+            "v4": {
+              "sites": 105,
+              "stalls": 1367
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 4,
+              "stalls": 54
+            },
+            "v3": {
+              "sites": 48,
+              "stalls": 686
+            },
+            "v4": {
+              "sites": 105,
+              "stalls": 1367
+            }
+          },
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 11
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "MY": {
+      "iso2": "MY",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 30,
+          "open": 4
+        },
+        "stalls": {
+          "total": 126,
+          "open": 22
+        },
+        "plugTypes": {
+          "ccs2": [
+            126,
+            22
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 9,
+              "stalls": 44
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 74
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 8
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 2,
+              "stalls": 14
+            },
+            "v4": {
+              "sites": 2,
+              "stalls": 8
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 13.33,
+        "openStallPct": 17.46,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "MA": {
+      "iso2": "MA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 15,
+          "open": 0
+        },
+        "stalls": {
+          "total": 24,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            24,
+            0
+          ],
+          "type2": [
+            24,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 6,
+              "stalls": 24
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 9,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "SK": {
+      "iso2": "SK",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 10,
+          "open": 10
+        },
+        "stalls": {
+          "total": 66,
+          "open": 66
+        },
+        "plugTypes": {
+          "ccs2": [
+            66,
+            66
+          ],
+          "type2": [
+            14,
+            14
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 3,
+              "stalls": 14
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 4,
+              "stalls": 44
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 3,
+              "stalls": 14
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 4,
+              "stalls": 44
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "AT": {
+      "iso2": "AT",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 69,
+          "open": 69
+        },
+        "stalls": {
+          "total": 707,
+          "open": 707
+        },
+        "plugTypes": {
+          "ccs2": [
+            707,
+            707
+          ],
+          "type2": [
+            41,
+            41
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 41
+            },
+            "v4": {
+              "sites": 63,
+              "stalls": 666
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 4,
+              "stalls": 41
+            },
+            "v4": {
+              "sites": 63,
+              "stalls": 666
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "NL": {
+      "iso2": "NL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 59,
+          "open": 59
+        },
+        "stalls": {
+          "total": 1000,
+          "open": 1000
+        },
+        "plugTypes": {
+          "ccs2": [
+            1000,
+            1000
+          ],
+          "type2": [
+            322,
+            322
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 21,
+              "stalls": 322
+            },
+            "v3": {
+              "sites": 24,
+              "stalls": 356
+            },
+            "v4": {
+              "sites": 24,
+              "stalls": 322
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 21,
+              "stalls": 322
+            },
+            "v3": {
+              "sites": 24,
+              "stalls": 356
+            },
+            "v4": {
+              "sites": 24,
+              "stalls": 322
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "GR": {
+      "iso2": "GR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 9,
+          "open": 5
+        },
+        "stalls": {
+          "total": 52,
+          "open": 36
+        },
+        "plugTypes": {
+          "ccs2": [
+            52,
+            36
+          ],
+          "type2": [
+            6,
+            6
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 24
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 22
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 22
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 55.56,
+        "openStallPct": 69.23,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "LV": {
+      "iso2": "LV",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 0
+        },
+        "stalls": {
+          "total": 16,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            16,
+            0
+          ],
+          "type2": [
+            4,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "PL": {
+      "iso2": "PL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 35,
+          "open": 26
+        },
+        "stalls": {
+          "total": 345,
+          "open": 291
+        },
+        "plugTypes": {
+          "ccs2": [
+            345,
+            291
+          ],
+          "type2": [
+            30,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 7,
+              "stalls": 30
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 40
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 275
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1,
+              "stalls": 16
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 275
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 74.29,
+        "openStallPct": 84.35,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "HU": {
+      "iso2": "HU",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 31,
+          "open": 31
+        },
+        "stalls": {
+          "total": 262,
+          "open": 262
+        },
+        "plugTypes": {
+          "ccs2": [
+            262,
+            262
+          ],
+          "type2": [
+            36,
+            36
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 5,
+              "stalls": 36
+            },
+            "v3": {
+              "sites": 6,
+              "stalls": 66
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 160
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 5,
+              "stalls": 36
+            },
+            "v3": {
+              "sites": 6,
+              "stalls": 66
+            },
+            "v4": {
+              "sites": 15,
+              "stalls": 160
+            }
+          },
+          "zeroStall": {
+            "sites": 7,
+            "openSites": 7
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CZ": {
+      "iso2": "CZ",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 19,
+          "open": 19
+        },
+        "stalls": {
+          "total": 220,
+          "open": 220
+        },
+        "plugTypes": {
+          "ccs2": [
+            220,
+            220
+          ],
+          "type2": [
+            6,
+            6
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 18,
+              "stalls": 214
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 18,
+              "stalls": 214
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "RO": {
+      "iso2": "RO",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 27,
+          "open": 27
+        },
+        "stalls": {
+          "total": 218,
+          "open": 218
+        },
+        "plugTypes": {
+          "ccs2": [
+            218,
+            218
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 8,
+              "stalls": 62
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 156
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 8,
+              "stalls": 62
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 156
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "JP": {
+      "iso2": "JP",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 168,
+          "open": 0
+        },
+        "stalls": {
+          "total": 814,
+          "open": 0
+        },
+        "plugTypes": {
+          "tpc": [
+            656,
+            0
+          ],
+          "nacs": [
+            158,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 23,
+              "stalls": 110
+            },
+            "v3": {
+              "sites": 99,
+              "stalls": 494
+            },
+            "v4": {
+              "sites": 36,
+              "stalls": 167
+            },
+            "urban": {
+              "sites": 8,
+              "stalls": 43
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CO": {
+      "iso2": "CO",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 8,
+          "open": 0
+        },
+        "stalls": {
+          "total": 12,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            12,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 6,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "IE": {
+      "iso2": "IE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 26,
+          "open": 23
+        },
+        "stalls": {
+          "total": 190,
+          "open": 168
+        },
+        "plugTypes": {
+          "ccs2": [
+            190,
+            168
+          ],
+          "type2": [
+            30,
+            8
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 30
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 22
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 138
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v3": {
+              "sites": 4,
+              "stalls": 22
+            },
+            "v4": {
+              "sites": 17,
+              "stalls": 138
+            }
+          },
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 88.46,
+        "openStallPct": 88.42,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "TH": {
+      "iso2": "TH",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 61,
+          "open": 0
+        },
+        "stalls": {
+          "total": 313,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            313,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 35,
+              "stalls": 205
+            },
+            "v4": {
+              "sites": 24,
+              "stalls": 108
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 2,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "SA": {
+      "iso2": "SA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 15,
+          "open": 0
+        },
+        "stalls": {
+          "total": 80,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            80,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 10,
+              "stalls": 80
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 5,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "DK": {
+      "iso2": "DK",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 53,
+          "open": 52
+        },
+        "stalls": {
+          "total": 880,
+          "open": 874
+        },
+        "plugTypes": {
+          "ccs2": [
+            880,
+            874
+          ],
+          "type2": [
+            64,
+            58
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 7,
+              "stalls": 64
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 340
+            },
+            "v4": {
+              "sites": 30,
+              "stalls": 476
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 6,
+              "stalls": 58
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 340
+            },
+            "v4": {
+              "sites": 30,
+              "stalls": 476
+            }
+          },
+          "zeroStall": {
+            "sites": 3,
+            "openSites": 3
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 98.11,
+        "openStallPct": 99.32,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "SI": {
+      "iso2": "SI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 12,
+          "open": 12
+        },
+        "stalls": {
+          "total": 114,
+          "open": 114
+        },
+        "plugTypes": {
+          "ccs2": [
+            114,
+            114
+          ],
+          "type2": [
+            12,
+            12
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 12
+            },
+            "v3": {
+              "sites": 3,
+              "stalls": 26
+            },
+            "v4": {
+              "sites": 7,
+              "stalls": 76
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 2,
+              "stalls": 12
+            },
+            "v3": {
+              "sites": 3,
+              "stalls": 26
+            },
+            "v4": {
+              "sites": 7,
+              "stalls": 76
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "JO": {
+      "iso2": "JO",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 0
+        },
+        "stalls": {
+          "total": 14,
+          "open": 0
+        },
+        "plugTypes": {
+          "type2": [
+            14,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 14
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "BE": {
+      "iso2": "BE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 30,
+          "open": 29
+        },
+        "stalls": {
+          "total": 458,
+          "open": 450
+        },
+        "plugTypes": {
+          "ccs2": [
+            458,
+            450
+          ],
+          "type2": [
+            94,
+            94
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 9,
+              "stalls": 94
+            },
+            "v3": {
+              "sites": 14,
+              "stalls": 143
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 221
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 9,
+              "stalls": 94
+            },
+            "v3": {
+              "sites": 13,
+              "stalls": 135
+            },
+            "v4": {
+              "sites": 16,
+              "stalls": 221
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 96.67,
+        "openStallPct": 98.25,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "MO": {
+      "iso2": "MO",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 7,
+          "open": 0
+        },
+        "stalls": {
+          "total": 27,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            27,
+            0
+          ],
+          "gbt": [
+            4,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 8
+            },
+            "v3": {
+              "sites": 5,
+              "stalls": 15
+            },
+            "other": {
+              "sites": 1,
+              "stalls": 4
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "RS": {
+      "iso2": "RS",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 0
+        },
+        "stalls": {
+          "total": 24,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            24,
+            0
+          ],
+          "type2": [
+            4,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "TW": {
+      "iso2": "TW",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 144,
+          "open": 19
+        },
+        "stalls": {
+          "total": 816,
+          "open": 125
+        },
+        "plugTypes": {
+          "ccs2": [
+            448,
+            77
+          ],
+          "tpc": [
+            366,
+            46
+          ],
+          "other": [
+            164,
+            6
+          ],
+          "nacs": [
+            9,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 28,
+              "stalls": 158
+            },
+            "v3": {
+              "sites": 86,
+              "stalls": 482
+            },
+            "v4": {
+              "sites": 21,
+              "stalls": 153
+            },
+            "other": {
+              "sites": 4,
+              "stalls": 23
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 16,
+              "stalls": 119
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 6
+            }
+          },
+          "zeroStall": {
+            "sites": 13,
+            "openSites": 2
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 13.19,
+        "openStallPct": 15.32,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CH": {
+      "iso2": "CH",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 47,
+          "open": 46
+        },
+        "stalls": {
+          "total": 556,
+          "open": 536
+        },
+        "plugTypes": {
+          "ccs2": [
+            556,
+            536
+          ],
+          "type2": [
+            206,
+            198
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 19,
+              "stalls": 206
+            },
+            "v3": {
+              "sites": 15,
+              "stalls": 203
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 147
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 18,
+              "stalls": 198
+            },
+            "v3": {
+              "sites": 14,
+              "stalls": 191
+            },
+            "v4": {
+              "sites": 14,
+              "stalls": 147
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 97.87,
+        "openStallPct": 96.4,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "NZ": {
+      "iso2": "NZ",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 36,
+          "open": 31
+        },
+        "stalls": {
+          "total": 196,
+          "open": 173
+        },
+        "plugTypes": {
+          "ccs2": [
+            196,
+            173
+          ],
+          "type2": [
+            50,
+            46
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 11,
+              "stalls": 50
+            },
+            "v3": {
+              "sites": 17,
+              "stalls": 100
+            },
+            "v4": {
+              "sites": 8,
+              "stalls": 46
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 10,
+              "stalls": 46
+            },
+            "v3": {
+              "sites": 15,
+              "stalls": 91
+            },
+            "v4": {
+              "sites": 6,
+              "stalls": 36
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 86.11,
+        "openStallPct": 88.27,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "HR": {
+      "iso2": "HR",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 27,
+          "open": 23
+        },
+        "stalls": {
+          "total": 200,
+          "open": 174
+        },
+        "plugTypes": {
+          "ccs2": [
+            200,
+            174
+          ],
+          "type2": [
+            32,
+            6
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 5,
+              "stalls": 32
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 168
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 22,
+              "stalls": 168
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 85.19,
+        "openStallPct": 87.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "KR": {
+      "iso2": "KR",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 216,
+          "open": 164
+        },
+        "stalls": {
+          "total": 1438,
+          "open": 1095
+        },
+        "plugTypes": {
+          "ccs1": [
+            1127,
+            1091
+          ],
+          "tpc": [
+            1079,
+            760
+          ],
+          "nacs": [
+            359,
+            335
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 24,
+              "stalls": 129
+            },
+            "v3": {
+              "sites": 145,
+              "stalls": 1001
+            },
+            "v4": {
+              "sites": 50,
+              "stalls": 296
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "open": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 116,
+              "stalls": 799
+            },
+            "v4": {
+              "sites": 48,
+              "stalls": 280
+            },
+            "other": {
+              "sites": 2,
+              "stalls": 12
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 75.93,
+        "openStallPct": 76.15,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "IN": {
+      "iso2": "IN",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 11,
+          "open": 7
+        },
+        "stalls": {
+          "total": 44,
+          "open": 28
+        },
+        "plugTypes": {
+          "ccs2": [
+            44,
+            28
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 11,
+              "stalls": 44
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 7,
+              "stalls": 28
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 63.64,
+        "openStallPct": 63.64,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "EE": {
+      "iso2": "EE",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 4,
+          "open": 4
+        },
+        "stalls": {
+          "total": 23,
+          "open": 23
+        },
+        "plugTypes": {
+          "ccs2": [
+            23,
+            23
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 23
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 3,
+              "stalls": 23
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "SG": {
+      "iso2": "SG",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 23,
+          "open": 23
+        },
+        "stalls": {
+          "total": 78,
+          "open": 78
+        },
+        "plugTypes": {
+          "ccs2": [
+            78,
+            78
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 9,
+              "stalls": 27
+            },
+            "v4": {
+              "sites": 13,
+              "stalls": 51
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 9,
+              "stalls": 27
+            },
+            "v4": {
+              "sites": 13,
+              "stalls": 51
+            }
+          },
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 1
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "CL": {
+      "iso2": "CL",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 14,
+          "open": 0
+        },
+        "stalls": {
+          "total": 12,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            12,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 3,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 11,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "AE": {
+      "iso2": "AE",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 44,
+          "open": 0
+        },
+        "stalls": {
+          "total": 327,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            327,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 4,
+              "stalls": 16
+            },
+            "v3": {
+              "sites": 21,
+              "stalls": 167
+            },
+            "v4": {
+              "sites": 10,
+              "stalls": 88
+            },
+            "other": {
+              "sites": 5,
+              "stalls": 56
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 4,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "IL": {
+      "iso2": "IL",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 26,
+          "open": 1
+        },
+        "stalls": {
+          "total": 230,
+          "open": 8
+        },
+        "plugTypes": {
+          "ccs2": [
+            230,
+            8
+          ],
+          "type2": [
+            4,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 23,
+              "stalls": 198
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 28
+            }
+          },
+          "open": {
+            "v3": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 3.85,
+        "openStallPct": 3.48,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "BG": {
+      "iso2": "BG",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 5,
+          "open": 0
+        },
+        "stalls": {
+          "total": 34,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            34,
+            0
+          ],
+          "type2": [
+            4,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 4
+            },
+            "v3": {
+              "sites": 1,
+              "stalls": 6
+            },
+            "v4": {
+              "sites": 3,
+              "stalls": 24
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "UY": {
+      "iso2": "UY",
+      "market": "americas",
+      "tesla": {
+        "sites": {
+          "total": 2,
+          "open": 0
+        },
+        "stalls": {
+          "total": 8,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            8,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 1,
+              "stalls": 8
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 1,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "QA": {
+      "iso2": "QA",
+      "market": "middle_east_africa",
+      "tesla": {
+        "sites": {
+          "total": 3,
+          "open": 0
+        },
+        "stalls": {
+          "total": 28,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            28,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v3": {
+              "sites": 2,
+              "stalls": 16
+            },
+            "v4": {
+              "sites": 1,
+              "stalls": 12
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "PH": {
+      "iso2": "PH",
+      "market": "asia_pacific",
+      "tesla": {
+        "sites": {
+          "total": 9,
+          "open": 0
+        },
+        "stalls": {
+          "total": 36,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            36,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 9,
+              "stalls": 36
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "LI": {
+      "iso2": "LI",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 1,
+          "open": 0
+        },
+        "stalls": {
+          "total": 10,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            10,
+            0
+          ],
+          "type2": [
+            10,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 1,
+              "stalls": 10
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "KZ": {
+      "iso2": "KZ",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 2,
+          "open": 0
+        },
+        "stalls": {
+          "total": 10,
+          "open": 0
+        },
+        "plugTypes": {
+          "ccs2": [
+            10,
+            0
+          ],
+          "type2": [
+            10,
+            0
+          ]
+        },
+        "generations": {
+          "all": {
+            "v2": {
+              "sites": 2,
+              "stalls": 10
+            }
+          },
+          "open": {},
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 0.0,
+        "openStallPct": 0.0,
+        "openStallToPublicDcPct": null
+      }
+    },
+    "LU": {
+      "iso2": "LU",
+      "market": "europe",
+      "tesla": {
+        "sites": {
+          "total": 1,
+          "open": 1
+        },
+        "stalls": {
+          "total": 16,
+          "open": 16
+        },
+        "plugTypes": {
+          "ccs2": [
+            16,
+            16
+          ]
+        },
+        "generations": {
+          "all": {
+            "v4": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "open": {
+            "v4": {
+              "sites": 1,
+              "stalls": 16
+            }
+          },
+          "zeroStall": {
+            "sites": 0,
+            "openSites": 0
+          }
+        }
+      },
+      "publicDc": null,
+      "ratios": {
+        "openSitePct": 100.0,
+        "openStallPct": 100.0,
+        "openStallToPublicDcPct": null
+      }
+    }
+  },
+  "changes": [
+    {
+      "type": "📋 方法论说明",
+      "flag": "📋",
+      "items": [
+        "总站点 = Status(Open/Expanding/Construction/Permit/Plan)的所有站点",
+        "开放站点 = 上述站点中 otherEVs=True 的站点",
+        "开放率 = 开放站点 / 总站点",
+        "可比口径（开放站点）: 上月7,131 → 本月7,361（净增+230站）"
+      ],
+      "itemsEn": [
+        "Total sites = all sites with Status (Open / Expanding / Construction / Permit / Plan)",
+        "Open sites = sites among the above where otherEVs = True",
+        "Open rate = Open sites ÷ Total sites",
+        "Comparable basis (open sites): prev 7,131 → 7,361 (net +230)"
+      ],
+      "typeEn": "📋 Methodology"
+    },
+    {
+      "type": "📈 开放站点增加",
+      "flag": "📈",
+      "items": [
+        "中国内地 +76站（开放1125→1201）",
+        "中国台湾 +1站（开放18→19）",
+        "克罗地亚 +1站（开放22→23）",
+        "冰岛 +1站（开放23→24）",
+        "加拿大 +7站（开放256→263）",
+        "印度 +1站（开放6→7）",
+        "土耳其 +5站（开放54→59）",
+        "奥地利 +2站（开放67→69）",
+        "意大利 +4站（开放135→139）",
+        "挪威 +1站（开放199→200）",
+        "斯洛文尼亚 +4站（开放8→12）",
+        "新加坡 +22站（开放1→23）",
+        "新西兰 +1站（开放30→31）",
+        "法国 +3站（开放317→320）",
+        "澳大利亚 +9站（开放122→131）",
+        "爱尔兰 +1站（开放22→23）",
+        "瑞典 +2站（开放152→154）",
+        "美国 +70站（开放3198→3268）",
+        "英国 +11站（开放221→232）",
+        "荷兰 +1站（开放58→59）",
+        "葡萄牙 +5站（开放20→25）",
+        "韩国 +5站（开放159→164）"
+      ],
+      "itemsEn": [
+        "Mainland China +76 sites (open 1125→1201)",
+        "Taiwan, China +1 site (open 18→19)",
+        "Croatia +1 site (open 22→23)",
+        "Iceland +1 site (open 23→24)",
+        "Canada +7 sites (open 256→263)",
+        "India +1 site (open 6→7)",
+        "Türkiye +5 sites (open 54→59)",
+        "Austria +2 sites (open 67→69)",
+        "Italy +4 sites (open 135→139)",
+        "Norway +1 site (open 199→200)",
+        "Slovenia +4 sites (open 8→12)",
+        "Singapore +22 sites (open 1→23)",
+        "New Zealand +1 site (open 30→31)",
+        "France +3 sites (open 317→320)",
+        "Australia +9 sites (open 122→131)",
+        "Ireland +1 site (open 22→23)",
+        "Sweden +2 sites (open 152→154)",
+        "United States +70 sites (open 3198→3268)",
+        "United Kingdom +11 sites (open 221→232)",
+        "Netherlands +1 site (open 58→59)",
+        "Portugal +5 sites (open 20→25)",
+        "South Korea +5 sites (open 159→164)"
+      ],
+      "typeEn": "📈 Open sites increased"
+    },
+    {
+      "type": "📉 开放站点减少",
+      "flag": "📉",
+      "items": [
+        "墨西哥 -1站（开放30→29）",
+        "德国 -1站（开放416→415）",
+        "西班牙 -1站（开放138→137）"
+      ],
+      "itemsEn": [
+        "Mexico −1 site (open 30→29)",
+        "Germany −1 site (open 416→415)",
+        "Spain −1 site (open 138→137)"
+      ],
+      "typeEn": "📉 Open sites decreased"
+    },
+    {
+      "type": "🎯 全部开放（100%）",
+      "flag": "🎯",
+      "items": [
+        "斯洛文尼亚 开放率100%（12/12）",
+        "新加坡 开放率100%（23/23）"
+      ],
+      "itemsEn": [
+        "Slovenia 100% open (12/12)",
+        "Singapore 100% open (23/23)"
+      ],
+      "typeEn": "🎯 Fully open (100%)"
+    },
+    {
+      "type": "🏗️ 总站点增加",
+      "flag": "🏗️",
+      "items": [
+        "中国内地 +74站",
+        "中国台湾 +3站",
+        "中国香港 +1站",
+        "冰岛 +1站",
+        "加拿大 +3站",
+        "印度 +1站",
+        "哥伦比亚 +3站",
+        "土耳其 +5站",
+        "奥地利 +2站",
+        "意大利 +3站",
+        "挪威 +1站",
+        "摩洛哥 +2站",
+        "斯洛文尼亚 +1站",
+        "新加坡 +1站",
+        "日本 +4站",
+        "沙特阿拉伯 +1站",
+        "法国 +3站",
+        "泰国 +3站",
+        "澳大利亚 +10站",
+        "爱尔兰 +1站",
+        "瑞典 +2站",
+        "美国 +50站",
+        "英国 +10站",
+        "荷兰 +1站",
+        "菲律宾 +2站",
+        "葡萄牙 +5站",
+        "韩国 +5站"
+      ],
+      "itemsEn": [
+        "Mainland China +74 sites",
+        "Taiwan, China +3 sites",
+        "Hong Kong, China +1 site",
+        "Iceland +1 site",
+        "Canada +3 sites",
+        "India +1 site",
+        "Colombia +3 sites",
+        "Türkiye +5 sites",
+        "Austria +2 sites",
+        "Italy +3 sites",
+        "Norway +1 site",
+        "Morocco +2 sites",
+        "Slovenia +1 site",
+        "Singapore +1 site",
+        "Japan +4 sites",
+        "Saudi Arabia +1 site",
+        "France +3 sites",
+        "Thailand +3 sites",
+        "Australia +10 sites",
+        "Ireland +1 site",
+        "Sweden +2 sites",
+        "United States +50 sites",
+        "United Kingdom +10 sites",
+        "Netherlands +1 site",
+        "Philippines +2 sites",
+        "Portugal +5 sites",
+        "South Korea +5 sites"
+      ],
+      "typeEn": "🏗️ Total sites increased"
+    },
+    {
+      "type": "📉 总站点减少",
+      "flag": "📉",
+      "items": [
+        "墨西哥 -1站",
+        "德国 -1站",
+        "西班牙 -1站"
+      ],
+      "itemsEn": [
+        "Mexico −1 site",
+        "Germany −1 site",
+        "Spain −1 site"
+      ],
+      "typeEn": "📉 Total sites decreased"
+    }
+  ],
+  "archive": [
+    {
+      "label": "2026年12月",
+      "stats": "58个国家/地区 · 11,074站 · 开放率66.5%",
+      "ym": "202612",
+      "labelEn": "December 2026",
+      "statsEn": "58 countries/regions · 11,074 sites · 66.5% open",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年11月",
+      "stats": "58个国家/地区 · 10,879站 · 开放率65.5%",
+      "ym": "202611",
+      "labelEn": "November 2026",
+      "statsEn": "58 countries/regions · 10,879 sites · 65.5% open",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年10月",
+      "stats": "56个国家/地区 · 10,873站 · 开放率65.5%",
+      "ym": "202610",
+      "labelEn": "October 2026",
+      "statsEn": "56 countries/regions · 10,873 sites · 65.5% open",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年9月",
+      "stats": "55个国家/地区 · 10,521站 · 开放率64.0%",
+      "ym": "202609",
+      "labelEn": "September 2026",
+      "statsEn": "55 countries/regions · 10,521 sites · 64.0% open",
+      "url": "https://tesla.gann.ing"
+    },
+    {
+      "label": "2026年8月",
+      "stats": "55个国家/地区 · 10,421站 · 开放率63.5%",
+      "ym": "202608",
+      "labelEn": "August 2026",
+      "statsEn": "55 countries/regions · 10,421 sites · 63.5% open",
+      "url": "https://tesla.gann.ing"
+    }
+  ]
+};</script>
+<script>window.__EN_INLINE_META = {
+  "generatedAt": "2026-12-17",
+  "source": "world-atlas 50m + i18n-iso-countries + site country names",
+  "countries": {
+    "100": {
+      "numeric": "100",
+      "iso2": "BG",
+      "name": "保加利亚",
+      "nameEn": "Bulgaria",
+      "worldName": "Bulgaria",
+      "inData": true
+    },
+    "104": {
+      "numeric": "104",
+      "iso2": "MM",
+      "name": "缅甸",
+      "nameEn": "Myanmar",
+      "worldName": "Myanmar",
+      "inData": false
+    },
+    "108": {
+      "numeric": "108",
+      "iso2": "BI",
+      "name": "布隆迪",
+      "nameEn": "Burundi",
+      "worldName": "Burundi",
+      "inData": false
+    },
+    "112": {
+      "numeric": "112",
+      "iso2": "BY",
+      "name": "白俄罗斯",
+      "nameEn": "Belarus",
+      "worldName": "Belarus",
+      "inData": false
+    },
+    "116": {
+      "numeric": "116",
+      "iso2": "KH",
+      "name": "柬埔寨",
+      "nameEn": "Cambodia",
+      "worldName": "Cambodia",
+      "inData": false
+    },
+    "120": {
+      "numeric": "120",
+      "iso2": "CM",
+      "name": "喀麦隆",
+      "nameEn": "Cameroon",
+      "worldName": "Cameroon",
+      "inData": false
+    },
+    "124": {
+      "numeric": "124",
+      "iso2": "CA",
+      "name": "加拿大",
+      "nameEn": "Canada",
+      "worldName": "Canada",
+      "inData": true
+    },
+    "132": {
+      "numeric": "132",
+      "iso2": "CV",
+      "name": "佛得角",
+      "nameEn": "Cape Verde",
+      "worldName": "Cabo Verde",
+      "inData": false
+    },
+    "136": {
+      "numeric": "136",
+      "iso2": "KY",
+      "name": "开曼群岛",
+      "nameEn": "Cayman Islands",
+      "worldName": "Cayman Is.",
+      "inData": false
+    },
+    "140": {
+      "numeric": "140",
+      "iso2": "CF",
+      "name": "中非",
+      "nameEn": "Central African Republic",
+      "worldName": "Central African Rep.",
+      "inData": false
+    },
+    "144": {
+      "numeric": "144",
+      "iso2": "LK",
+      "name": "斯里兰卡",
+      "nameEn": "Sri Lanka",
+      "worldName": "Sri Lanka",
+      "inData": false
+    },
+    "148": {
+      "numeric": "148",
+      "iso2": "TD",
+      "name": "乍得",
+      "nameEn": "Chad",
+      "worldName": "Chad",
+      "inData": false
+    },
+    "152": {
+      "numeric": "152",
+      "iso2": "CL",
+      "name": "智利",
+      "nameEn": "Chile",
+      "worldName": "Chile",
+      "inData": true
+    },
+    "156": {
+      "numeric": "156",
+      "iso2": "CN",
+      "name": "中国内地",
+      "nameEn": "People's Republic of China",
+      "worldName": "China",
+      "inData": true
+    },
+    "158": {
+      "numeric": "158",
+      "iso2": "TW",
+      "name": "中国台湾",
+      "nameEn": "Taiwan, Province of China",
+      "worldName": "Taiwan",
+      "inData": true
+    },
+    "170": {
+      "numeric": "170",
+      "iso2": "CO",
+      "name": "哥伦比亚",
+      "nameEn": "Colombia",
+      "worldName": "Colombia",
+      "inData": true
+    },
+    "174": {
+      "numeric": "174",
+      "iso2": "KM",
+      "name": "科摩罗",
+      "nameEn": "Comoros",
+      "worldName": "Comoros",
+      "inData": false
+    },
+    "178": {
+      "numeric": "178",
+      "iso2": "CG",
+      "name": "刚果（布）",
+      "nameEn": "Republic of the Congo",
+      "worldName": "Congo",
+      "inData": false
+    },
+    "180": {
+      "numeric": "180",
+      "iso2": "CD",
+      "name": "刚果（金）",
+      "nameEn": "Democratic Republic of the Congo",
+      "worldName": "Dem. Rep. Congo",
+      "inData": false
+    },
+    "184": {
+      "numeric": "184",
+      "iso2": "CK",
+      "name": "库克群岛",
+      "nameEn": "Cook Islands",
+      "worldName": "Cook Is.",
+      "inData": false
+    },
+    "188": {
+      "numeric": "188",
+      "iso2": "CR",
+      "name": "哥斯达黎加",
+      "nameEn": "Costa Rica",
+      "worldName": "Costa Rica",
+      "inData": false
+    },
+    "191": {
+      "numeric": "191",
+      "iso2": "HR",
+      "name": "克罗地亚",
+      "nameEn": "Croatia",
+      "worldName": "Croatia",
+      "inData": true
+    },
+    "192": {
+      "numeric": "192",
+      "iso2": "CU",
+      "name": "古巴",
+      "nameEn": "Cuba",
+      "worldName": "Cuba",
+      "inData": false
+    },
+    "196": {
+      "numeric": "196",
+      "iso2": "CY",
+      "name": "塞浦路斯",
+      "nameEn": "Cyprus",
+      "worldName": "Cyprus",
+      "inData": false
+    },
+    "203": {
+      "numeric": "203",
+      "iso2": "CZ",
+      "name": "捷克",
+      "nameEn": "Czech Republic",
+      "worldName": "Czechia",
+      "inData": true
+    },
+    "204": {
+      "numeric": "204",
+      "iso2": "BJ",
+      "name": "贝宁",
+      "nameEn": "Benin",
+      "worldName": "Benin",
+      "inData": false
+    },
+    "208": {
+      "numeric": "208",
+      "iso2": "DK",
+      "name": "丹麦",
+      "nameEn": "Denmark",
+      "worldName": "Denmark",
+      "inData": true
+    },
+    "212": {
+      "numeric": "212",
+      "iso2": "DM",
+      "name": "多米尼克",
+      "nameEn": "Dominica",
+      "worldName": "Dominica",
+      "inData": false
+    },
+    "214": {
+      "numeric": "214",
+      "iso2": "DO",
+      "name": "多米尼加",
+      "nameEn": "Dominican Republic",
+      "worldName": "Dominican Rep.",
+      "inData": false
+    },
+    "218": {
+      "numeric": "218",
+      "iso2": "EC",
+      "name": "厄瓜多尔",
+      "nameEn": "Ecuador",
+      "worldName": "Ecuador",
+      "inData": false
+    },
+    "222": {
+      "numeric": "222",
+      "iso2": "SV",
+      "name": "萨尔瓦多",
+      "nameEn": "El Salvador",
+      "worldName": "El Salvador",
+      "inData": false
+    },
+    "226": {
+      "numeric": "226",
+      "iso2": "GQ",
+      "name": "赤道几内亚",
+      "nameEn": "Equatorial Guinea",
+      "worldName": "Eq. Guinea",
+      "inData": false
+    },
+    "231": {
+      "numeric": "231",
+      "iso2": "ET",
+      "name": "埃塞俄比亚",
+      "nameEn": "Ethiopia",
+      "worldName": "Ethiopia",
+      "inData": false
+    },
+    "232": {
+      "numeric": "232",
+      "iso2": "ER",
+      "name": "厄立特里亚",
+      "nameEn": "Eritrea",
+      "worldName": "Eritrea",
+      "inData": false
+    },
+    "233": {
+      "numeric": "233",
+      "iso2": "EE",
+      "name": "爱沙尼亚",
+      "nameEn": "Estonia",
+      "worldName": "Estonia",
+      "inData": true
+    },
+    "234": {
+      "numeric": "234",
+      "iso2": "FO",
+      "name": "法罗群岛",
+      "nameEn": "Faroe Islands",
+      "worldName": "Faeroe Is.",
+      "inData": false
+    },
+    "238": {
+      "numeric": "238",
+      "iso2": "FK",
+      "name": "福克兰群岛",
+      "nameEn": "Falkland Islands (Malvinas)",
+      "worldName": "Falkland Is.",
+      "inData": false
+    },
+    "239": {
+      "numeric": "239",
+      "iso2": "GS",
+      "name": "南乔治亚和南桑威奇群岛",
+      "nameEn": "South Georgia and the South Sandwich Islands",
+      "worldName": "S. Geo. and the Is.",
+      "inData": false
+    },
+    "242": {
+      "numeric": "242",
+      "iso2": "FJ",
+      "name": "斐济",
+      "nameEn": "Fiji",
+      "worldName": "Fiji",
+      "inData": false
+    },
+    "246": {
+      "numeric": "246",
+      "iso2": "FI",
+      "name": "芬兰",
+      "nameEn": "Finland",
+      "worldName": "Finland",
+      "inData": true
+    },
+    "248": {
+      "numeric": "248",
+      "iso2": "AX",
+      "name": "奥兰",
+      "nameEn": "Åland Islands",
+      "worldName": "Åland",
+      "inData": false
+    },
+    "250": {
+      "numeric": "250",
+      "iso2": "FR",
+      "name": "法国",
+      "nameEn": "France",
+      "worldName": "France",
+      "inData": true
+    },
+    "258": {
+      "numeric": "258",
+      "iso2": "PF",
+      "name": "法属波利尼西亚",
+      "nameEn": "French Polynesia",
+      "worldName": "Fr. Polynesia",
+      "inData": false
+    },
+    "260": {
+      "numeric": "260",
+      "iso2": "TF",
+      "name": "法属南部领地",
+      "nameEn": "French Southern Territories",
+      "worldName": "Fr. S. Antarctic Lands",
+      "inData": false
+    },
+    "262": {
+      "numeric": "262",
+      "iso2": "DJ",
+      "name": "吉布提",
+      "nameEn": "Djibouti",
+      "worldName": "Djibouti",
+      "inData": false
+    },
+    "266": {
+      "numeric": "266",
+      "iso2": "GA",
+      "name": "加蓬",
+      "nameEn": "Gabon",
+      "worldName": "Gabon",
+      "inData": false
+    },
+    "268": {
+      "numeric": "268",
+      "iso2": "GE",
+      "name": "格鲁吉亚",
+      "nameEn": "Georgia",
+      "worldName": "Georgia",
+      "inData": false
+    },
+    "270": {
+      "numeric": "270",
+      "iso2": "GM",
+      "name": "冈比亚",
+      "nameEn": "Republic of The Gambia",
+      "worldName": "Gambia",
+      "inData": false
+    },
+    "275": {
+      "numeric": "275",
+      "iso2": "PS",
+      "name": "巴勒斯坦",
+      "nameEn": "State of Palestine",
+      "worldName": "Palestine",
+      "inData": false
+    },
+    "276": {
+      "numeric": "276",
+      "iso2": "DE",
+      "name": "德国",
+      "nameEn": "Germany",
+      "worldName": "Germany",
+      "inData": true
+    },
+    "288": {
+      "numeric": "288",
+      "iso2": "GH",
+      "name": "加纳",
+      "nameEn": "Ghana",
+      "worldName": "Ghana",
+      "inData": false
+    },
+    "296": {
+      "numeric": "296",
+      "iso2": "KI",
+      "name": "基里巴斯",
+      "nameEn": "Kiribati",
+      "worldName": "Kiribati",
+      "inData": false
+    },
+    "300": {
+      "numeric": "300",
+      "iso2": "GR",
+      "name": "希腊",
+      "nameEn": "Greece",
+      "worldName": "Greece",
+      "inData": true
+    },
+    "304": {
+      "numeric": "304",
+      "iso2": "GL",
+      "name": "格陵兰",
+      "nameEn": "Greenland",
+      "worldName": "Greenland",
+      "inData": false
+    },
+    "308": {
+      "numeric": "308",
+      "iso2": "GD",
+      "name": "格林纳达",
+      "nameEn": "Grenada",
+      "worldName": "Grenada",
+      "inData": false
+    },
+    "316": {
+      "numeric": "316",
+      "iso2": "GU",
+      "name": "关岛",
+      "nameEn": "Guam",
+      "worldName": "Guam",
+      "inData": false
+    },
+    "320": {
+      "numeric": "320",
+      "iso2": "GT",
+      "name": "危地马拉",
+      "nameEn": "Guatemala",
+      "worldName": "Guatemala",
+      "inData": false
+    },
+    "324": {
+      "numeric": "324",
+      "iso2": "GN",
+      "name": "几内亚",
+      "nameEn": "Guinea",
+      "worldName": "Guinea",
+      "inData": false
+    },
+    "328": {
+      "numeric": "328",
+      "iso2": "GY",
+      "name": "圭亚那",
+      "nameEn": "Guyana",
+      "worldName": "Guyana",
+      "inData": false
+    },
+    "332": {
+      "numeric": "332",
+      "iso2": "HT",
+      "name": "海地",
+      "nameEn": "Haiti",
+      "worldName": "Haiti",
+      "inData": false
+    },
+    "334": {
+      "numeric": "334",
+      "iso2": "HM",
+      "name": "赫德岛和麦克唐纳群岛",
+      "nameEn": "Heard Island and McDonald Islands",
+      "worldName": "Heard I. and McDonald Is.",
+      "inData": false
+    },
+    "336": {
+      "numeric": "336",
+      "iso2": "VA",
+      "name": "梵蒂冈",
+      "nameEn": "Holy See (Vatican City State)",
+      "worldName": "Vatican",
+      "inData": false
+    },
+    "340": {
+      "numeric": "340",
+      "iso2": "HN",
+      "name": "洪都拉斯",
+      "nameEn": "Honduras",
+      "worldName": "Honduras",
+      "inData": false
+    },
+    "344": {
+      "numeric": "344",
+      "iso2": "HK",
+      "name": "中国香港",
+      "nameEn": "Hong Kong",
+      "worldName": "Hong Kong",
+      "inData": true
+    },
+    "348": {
+      "numeric": "348",
+      "iso2": "HU",
+      "name": "匈牙利",
+      "nameEn": "Hungary",
+      "worldName": "Hungary",
+      "inData": true
+    },
+    "352": {
+      "numeric": "352",
+      "iso2": "IS",
+      "name": "冰岛",
+      "nameEn": "Iceland",
+      "worldName": "Iceland",
+      "inData": true
+    },
+    "356": {
+      "numeric": "356",
+      "iso2": "IN",
+      "name": "印度",
+      "nameEn": "India",
+      "worldName": "India",
+      "inData": true
+    },
+    "360": {
+      "numeric": "360",
+      "iso2": "ID",
+      "name": "印尼",
+      "nameEn": "Indonesia",
+      "worldName": "Indonesia",
+      "inData": false
+    },
+    "364": {
+      "numeric": "364",
+      "iso2": "IR",
+      "name": "伊朗",
+      "nameEn": "Islamic Republic of Iran",
+      "worldName": "Iran",
+      "inData": false
+    },
+    "368": {
+      "numeric": "368",
+      "iso2": "IQ",
+      "name": "伊拉克",
+      "nameEn": "Iraq",
+      "worldName": "Iraq",
+      "inData": false
+    },
+    "372": {
+      "numeric": "372",
+      "iso2": "IE",
+      "name": "爱尔兰",
+      "nameEn": "Ireland",
+      "worldName": "Ireland",
+      "inData": true
+    },
+    "376": {
+      "numeric": "376",
+      "iso2": "IL",
+      "name": "以色列",
+      "nameEn": "Israel",
+      "worldName": "Israel",
+      "inData": true
+    },
+    "380": {
+      "numeric": "380",
+      "iso2": "IT",
+      "name": "意大利",
+      "nameEn": "Italy",
+      "worldName": "Italy",
+      "inData": true
+    },
+    "384": {
+      "numeric": "384",
+      "iso2": "CI",
+      "name": "科特迪瓦",
+      "nameEn": "Cote d'Ivoire",
+      "worldName": "Côte d'Ivoire",
+      "inData": false
+    },
+    "388": {
+      "numeric": "388",
+      "iso2": "JM",
+      "name": "牙买加",
+      "nameEn": "Jamaica",
+      "worldName": "Jamaica",
+      "inData": false
+    },
+    "392": {
+      "numeric": "392",
+      "iso2": "JP",
+      "name": "日本",
+      "nameEn": "Japan",
+      "worldName": "Japan",
+      "inData": true
+    },
+    "398": {
+      "numeric": "398",
+      "iso2": "KZ",
+      "name": "哈萨克斯坦",
+      "nameEn": "Kazakhstan",
+      "worldName": "Kazakhstan",
+      "inData": true
+    },
+    "400": {
+      "numeric": "400",
+      "iso2": "JO",
+      "name": "约旦",
+      "nameEn": "Jordan",
+      "worldName": "Jordan",
+      "inData": true
+    },
+    "404": {
+      "numeric": "404",
+      "iso2": "KE",
+      "name": "肯尼亚",
+      "nameEn": "Kenya",
+      "worldName": "Kenya",
+      "inData": false
+    },
+    "408": {
+      "numeric": "408",
+      "iso2": "KP",
+      "name": "朝鲜",
+      "nameEn": "North Korea",
+      "worldName": "North Korea",
+      "inData": false
+    },
+    "410": {
+      "numeric": "410",
+      "iso2": "KR",
+      "name": "韩国",
+      "nameEn": "South Korea",
+      "worldName": "South Korea",
+      "inData": true
+    },
+    "414": {
+      "numeric": "414",
+      "iso2": "KW",
+      "name": "科威特",
+      "nameEn": "Kuwait",
+      "worldName": "Kuwait",
+      "inData": false
+    },
+    "417": {
+      "numeric": "417",
+      "iso2": "KG",
+      "name": "吉尔吉斯斯坦",
+      "nameEn": "Kyrgyzstan",
+      "worldName": "Kyrgyzstan",
+      "inData": false
+    },
+    "418": {
+      "numeric": "418",
+      "iso2": "LA",
+      "name": "老挝",
+      "nameEn": "Lao People's Democratic Republic",
+      "worldName": "Laos",
+      "inData": false
+    },
+    "422": {
+      "numeric": "422",
+      "iso2": "LB",
+      "name": "黎巴嫩",
+      "nameEn": "Lebanon",
+      "worldName": "Lebanon",
+      "inData": false
+    },
+    "426": {
+      "numeric": "426",
+      "iso2": "LS",
+      "name": "莱索托",
+      "nameEn": "Lesotho",
+      "worldName": "Lesotho",
+      "inData": false
+    },
+    "428": {
+      "numeric": "428",
+      "iso2": "LV",
+      "name": "拉脱维亚",
+      "nameEn": "Latvia",
+      "worldName": "Latvia",
+      "inData": true
+    },
+    "430": {
+      "numeric": "430",
+      "iso2": "LR",
+      "name": "利比里亚",
+      "nameEn": "Liberia",
+      "worldName": "Liberia",
+      "inData": false
+    },
+    "434": {
+      "numeric": "434",
+      "iso2": "LY",
+      "name": "利比亚",
+      "nameEn": "Libya",
+      "worldName": "Libya",
+      "inData": false
+    },
+    "438": {
+      "numeric": "438",
+      "iso2": "LI",
+      "name": "列支敦士登",
+      "nameEn": "Liechtenstein",
+      "worldName": "Liechtenstein",
+      "inData": true
+    },
+    "440": {
+      "numeric": "440",
+      "iso2": "LT",
+      "name": "立陶宛",
+      "nameEn": "Lithuania",
+      "worldName": "Lithuania",
+      "inData": true
+    },
+    "442": {
+      "numeric": "442",
+      "iso2": "LU",
+      "name": "卢森堡",
+      "nameEn": "Luxembourg",
+      "worldName": "Luxembourg",
+      "inData": true
+    },
+    "446": {
+      "numeric": "446",
+      "iso2": "MO",
+      "name": "中国澳门",
+      "nameEn": "Macao",
+      "worldName": "Macao",
+      "inData": true
+    },
+    "450": {
+      "numeric": "450",
+      "iso2": "MG",
+      "name": "马达加斯加",
+      "nameEn": "Madagascar",
+      "worldName": "Madagascar",
+      "inData": false
+    },
+    "454": {
+      "numeric": "454",
+      "iso2": "MW",
+      "name": "马拉维",
+      "nameEn": "Malawi",
+      "worldName": "Malawi",
+      "inData": false
+    },
+    "458": {
+      "numeric": "458",
+      "iso2": "MY",
+      "name": "马来西亚",
+      "nameEn": "Malaysia",
+      "worldName": "Malaysia",
+      "inData": true
+    },
+    "462": {
+      "numeric": "462",
+      "iso2": "MV",
+      "name": "马尔代夫",
+      "nameEn": "Maldives",
+      "worldName": "Maldives",
+      "inData": false
+    },
+    "466": {
+      "numeric": "466",
+      "iso2": "ML",
+      "name": "马里",
+      "nameEn": "Mali",
+      "worldName": "Mali",
+      "inData": false
+    },
+    "470": {
+      "numeric": "470",
+      "iso2": "MT",
+      "name": "马耳他",
+      "nameEn": "Malta",
+      "worldName": "Malta",
+      "inData": false
+    },
+    "478": {
+      "numeric": "478",
+      "iso2": "MR",
+      "name": "毛里塔尼亚",
+      "nameEn": "Mauritania",
+      "worldName": "Mauritania",
+      "inData": false
+    },
+    "480": {
+      "numeric": "480",
+      "iso2": "MU",
+      "name": "毛里求斯",
+      "nameEn": "Mauritius",
+      "worldName": "Mauritius",
+      "inData": false
+    },
+    "484": {
+      "numeric": "484",
+      "iso2": "MX",
+      "name": "墨西哥",
+      "nameEn": "Mexico",
+      "worldName": "Mexico",
+      "inData": true
+    },
+    "492": {
+      "numeric": "492",
+      "iso2": "MC",
+      "name": "摩纳哥",
+      "nameEn": "Monaco",
+      "worldName": "Monaco",
+      "inData": false
+    },
+    "496": {
+      "numeric": "496",
+      "iso2": "MN",
+      "name": "蒙古",
+      "nameEn": "Mongolia",
+      "worldName": "Mongolia",
+      "inData": false
+    },
+    "498": {
+      "numeric": "498",
+      "iso2": "MD",
+      "name": "摩尔多瓦",
+      "nameEn": "Moldova, Republic of",
+      "worldName": "Moldova",
+      "inData": false
+    },
+    "499": {
+      "numeric": "499",
+      "iso2": "ME",
+      "name": "黑山",
+      "nameEn": "Montenegro",
+      "worldName": "Montenegro",
+      "inData": false
+    },
+    "500": {
+      "numeric": "500",
+      "iso2": "MS",
+      "name": "蒙特塞拉特",
+      "nameEn": "Montserrat",
+      "worldName": "Montserrat",
+      "inData": false
+    },
+    "504": {
+      "numeric": "504",
+      "iso2": "MA",
+      "name": "摩洛哥",
+      "nameEn": "Morocco",
+      "worldName": "Morocco",
+      "inData": true
+    },
+    "508": {
+      "numeric": "508",
+      "iso2": "MZ",
+      "name": "莫桑比克",
+      "nameEn": "Mozambique",
+      "worldName": "Mozambique",
+      "inData": false
+    },
+    "512": {
+      "numeric": "512",
+      "iso2": "OM",
+      "name": "阿曼",
+      "nameEn": "Oman",
+      "worldName": "Oman",
+      "inData": false
+    },
+    "516": {
+      "numeric": "516",
+      "iso2": "NA",
+      "name": "纳米比亚",
+      "nameEn": "Namibia",
+      "worldName": "Namibia",
+      "inData": false
+    },
+    "520": {
+      "numeric": "520",
+      "iso2": "NR",
+      "name": "瑙鲁",
+      "nameEn": "Nauru",
+      "worldName": "Nauru",
+      "inData": false
+    },
+    "524": {
+      "numeric": "524",
+      "iso2": "NP",
+      "name": "尼泊尔",
+      "nameEn": "Nepal",
+      "worldName": "Nepal",
+      "inData": false
+    },
+    "528": {
+      "numeric": "528",
+      "iso2": "NL",
+      "name": "荷兰",
+      "nameEn": "Netherlands",
+      "worldName": "Netherlands",
+      "inData": true
+    },
+    "531": {
+      "numeric": "531",
+      "iso2": "CW",
+      "name": "库拉索",
+      "nameEn": "Curaçao",
+      "worldName": "Curaçao",
+      "inData": false
+    },
+    "533": {
+      "numeric": "533",
+      "iso2": "AW",
+      "name": "阿鲁巴",
+      "nameEn": "Aruba",
+      "worldName": "Aruba",
+      "inData": false
+    },
+    "534": {
+      "numeric": "534",
+      "iso2": "SX",
+      "name": "荷属圣马丁",
+      "nameEn": "Sint Maarten (Dutch part)",
+      "worldName": "Sint Maarten",
+      "inData": false
+    },
+    "540": {
+      "numeric": "540",
+      "iso2": "NC",
+      "name": "新喀里多尼亚",
+      "nameEn": "New Caledonia",
+      "worldName": "New Caledonia",
+      "inData": false
+    },
+    "548": {
+      "numeric": "548",
+      "iso2": "VU",
+      "name": "瓦努阿图",
+      "nameEn": "Vanuatu",
+      "worldName": "Vanuatu",
+      "inData": false
+    },
+    "554": {
+      "numeric": "554",
+      "iso2": "NZ",
+      "name": "新西兰",
+      "nameEn": "New Zealand",
+      "worldName": "New Zealand",
+      "inData": true
+    },
+    "558": {
+      "numeric": "558",
+      "iso2": "NI",
+      "name": "尼加拉瓜",
+      "nameEn": "Nicaragua",
+      "worldName": "Nicaragua",
+      "inData": false
+    },
+    "562": {
+      "numeric": "562",
+      "iso2": "NE",
+      "name": "尼日尔",
+      "nameEn": "Niger",
+      "worldName": "Niger",
+      "inData": false
+    },
+    "566": {
+      "numeric": "566",
+      "iso2": "NG",
+      "name": "尼日利亚",
+      "nameEn": "Nigeria",
+      "worldName": "Nigeria",
+      "inData": false
+    },
+    "570": {
+      "numeric": "570",
+      "iso2": "NU",
+      "name": "纽埃",
+      "nameEn": "Niue",
+      "worldName": "Niue",
+      "inData": false
+    },
+    "574": {
+      "numeric": "574",
+      "iso2": "NF",
+      "name": "诺福克岛",
+      "nameEn": "Norfolk Island",
+      "worldName": "Norfolk Island",
+      "inData": false
+    },
+    "578": {
+      "numeric": "578",
+      "iso2": "NO",
+      "name": "挪威",
+      "nameEn": "Norway",
+      "worldName": "Norway",
+      "inData": true
+    },
+    "580": {
+      "numeric": "580",
+      "iso2": "MP",
+      "name": "北马里亚纳群岛",
+      "nameEn": "Northern Mariana Islands",
+      "worldName": "N. Mariana Is.",
+      "inData": false
+    },
+    "583": {
+      "numeric": "583",
+      "iso2": "FM",
+      "name": "密克罗尼西亚联邦",
+      "nameEn": "Micronesia, Federated States of",
+      "worldName": "Micronesia",
+      "inData": false
+    },
+    "584": {
+      "numeric": "584",
+      "iso2": "MH",
+      "name": "马绍尔群岛",
+      "nameEn": "Marshall Islands",
+      "worldName": "Marshall Is.",
+      "inData": false
+    },
+    "585": {
+      "numeric": "585",
+      "iso2": "PW",
+      "name": "帕劳",
+      "nameEn": "Palau",
+      "worldName": "Palau",
+      "inData": false
+    },
+    "586": {
+      "numeric": "586",
+      "iso2": "PK",
+      "name": "巴基斯坦",
+      "nameEn": "Pakistan",
+      "worldName": "Pakistan",
+      "inData": false
+    },
+    "591": {
+      "numeric": "591",
+      "iso2": "PA",
+      "name": "巴拿马",
+      "nameEn": "Panama",
+      "worldName": "Panama",
+      "inData": false
+    },
+    "598": {
+      "numeric": "598",
+      "iso2": "PG",
+      "name": "巴布亚新几内亚",
+      "nameEn": "Papua New Guinea",
+      "worldName": "Papua New Guinea",
+      "inData": false
+    },
+    "600": {
+      "numeric": "600",
+      "iso2": "PY",
+      "name": "巴拉圭",
+      "nameEn": "Paraguay",
+      "worldName": "Paraguay",
+      "inData": false
+    },
+    "604": {
+      "numeric": "604",
+      "iso2": "PE",
+      "name": "秘鲁",
+      "nameEn": "Peru",
+      "worldName": "Peru",
+      "inData": false
+    },
+    "608": {
+      "numeric": "608",
+      "iso2": "PH",
+      "name": "菲律宾",
+      "nameEn": "Philippines",
+      "worldName": "Philippines",
+      "inData": true
+    },
+    "612": {
+      "numeric": "612",
+      "iso2": "PN",
+      "name": "皮特凯恩群岛",
+      "nameEn": "Pitcairn",
+      "worldName": "Pitcairn Is.",
+      "inData": false
+    },
+    "616": {
+      "numeric": "616",
+      "iso2": "PL",
+      "name": "波兰",
+      "nameEn": "Poland",
+      "worldName": "Poland",
+      "inData": true
+    },
+    "620": {
+      "numeric": "620",
+      "iso2": "PT",
+      "name": "葡萄牙",
+      "nameEn": "Portugal",
+      "worldName": "Portugal",
+      "inData": true
+    },
+    "624": {
+      "numeric": "624",
+      "iso2": "GW",
+      "name": "几内亚比绍",
+      "nameEn": "Guinea-Bissau",
+      "worldName": "Guinea-Bissau",
+      "inData": false
+    },
+    "626": {
+      "numeric": "626",
+      "iso2": "TL",
+      "name": "东帝汶",
+      "nameEn": "Timor-Leste",
+      "worldName": "Timor-Leste",
+      "inData": false
+    },
+    "630": {
+      "numeric": "630",
+      "iso2": "PR",
+      "name": "波多黎各",
+      "nameEn": "Puerto Rico",
+      "worldName": "Puerto Rico",
+      "inData": false
+    },
+    "634": {
+      "numeric": "634",
+      "iso2": "QA",
+      "name": "卡塔尔",
+      "nameEn": "Qatar",
+      "worldName": "Qatar",
+      "inData": true
+    },
+    "642": {
+      "numeric": "642",
+      "iso2": "RO",
+      "name": "罗马尼亚",
+      "nameEn": "Romania",
+      "worldName": "Romania",
+      "inData": true
+    },
+    "643": {
+      "numeric": "643",
+      "iso2": "RU",
+      "name": "俄罗斯",
+      "nameEn": "Russian Federation",
+      "worldName": "Russia",
+      "inData": false
+    },
+    "646": {
+      "numeric": "646",
+      "iso2": "RW",
+      "name": "卢旺达",
+      "nameEn": "Rwanda",
+      "worldName": "Rwanda",
+      "inData": false
+    },
+    "652": {
+      "numeric": "652",
+      "iso2": "BL",
+      "name": "圣巴泰勒米",
+      "nameEn": "Saint Barthélemy",
+      "worldName": "St-Barthélemy",
+      "inData": false
+    },
+    "654": {
+      "numeric": "654",
+      "iso2": "SH",
+      "name": "圣赫勒拿、阿森松和特里斯坦-达库尼亚",
+      "nameEn": "Saint Helena",
+      "worldName": "Saint Helena",
+      "inData": false
+    },
+    "659": {
+      "numeric": "659",
+      "iso2": "KN",
+      "name": "圣基茨和尼维斯",
+      "nameEn": "Saint Kitts and Nevis",
+      "worldName": "St. Kitts and Nevis",
+      "inData": false
+    },
+    "660": {
+      "numeric": "660",
+      "iso2": "AI",
+      "name": "安圭拉",
+      "nameEn": "Anguilla",
+      "worldName": "Anguilla",
+      "inData": false
+    },
+    "662": {
+      "numeric": "662",
+      "iso2": "LC",
+      "name": "圣卢西亚",
+      "nameEn": "Saint Lucia",
+      "worldName": "Saint Lucia",
+      "inData": false
+    },
+    "663": {
+      "numeric": "663",
+      "iso2": "MF",
+      "name": "法属圣马丁",
+      "nameEn": "Saint Martin (French part)",
+      "worldName": "St-Martin",
+      "inData": false
+    },
+    "666": {
+      "numeric": "666",
+      "iso2": "PM",
+      "name": "圣皮埃尔和密克隆",
+      "nameEn": "Saint Pierre and Miquelon",
+      "worldName": "St. Pierre and Miquelon",
+      "inData": false
+    },
+    "670": {
+      "numeric": "670",
+      "iso2": "VC",
+      "name": "圣文森特和格林纳丁斯",
+      "nameEn": "Saint Vincent and the Grenadines",
+      "worldName": "St. Vin. and Gren.",
+      "inData": false
+    },
+    "674": {
+      "numeric": "674",
+      "iso2": "SM",
+      "name": "圣马力诺",
+      "nameEn": "San Marino",
+      "worldName": "San Marino",
+      "inData": false
+    },
+    "678": {
+      "numeric": "678",
+      "iso2": "ST",
+      "name": "圣多美和普林西比",
+      "nameEn": "Sao Tome and Principe",
+      "worldName": "São Tomé and Principe",
+      "inData": false
+    },
+    "682": {
+      "numeric": "682",
+      "iso2": "SA",
+      "name": "沙特阿拉伯",
+      "nameEn": "Saudi Arabia",
+      "worldName": "Saudi Arabia",
+      "inData": true
+    },
+    "686": {
+      "numeric": "686",
+      "iso2": "SN",
+      "name": "塞内加尔",
+      "nameEn": "Senegal",
+      "worldName": "Senegal",
+      "inData": false
+    },
+    "688": {
+      "numeric": "688",
+      "iso2": "RS",
+      "name": "塞尔维亚",
+      "nameEn": "Serbia",
+      "worldName": "Serbia",
+      "inData": true
+    },
+    "690": {
+      "numeric": "690",
+      "iso2": "SC",
+      "name": "塞舌尔",
+      "nameEn": "Seychelles",
+      "worldName": "Seychelles",
+      "inData": false
+    },
+    "694": {
+      "numeric": "694",
+      "iso2": "SL",
+      "name": "塞拉利昂",
+      "nameEn": "Sierra Leone",
+      "worldName": "Sierra Leone",
+      "inData": false
+    },
+    "702": {
+      "numeric": "702",
+      "iso2": "SG",
+      "name": "新加坡",
+      "nameEn": "Singapore",
+      "worldName": "Singapore",
+      "inData": true
+    },
+    "703": {
+      "numeric": "703",
+      "iso2": "SK",
+      "name": "斯洛伐克",
+      "nameEn": "Slovakia",
+      "worldName": "Slovakia",
+      "inData": true
+    },
+    "704": {
+      "numeric": "704",
+      "iso2": "VN",
+      "name": "越南",
+      "nameEn": "Vietnam",
+      "worldName": "Vietnam",
+      "inData": false
+    },
+    "705": {
+      "numeric": "705",
+      "iso2": "SI",
+      "name": "斯洛文尼亚",
+      "nameEn": "Slovenia",
+      "worldName": "Slovenia",
+      "inData": true
+    },
+    "706": {
+      "numeric": "706",
+      "iso2": "SO",
+      "name": "索马里",
+      "nameEn": "Somalia",
+      "worldName": "Somalia",
+      "inData": false
+    },
+    "710": {
+      "numeric": "710",
+      "iso2": "ZA",
+      "name": "南非",
+      "nameEn": "South Africa",
+      "worldName": "South Africa",
+      "inData": false
+    },
+    "716": {
+      "numeric": "716",
+      "iso2": "ZW",
+      "name": "津巴布韦",
+      "nameEn": "Zimbabwe",
+      "worldName": "Zimbabwe",
+      "inData": false
+    },
+    "724": {
+      "numeric": "724",
+      "iso2": "ES",
+      "name": "西班牙",
+      "nameEn": "Spain",
+      "worldName": "Spain",
+      "inData": true
+    },
+    "728": {
+      "numeric": "728",
+      "iso2": "SS",
+      "name": "南苏丹",
+      "nameEn": "South Sudan",
+      "worldName": "S. Sudan",
+      "inData": false
+    },
+    "729": {
+      "numeric": "729",
+      "iso2": "SD",
+      "name": "苏丹",
+      "nameEn": "Sudan",
+      "worldName": "Sudan",
+      "inData": false
+    },
+    "732": {
+      "numeric": "732",
+      "iso2": "EH",
+      "name": "阿拉伯撒哈拉民主共和国",
+      "nameEn": "Western Sahara",
+      "worldName": "W. Sahara",
+      "inData": false
+    },
+    "740": {
+      "numeric": "740",
+      "iso2": "SR",
+      "name": "苏里南",
+      "nameEn": "Suriname",
+      "worldName": "Suriname",
+      "inData": false
+    },
+    "748": {
+      "numeric": "748",
+      "iso2": "SZ",
+      "name": "斯威士兰",
+      "nameEn": "Eswatini",
+      "worldName": "eSwatini",
+      "inData": false
+    },
+    "752": {
+      "numeric": "752",
+      "iso2": "SE",
+      "name": "瑞典",
+      "nameEn": "Sweden",
+      "worldName": "Sweden",
+      "inData": true
+    },
+    "756": {
+      "numeric": "756",
+      "iso2": "CH",
+      "name": "瑞士",
+      "nameEn": "Switzerland",
+      "worldName": "Switzerland",
+      "inData": true
+    },
+    "760": {
+      "numeric": "760",
+      "iso2": "SY",
+      "name": "叙利亚",
+      "nameEn": "Syrian Arab Republic",
+      "worldName": "Syria",
+      "inData": false
+    },
+    "762": {
+      "numeric": "762",
+      "iso2": "TJ",
+      "name": "塔吉克斯坦",
+      "nameEn": "Tajikistan",
+      "worldName": "Tajikistan",
+      "inData": false
+    },
+    "764": {
+      "numeric": "764",
+      "iso2": "TH",
+      "name": "泰国",
+      "nameEn": "Thailand",
+      "worldName": "Thailand",
+      "inData": true
+    },
+    "768": {
+      "numeric": "768",
+      "iso2": "TG",
+      "name": "多哥",
+      "nameEn": "Togo",
+      "worldName": "Togo",
+      "inData": false
+    },
+    "776": {
+      "numeric": "776",
+      "iso2": "TO",
+      "name": "汤加",
+      "nameEn": "Tonga",
+      "worldName": "Tonga",
+      "inData": false
+    },
+    "780": {
+      "numeric": "780",
+      "iso2": "TT",
+      "name": "特立尼达和多巴哥",
+      "nameEn": "Trinidad and Tobago",
+      "worldName": "Trinidad and Tobago",
+      "inData": false
+    },
+    "784": {
+      "numeric": "784",
+      "iso2": "AE",
+      "name": "阿联酋",
+      "nameEn": "United Arab Emirates",
+      "worldName": "United Arab Emirates",
+      "inData": true
+    },
+    "788": {
+      "numeric": "788",
+      "iso2": "TN",
+      "name": "突尼斯",
+      "nameEn": "Tunisia",
+      "worldName": "Tunisia",
+      "inData": false
+    },
+    "792": {
+      "numeric": "792",
+      "iso2": "TR",
+      "name": "土耳其",
+      "nameEn": "Türkiye",
+      "worldName": "Turkey",
+      "inData": true
+    },
+    "795": {
+      "numeric": "795",
+      "iso2": "TM",
+      "name": "土库曼斯坦",
+      "nameEn": "Turkmenistan",
+      "worldName": "Turkmenistan",
+      "inData": false
+    },
+    "796": {
+      "numeric": "796",
+      "iso2": "TC",
+      "name": "特克斯和凯科斯群岛",
+      "nameEn": "Turks and Caicos Islands",
+      "worldName": "Turks and Caicos Is.",
+      "inData": false
+    },
+    "800": {
+      "numeric": "800",
+      "iso2": "UG",
+      "name": "乌干达",
+      "nameEn": "Uganda",
+      "worldName": "Uganda",
+      "inData": false
+    },
+    "804": {
+      "numeric": "804",
+      "iso2": "UA",
+      "name": "乌克兰",
+      "nameEn": "Ukraine",
+      "worldName": "Ukraine",
+      "inData": false
+    },
+    "807": {
+      "numeric": "807",
+      "iso2": "MK",
+      "name": "北马其顿",
+      "nameEn": "The Republic of North Macedonia",
+      "worldName": "Macedonia",
+      "inData": false
+    },
+    "818": {
+      "numeric": "818",
+      "iso2": "EG",
+      "name": "埃及",
+      "nameEn": "Egypt",
+      "worldName": "Egypt",
+      "inData": false
+    },
+    "826": {
+      "numeric": "826",
+      "iso2": "GB",
+      "name": "英国",
+      "nameEn": "United Kingdom",
+      "worldName": "United Kingdom",
+      "inData": true
+    },
+    "831": {
+      "numeric": "831",
+      "iso2": "GG",
+      "name": "根西",
+      "nameEn": "Guernsey",
+      "worldName": "Guernsey",
+      "inData": false
+    },
+    "832": {
+      "numeric": "832",
+      "iso2": "JE",
+      "name": "泽西",
+      "nameEn": "Jersey",
+      "worldName": "Jersey",
+      "inData": false
+    },
+    "833": {
+      "numeric": "833",
+      "iso2": "IM",
+      "name": "马恩岛",
+      "nameEn": "Isle of Man",
+      "worldName": "Isle of Man",
+      "inData": false
+    },
+    "834": {
+      "numeric": "834",
+      "iso2": "TZ",
+      "name": "坦桑尼亚",
+      "nameEn": "United Republic of Tanzania",
+      "worldName": "Tanzania",
+      "inData": false
+    },
+    "840": {
+      "numeric": "840",
+      "iso2": "US",
+      "name": "美国",
+      "nameEn": "United States of America",
+      "worldName": "United States of America",
+      "inData": true
+    },
+    "850": {
+      "numeric": "850",
+      "iso2": "VI",
+      "name": "美属维尔京群岛",
+      "nameEn": "Virgin Islands, U.S.",
+      "worldName": "U.S. Virgin Is.",
+      "inData": false
+    },
+    "854": {
+      "numeric": "854",
+      "iso2": "BF",
+      "name": "布基纳法索",
+      "nameEn": "Burkina Faso",
+      "worldName": "Burkina Faso",
+      "inData": false
+    },
+    "858": {
+      "numeric": "858",
+      "iso2": "UY",
+      "name": "乌拉圭",
+      "nameEn": "Uruguay",
+      "worldName": "Uruguay",
+      "inData": true
+    },
+    "860": {
+      "numeric": "860",
+      "iso2": "UZ",
+      "name": "乌兹别克斯坦",
+      "nameEn": "Uzbekistan",
+      "worldName": "Uzbekistan",
+      "inData": false
+    },
+    "862": {
+      "numeric": "862",
+      "iso2": "VE",
+      "name": "委内瑞拉",
+      "nameEn": "Venezuela",
+      "worldName": "Venezuela",
+      "inData": false
+    },
+    "876": {
+      "numeric": "876",
+      "iso2": "WF",
+      "name": "瓦利斯和富图纳",
+      "nameEn": "Wallis and Futuna",
+      "worldName": "Wallis and Futuna Is.",
+      "inData": false
+    },
+    "882": {
+      "numeric": "882",
+      "iso2": "WS",
+      "name": "萨摩亚",
+      "nameEn": "Samoa",
+      "worldName": "Samoa",
+      "inData": false
+    },
+    "887": {
+      "numeric": "887",
+      "iso2": "YE",
+      "name": "也门",
+      "nameEn": "Yemen",
+      "worldName": "Yemen",
+      "inData": false
+    },
+    "894": {
+      "numeric": "894",
+      "iso2": "ZM",
+      "name": "赞比亚",
+      "nameEn": "Zambia",
+      "worldName": "Zambia",
+      "inData": false
+    },
+    "016": {
+      "numeric": "016",
+      "iso2": "AS",
+      "name": "美属萨摩亚",
+      "nameEn": "American Samoa",
+      "worldName": "American Samoa",
+      "inData": false
+    },
+    "086": {
+      "numeric": "086",
+      "iso2": "IO",
+      "name": "英属印度洋领地",
+      "nameEn": "British Indian Ocean Territory",
+      "worldName": "Br. Indian Ocean Ter.",
+      "inData": false
+    },
+    "060": {
+      "numeric": "060",
+      "iso2": "BM",
+      "name": "百慕大",
+      "nameEn": "Bermuda",
+      "worldName": "Bermuda",
+      "inData": false
+    },
+    "092": {
+      "numeric": "092",
+      "iso2": "VG",
+      "name": "英属维尔京群岛",
+      "nameEn": "Virgin Islands, British",
+      "worldName": "British Virgin Is.",
+      "inData": false
+    },
+    "Somaliland": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Somaliland",
+      "nameEn": "Somaliland",
+      "worldName": "Somaliland",
+      "inData": false
+    },
+    "090": {
+      "numeric": "090",
+      "iso2": "SB",
+      "name": "所罗门群岛",
+      "nameEn": "Solomon Islands",
+      "worldName": "Solomon Is.",
+      "inData": false
+    },
+    "Kosovo": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Kosovo",
+      "nameEn": "Kosovo",
+      "worldName": "Kosovo",
+      "inData": false
+    },
+    "N. Cyprus": {
+      "numeric": null,
+      "iso2": null,
+      "name": "N. Cyprus",
+      "nameEn": "N. Cyprus",
+      "worldName": "N. Cyprus",
+      "inData": false
+    },
+    "096": {
+      "numeric": "096",
+      "iso2": "BN",
+      "name": "文莱",
+      "nameEn": "Brunei Darussalam",
+      "worldName": "Brunei",
+      "inData": false
+    },
+    "076": {
+      "numeric": "076",
+      "iso2": "BR",
+      "name": "巴西",
+      "nameEn": "Brazil",
+      "worldName": "Brazil",
+      "inData": false
+    },
+    "072": {
+      "numeric": "072",
+      "iso2": "BW",
+      "name": "博茨瓦纳",
+      "nameEn": "Botswana",
+      "worldName": "Botswana",
+      "inData": false
+    },
+    "070": {
+      "numeric": "070",
+      "iso2": "BA",
+      "name": "波黑",
+      "nameEn": "Bosnia and Herzegovina",
+      "worldName": "Bosnia and Herz.",
+      "inData": false
+    },
+    "068": {
+      "numeric": "068",
+      "iso2": "BO",
+      "name": "玻利维亚",
+      "nameEn": "Bolivia",
+      "worldName": "Bolivia",
+      "inData": false
+    },
+    "064": {
+      "numeric": "064",
+      "iso2": "BT",
+      "name": "不丹",
+      "nameEn": "Bhutan",
+      "worldName": "Bhutan",
+      "inData": false
+    },
+    "084": {
+      "numeric": "084",
+      "iso2": "BZ",
+      "name": "伯利兹",
+      "nameEn": "Belize",
+      "worldName": "Belize",
+      "inData": false
+    },
+    "056": {
+      "numeric": "056",
+      "iso2": "BE",
+      "name": "比利时",
+      "nameEn": "Belgium",
+      "worldName": "Belgium",
+      "inData": true
+    },
+    "052": {
+      "numeric": "052",
+      "iso2": "BB",
+      "name": "巴巴多斯",
+      "nameEn": "Barbados",
+      "worldName": "Barbados",
+      "inData": false
+    },
+    "050": {
+      "numeric": "050",
+      "iso2": "BD",
+      "name": "孟加拉国",
+      "nameEn": "Bangladesh",
+      "worldName": "Bangladesh",
+      "inData": false
+    },
+    "048": {
+      "numeric": "048",
+      "iso2": "BH",
+      "name": "巴林",
+      "nameEn": "Bahrain",
+      "worldName": "Bahrain",
+      "inData": false
+    },
+    "044": {
+      "numeric": "044",
+      "iso2": "BS",
+      "name": "巴哈马",
+      "nameEn": "Bahamas",
+      "worldName": "Bahamas",
+      "inData": false
+    },
+    "031": {
+      "numeric": "031",
+      "iso2": "AZ",
+      "name": "阿塞拜疆",
+      "nameEn": "Azerbaijan",
+      "worldName": "Azerbaijan",
+      "inData": false
+    },
+    "040": {
+      "numeric": "040",
+      "iso2": "AT",
+      "name": "奥地利",
+      "nameEn": "Austria",
+      "worldName": "Austria",
+      "inData": true
+    },
+    "036": {
+      "numeric": "036",
+      "iso2": "AU",
+      "name": "澳大利亚",
+      "nameEn": "Australia",
+      "worldName": "Ashmore and Cartier Is.",
+      "inData": true
+    },
+    "Indian Ocean Ter.": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Indian Ocean Ter.",
+      "nameEn": "Indian Ocean Ter.",
+      "worldName": "Indian Ocean Ter.",
+      "inData": false
+    },
+    "051": {
+      "numeric": "051",
+      "iso2": "AM",
+      "name": "亚美尼亚",
+      "nameEn": "Armenia",
+      "worldName": "Armenia",
+      "inData": false
+    },
+    "032": {
+      "numeric": "032",
+      "iso2": "AR",
+      "name": "阿根廷",
+      "nameEn": "Argentina",
+      "worldName": "Argentina",
+      "inData": false
+    },
+    "028": {
+      "numeric": "028",
+      "iso2": "AG",
+      "name": "安提瓜和巴布达",
+      "nameEn": "Antigua and Barbuda",
+      "worldName": "Antigua and Barb.",
+      "inData": false
+    },
+    "024": {
+      "numeric": "024",
+      "iso2": "AO",
+      "name": "安哥拉",
+      "nameEn": "Angola",
+      "worldName": "Angola",
+      "inData": false
+    },
+    "020": {
+      "numeric": "020",
+      "iso2": "AD",
+      "name": "安道尔",
+      "nameEn": "Andorra",
+      "worldName": "Andorra",
+      "inData": false
+    },
+    "012": {
+      "numeric": "012",
+      "iso2": "DZ",
+      "name": "阿尔及利亚",
+      "nameEn": "Algeria",
+      "worldName": "Algeria",
+      "inData": false
+    },
+    "008": {
+      "numeric": "008",
+      "iso2": "AL",
+      "name": "阿尔巴尼亚",
+      "nameEn": "Albania",
+      "worldName": "Albania",
+      "inData": false
+    },
+    "004": {
+      "numeric": "004",
+      "iso2": "AF",
+      "name": "阿富汗",
+      "nameEn": "Afghanistan",
+      "worldName": "Afghanistan",
+      "inData": false
+    },
+    "Siachen Glacier": {
+      "numeric": null,
+      "iso2": null,
+      "name": "Siachen Glacier",
+      "nameEn": "Siachen Glacier",
+      "worldName": "Siachen Glacier",
+      "inData": false
+    },
+    "010": {
+      "numeric": "010",
+      "iso2": "AQ",
+      "name": "南极洲",
+      "nameEn": "Antarctica",
+      "worldName": "Antarctica",
+      "inData": false
+    }
+  }
+};</script>
+<script>
+(function(){
+  var of = window.fetch;
+  window.fetch = function(u){
+    if (typeof u === 'string') {
+      if (u.indexOf('country-meta.json') !== -1 && window.__EN_INLINE_META) {
+        return Promise.resolve(new Response(JSON.stringify(window.__EN_INLINE_META), {status:200, headers:{'Content-Type':'application/json'}}));
+      }
+      if (u.indexOf('countries_regions.json') !== -1 && window.__EN_INLINE_DATA) {
+        return Promise.resolve(new Response(JSON.stringify(window.__EN_INLINE_DATA), {status:200, headers:{'Content-Type':'application/json'}}));
+      }
+    }
+    return of.apply(this, arguments);
+  };
+})();
+</script>
+<script defer src="../index-render.js"></script>
+<script defer src="../site-footer.js"></script>
 </body>
 </html>
