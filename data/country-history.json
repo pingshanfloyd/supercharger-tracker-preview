@@ -210,7 +210,7 @@
     "CZ": {
       "iso2": "CZ",
       "name": "捷克",
-      "nameEn": "Czech Republic",
+      "nameEn": "Czechia",
       "market": "europe",
       "history": {
         "2026-11": {
@@ -390,7 +390,7 @@
     "HK": {
       "iso2": "HK",
       "name": "中国香港",
-      "nameEn": "Hong Kong",
+      "nameEn": "Hong Kong, China",
       "market": "asia_pacific",
       "history": {
         "2026-11": {
@@ -730,7 +730,7 @@
     "MO": {
       "iso2": "MO",
       "name": "中国澳门",
-      "nameEn": "Macao",
+      "nameEn": "Macao, China",
       "market": "asia_pacific",
       "history": {
         "2026-11": {
