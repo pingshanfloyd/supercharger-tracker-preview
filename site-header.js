@@ -85,7 +85,11 @@
         if (target === L) return p + location.search + location.hash;
         let out;
         if (target === 'en') {
-            out = p.slice(-1) === '/' ? p + 'en/' : p.replace(/([^/]*)$/, 'en/$1');
+            if (/\/reports\//.test(p)) {
+                out = p.replace('/reports/', '/en/reports/');
+            } else {
+                out = p.slice(-1) === '/' ? p + 'en/' : p.replace(/([^/]*)$/, 'en/$1');
+            }
         } else {
             out = p.replace('/en/', '/');
         }

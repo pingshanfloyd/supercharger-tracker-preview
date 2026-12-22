@@ -4,145 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reports | Supercharger Openness Tracker</title>
-<meta name="description" content="Monthly supercharger openness reports archive.">
+<meta name="description" content="Monthly supercharger openness reports &mdash; global stall counts, open rates, regional comparison.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate" hreflang="zh-CN" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/reports/">
 <link rel="alternate" hreflang="en" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/">
 <link rel="alternate" hreflang="x-default" href="https://pingshanfloyd.github.io/supercharger-tracker-preview/reports/">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Reports | Supercharger Openness Tracker">
-<meta property="og:description" content="Monthly supercharger openness reports archive.">
-<meta property="og:url" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/">
-<meta property="og:image" content="https://pingshanfloyd.github.io/supercharger-tracker-preview/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Reports","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/","description":"Monthly supercharger openness reports archive","isPartOf":{"@type":"WebSite","name":"Supercharger Openness Tracker","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"Supercharger Openness November 2026","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/202611.html"}]}}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Reports","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/","isPartOf":{"@type":"WebSite","name":"Supercharger Openness Tracker","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/"},"mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"name":"December 2026 Supercharger Openness Report","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/202612.html"},{"@type":"ListItem","position":2,"name":"November 2026 Supercharger Openness Report","url":"https://pingshanfloyd.github.io/supercharger-tracker-preview/en/reports/202611.html"}]}}
 </script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-  background:#0a0a0f; color:#c8c8d8; line-height:1.7; -webkit-text-size-adjust:100%; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0a0a0f; color:#c8c8d8; line-height:1.7; }
 .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 72px; }
 .page-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid #1e1e30; }
-h1 { font-size:28px; color:#fff; font-weight:700; margin:0; letter-spacing:-0.3px; }
-.sub { font-size:14px; color:#8a8aa8; }
-.sub b { color:#c8c8d8; font-weight:600; }
+h1 { font-size:28px; color:#fff; font-weight:700; }
+.sub { font-size:14px; color:#8a8aa8; } .sub b { color:#c8c8d8; font-weight:600; }
 .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
-.card { display:block; background:#141420; border:1px solid #1e1e30; border-radius:14px;
-  overflow:hidden; text-decoration:none; color:inherit; transition:border-color .18s, transform .18s, box-shadow .18s; }
-.card[id] { scroll-margin-top: 120px; }
-.card.disabled { opacity:.58; cursor:default; }
-.card.disabled:hover { border-color:#1e1e30; transform:none; box-shadow:none; }
-.card.linkable:hover { border-color:#2f2f4a; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.card { display:block; background:#141420; border:1px solid #1e1e30; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; transition:border-color .18s, transform .18s; }
+.card[id] { scroll-margin-top:120px; }
+.card.linkable:hover { border-color:#2f2f4a; transform:translateY(-2px); }
 .chart { padding:18px 20px 16px; background:linear-gradient(180deg,#171728 0%,#141420 100%); }
-.ctitle { font-size:10.5px; color:#6a6a8a; letter-spacing:.5px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+.ctitle { font-size:10.5px; color:#6a6a8a; letter-spacing:.5px; margin-bottom:12px; display:flex; justify-content:space-between; }
 .ctitle em { font-style:normal; color:#5a5a7a; font-size:10px; }
 .brow { display:flex; align-items:center; gap:9px; margin-bottom:9px; }
-.brow:last-child { margin-bottom:0; }
 .blab { width:44px; flex:none; font-size:11.5px; color:#9a9ab8; }
 .btrack { flex:1; height:8px; background:#26263c; border-radius:4px; position:relative; }
-.c-eu { background:#00d2d3; } .c-am { background:#54a0ff; }
-.c-ap { background:#ff9f43; } .c-me { background:#8a8aa8; }
+.c-eu { background:#00d2d3; } .c-am { background:#54a0ff; } .c-ap { background:#ff9f43; } .c-me { background:#8a8aa8; }
 .bfill { display:block; height:100%; border-radius:4px; min-width:2px; position:relative; z-index:1; }
 .bref { position:absolute; top:-2px; bottom:-2px; width:1px; background:rgba(255,255,255,.28); z-index:2; }
-.bval { width:42px; flex:none; text-align:right; font-size:11.5px; font-weight:600;
-  color:#c8c8d8; font-variant-numeric:tabular-nums; }
+.bval { width:42px; flex:none; text-align:right; font-size:11.5px; font-weight:600; color:#c8c8d8; }
 .body { padding:15px 18px 17px; border-top:1px solid #1e1e30; }
 .head { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
 .head h2 { font-size:15px; color:#fff; font-weight:600; }
-.tag { font-size:11px; color:#8a8aa8; background:#1e1e30; padding:2px 8px; border-radius:20px; }
 .nums { display:flex; align-items:baseline; gap:4px; margin-bottom:12px; flex-wrap:wrap; }
-.big { font-size:25px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-0.5px; }
+.big { font-size:25px; font-weight:700; color:#fff; }
 .unit { font-size:13px; color:#8a8aa8; margin-right:4px; }
 .sep-dot { color:#3a3a55; margin:0 3px; }
-.cnt { font-size:12.5px; color:#8a8aa8; font-variant-numeric:tabular-nums; }
+.cnt { font-size:12.5px; color:#8a8aa8; }
 .foot { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; }
-.delta { font-variant-numeric:tabular-nums; }
 .delta.up { color:#00d2d3; } .delta.flat { color:#8a8aa8; } .delta.down { color:#ff9f43; }
 .go { color:#54a0ff; }
-.go.disabled { color:#5a5a7a; }
 footer { margin-top:44px; padding-top:22px; border-top:1px solid #1e1e30; font-size:12px; color:#8a8aa8; }
-footer a { color:#8a8aa8; }
-@media (max-width:760px) {
-  .grid { grid-template-columns:1fr; }
-  h1 { font-size:23px; }
-  .wrap { padding:20px 16px 56px; }
-}
-html[data-theme="light"] body { background:#f7f8fa; color:#3a3a4a; }
-html[data-theme="light"] h1,
-html[data-theme="light"] .head h2,
-html[data-theme="light"] .big { color:#141420; }
-html[data-theme="light"] .page-head,
-html[data-theme="light"] .body,
-html[data-theme="light"] footer { border-color:#e4e7ec; }
-html[data-theme="light"] .card { background:#fff; border-color:#e4e7ec; }
-html[data-theme="light"] .chart { background:linear-gradient(180deg,#f4f6fa 0%,#fff 100%); }
-html[data-theme="light"] .ctitle { color:#5f6673; }
-html[data-theme="light"] .ctitle em { color:#5f6673; }
-html[data-theme="light"] .blab { color:#5a6070; }
-html[data-theme="light"] .btrack { background:#e8ebf0; }
-html[data-theme="light"] .bref { background:rgba(0,0,0,.22); }
-html[data-theme="light"] .c-eu { background:#00999a; }
-html[data-theme="light"] .c-am { background:#2e7dd6; }
-html[data-theme="light"] .c-ap { background:#c96f12; }
-html[data-theme="light"] .c-me { background:#6b7280; }
-html[data-theme="light"] .bval { color:#141420; }
-html[data-theme="light"] .tag { background:#eef0f3; color:#6b7280; }
-html[data-theme="light"] .sub,
-html[data-theme="light"] .unit,
-html[data-theme="light"] .cnt,
-html[data-theme="light"] .sep-dot { color:#6b7280; }
-html[data-theme="light"] footer,
-html[data-theme="light"] footer a { color:#6b7280; }
-html[data-theme="light"] .delta.up { color:#00807f; }
-html[data-theme="light"] .delta.down { color:#a8560a; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } h1 { font-size:23px; } }
 </style>
-<link rel="stylesheet" href="../site-header.css">
-<link rel="stylesheet" href="../site-footer.css">
 </head>
 <body data-page="reports" data-root="../">
 <div class="site-shell">
 <div id="siteHeaderMount"></div>
+<script src="../site-i18n.js"></script>
+<script src="../site-header.js"></script>
 <div class="wrap">
 <div class="page-head">
   <h1>Reports</h1>
-  <p class="sub">Monthly supercharger openness analysis</p>
+  <span class="sub">Monthly supercharger openness analysis &middot; <b>2</b> issues &middot; November 2026&ndash;December 2026</span>
 </div>
 <div class="grid">
   <a class="card linkable" id="month-202612" href="202612.html">
     <div class="chart">
-      <div class="ctitle"><span>Regional open rate</span><em>line = global 73.54%</em></div>
-      <div class="brow"><span class="blab">Europe</span><span class="btrack"><i class="bref" style="left:73.54%"></i><i class="bfill c-eu" style="width:92.5%"></i></span><span class="bval">92.5%</span></div>
-      <div class="brow"><span class="blab">Americas</span><span class="btrack"><i class="bref" style="left:73.54%"></i><i class="bfill c-am" style="width:75.6%"></i></span><span class="bval">75.6%</span></div>
-      <div class="brow"><span class="blab">Asia-Pacific</span><span class="btrack"><i class="bref" style="left:73.54%"></i><i class="bfill c-ap" style="width:41.9%"></i></span><span class="bval">41.9%</span></div>
-      <div class="brow"><span class="blab">Mid East &amp; Africa</span><span class="btrack"><i class="bref" style="left:73.54%"></i><i class="bfill c-me" style="width:0.0%"></i></span><span class="bval">0.0%</span></div>
+      <div class="ctitle"><span>Regional Stall Openness</span><em>Line = Global 73.5%</em></div>
+      <div class="brow">
+        <span class="blab">Europe</span>
+        <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-eu" style="width:92.5%"></i></span>
+        <span class="bval">92.5%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Americas</span>
+        <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-am" style="width:75.6%"></i></span>
+        <span class="bval">75.6%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Asia-Pacific</span>
+        <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-ap" style="width:41.9%"></i></span>
+        <span class="bval">41.9%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Mid</span>
+        <span class="btrack"><i class="bref" style="left:73.5%"></i><i class="bfill c-me" style="width:0.0%"></i></span>
+        <span class="bval">0.0%</span>
+      </div>
     </div>
     <div class="body">
       <div class="head"><h2>December 2026</h2></div>
-      <div class="nums"><span class="big">10,968</span><span class="unit">sites</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries/regions</span><span class="sep-dot">&middot;</span><span class="cnt">global 73.54%</span></div>
-      <div class="foot"><span class="delta up">+0.2pt vs last month</span><span class="go">View report →</span></div>
+      <div class="nums"><span class="big">101,249</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.5%</span></div>
+      <div class="foot"><span class="delta up">+0.2pt vs prev month</span><span class="go">View report &rarr;</span></div>
     </div>
   </a>
   <a class="card linkable" id="month-202611" href="202611.html">
     <div class="chart">
-      <div class="ctitle"><span>Regional open rate</span><em>line = global 73.31%</em></div>
-      <div class="brow"><span class="blab">Europe</span><span class="btrack"><i class="bref" style="left:73.31%"></i><i class="bfill c-eu" style="width:92.4%"></i></span><span class="bval">92.4%</span></div>
-      <div class="brow"><span class="blab">Americas</span><span class="btrack"><i class="bref" style="left:73.31%"></i><i class="bfill c-am" style="width:75.3%"></i></span><span class="bval">75.3%</span></div>
-      <div class="brow"><span class="blab">Asia-Pacific</span><span class="btrack"><i class="bref" style="left:73.31%"></i><i class="bfill c-ap" style="width:41.3%"></i></span><span class="bval">41.3%</span></div>
-      <div class="brow"><span class="blab">Mid East &amp; Africa</span><span class="btrack"><i class="bref" style="left:73.31%"></i><i class="bfill c-me" style="width:0.0%"></i></span><span class="bval">0.0%</span></div>
+      <div class="ctitle"><span>Regional Stall Openness</span><em>Line = Global 73.3%</em></div>
+      <div class="brow">
+        <span class="blab">Europe</span>
+        <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-eu" style="width:92.4%"></i></span>
+        <span class="bval">92.4%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Americas</span>
+        <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-am" style="width:75.3%"></i></span>
+        <span class="bval">75.3%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Asia-Pacific</span>
+        <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-ap" style="width:41.3%"></i></span>
+        <span class="bval">41.3%</span>
+      </div>
+      <div class="brow">
+        <span class="blab">Mid</span>
+        <span class="btrack"><i class="bref" style="left:73.3%"></i><i class="bfill c-me" style="width:0.0%"></i></span>
+        <span class="bval">0.0%</span>
+      </div>
     </div>
     <div class="body">
       <div class="head"><h2>November 2026</h2></div>
-      <div class="nums"><span class="big">10,879</span><span class="unit">sites</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries/regions</span><span class="sep-dot">&middot;</span><span class="cnt">global 73.31%</span></div>
-      <div class="foot"><span class="delta flat">—</span><span class="go">View report →</span></div>
+      <div class="nums"><span class="big">100,700</span><span class="unit">stalls</span><span class="sep-dot">&middot;</span><span class="cnt">58 countries</span><span class="sep-dot">&middot;</span><span class="cnt">Global 73.3%</span></div>
+      <div class="foot"><span class="delta flat">+0.0pt vs prev month</span><span class="go">View report &rarr;</span></div>
     </div>
   </a>
+
 </div>
-<div id="siteFooterMount"></div>
+<footer>
+  <p>&copy; 2026 Supercharger Openness Tracker.</p>
+</footer>
 </div>
 </div>
-<script src="../site-header.js"></script>
 <script src="../site-footer.js"></script>
 </body>
 </html>
