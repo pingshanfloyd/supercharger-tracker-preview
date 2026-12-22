@@ -905,7 +905,7 @@
                 const on = state.countrySelected.includes(c.iso2);
                 const sub = T(
                     c.nameEn ? `${c.iso2} · ${c.nameEn}` : c.iso2,
-                    c.cnName ? `${c.iso2} · ${c.cnName}` : c.iso2
+                    c.iso2
                 );
                 return `<button type="button" class="country-option" data-iso="${c.iso2}" role="option" aria-selected="${on}">` +
                     `<span class="country-check">${on ? '✓' : ''}</span>` +

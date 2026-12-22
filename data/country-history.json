@@ -170,7 +170,7 @@
     "CN": {
       "iso2": "CN",
       "name": "中国内地",
-      "nameEn": "People's Republic of China",
+      "nameEn": "Mainland China",
       "market": "asia_pacific",
       "history": {
         "2026-11": {
@@ -1110,7 +1110,7 @@
     "TW": {
       "iso2": "TW",
       "name": "中国台湾",
-      "nameEn": "Taiwan, Province of China",
+      "nameEn": "Taiwan, China",
       "market": "asia_pacific",
       "history": {
         "2026-11": {
@@ -1130,7 +1130,7 @@
     "US": {
       "iso2": "US",
       "name": "美国",
-      "nameEn": "United States of America",
+      "nameEn": "United States",
       "market": "americas",
       "history": {
         "2026-11": {
