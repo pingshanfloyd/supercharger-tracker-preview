@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "generatedAt": "2026-12-16T13:55:00+08:00",
   "report": {
     "period": "2026-11",
@@ -14,7 +14,8 @@
       "openStalls": 73828,
       "openSitePct": 65.5,
       "openStallPct": 73.31
-    }
+    },
+    "labelEn": "November 2026"
   },
   "publicDcMeta": {
     "updated": "2026-12-16",
@@ -53,7 +54,8 @@
         "CL",
         "CO",
         "UY"
-      ]
+      ],
+      "labelEn": "Americas"
     },
     {
       "id": "europe",
@@ -94,7 +96,8 @@
         "RS",
         "KZ",
         "LI"
-      ]
+      ],
+      "labelEn": "Europe"
     },
     {
       "id": "asia_pacific",
@@ -114,7 +117,8 @@
         "TH",
         "MO",
         "PH"
-      ]
+      ],
+      "labelEn": "Asia-Pacific"
     },
     {
       "id": "middle_east_africa",
@@ -126,7 +130,8 @@
         "MA",
         "JO",
         "QA"
-      ]
+      ],
+      "labelEn": "Middle East & Africa"
     }
   ],
   "countries_regions": {
@@ -3914,6 +3919,14 @@
         "开放率 = 开放站点 / 总站点",
         "本月新增追踪: 中国内地, 中国香港, 中国台湾, 中国澳门（+2969站，其中1164个开放）",
         "剔除新增后可比口径（开放站点）: 上月7,121 → 本月5,967（净增-1154站）"
+      ],
+      "typeEn": "📋 Methodology",
+      "itemsEn": [
+        "Total sites = all sites with Status (Open / Expanding / Construction / Permit / Plan)",
+        "Open sites = sites among the above where otherEVs = True",
+        "Open rate = Open sites ÷ Total sites",
+        "Newly tracked this month: Mainland China, Hong Kong, China, Taiwan, China, Macao, China (+2969 sites, 1164 open)",
+        "Comparable basis excl. new (open sites): prev 7,121 → 5,967 (net -1154)"
       ]
     },
     {
@@ -3924,6 +3937,13 @@
         "中国台湾 新增（开放18/141）",
         "中国澳门 新增（开放0/7）",
         "中国香港 新增（开放21/93）"
+      ],
+      "typeEn": "🆕 Newly tracked countries/regions",
+      "itemsEn": [
+        "Mainland China newly added (open 1125/2728)",
+        "Taiwan, China newly added (open 18/141)",
+        "Macao, China newly added (open 0/7)",
+        "Hong Kong, China newly added (open 21/93)"
       ]
     },
     {
@@ -3933,6 +3953,12 @@
         "墨西哥 +2站（开放28→30）",
         "美国 +1站（开放3197→3198）",
         "英国 +2站（开放219→221）"
+      ],
+      "typeEn": "📈 Open sites increased",
+      "itemsEn": [
+        "Mexico +2 sites (open 28→30)",
+        "United States +1 site (open 3197→3198)",
+        "United Kingdom +2 sites (open 219→221)"
       ]
     },
     {
@@ -3943,6 +3969,13 @@
         "台湾地区 -18站",
         "澳大利亚 -1站（开放123→122）",
         "罗马尼亚 -1站（开放28→27）"
+      ],
+      "typeEn": "📉 Open sites decreased",
+      "itemsEn": [
+        "Mainland China −1139 sites",
+        "Taiwan, China −18 sites",
+        "Australia −1 site (open 123→122)",
+        "Romania −1 site (open 28→27)"
       ]
     },
     {
@@ -3955,6 +3988,15 @@
         "中国香港 +93站",
         "墨西哥 +2站",
         "英国 +3站"
+      ],
+      "typeEn": "🏗️ Total sites increased",
+      "itemsEn": [
+        "Mainland China +2728 sites",
+        "Taiwan, China +141 sites",
+        "Macao, China +7 sites",
+        "Hong Kong, China +93 sites",
+        "Mexico +2 sites",
+        "United Kingdom +3 sites"
       ]
     },
     {
@@ -3966,6 +4008,14 @@
         "澳大利亚 -1站",
         "罗马尼亚 -1站",
         "美国 -1站"
+      ],
+      "typeEn": "📉 Total sites decreased",
+      "itemsEn": [
+        "Mainland China −2824 sites",
+        "Taiwan, China −141 sites",
+        "Australia −1 site",
+        "Romania −1 site",
+        "United States −1 site"
       ]
     }
   ],
@@ -3994,5 +4044,16 @@
       "ym": "202608",
       "url": "https://tesla.gann.ing"
     }
-  ]
+  ],
+  "unitLegendEn": {
+    "port": "port",
+    "charging_point": "charging point",
+    "connector": "connector",
+    "gun": "gun",
+    "pile": "stall",
+    "station": "site",
+    "outlet": "outlet",
+    "device": "device",
+    "unit": "unit"
+  }
 }
