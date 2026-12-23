@@ -43,7 +43,10 @@
                     Object.keys(gens.all || {}).forEach(function (k) { A[k] = [gens.all[k].sites || 0, gens.all[k].stalls || 0]; });
                     Object.keys(gens.open || {}).forEach(function (k) { O[k] = [gens.open[k].sites || 0, gens.open[k].stalls || 0]; });
                     var pt = {};
-                    Object.keys(tes.plugTypes || {}).forEach(function (k) { pt[k] = [tes.plugTypes[k].total || 0, tes.plugTypes[k].open || 0]; });
+                    Object.keys(tes.plugTypes || {}).forEach(function (k) {
+                        var pv = tes.plugTypes[k];
+                        pt[k] = Array.isArray(pv) ? [pv[0] || 0, pv[1] || 0] : [(pv && pv.total) || 0, (pv && pv.open) || 0];
+                    });
                     return {
                         name: I18N.name ? I18N.name(meta) || iso : (meta.name || iso),
                         cnName: meta.name || iso,
@@ -123,7 +126,7 @@
         D.regions.forEach(function (region, ridx) {
             var countryList = region.countries.map(function (c) { return esc(c.name); }).join(T('、', ', '));
             var ss = regionSortState[ridx] || { col: null, asc: true };
-            html += '<div class="region-section" id="region-' + ridx + '"><div class="region-header"><span class="icon">' + region.icon + '</span><h2>' + esc(region.name) + '</h2><span class="count">' + region.countries.length + ' ' + T('个国家/地区', 'countries and regions') + '</span></div>';
+            html += '<div class="region-section" id="region-' + ridx + '"><div class="region-header"><span class="icon">' + region.icon + '</span><h2>' + esc(region.name) + '</h2><span class="count">' + region.countries.length + ' ' + T('个国家/地区', 'countries/regions') + '</span></div>';
             html += '<div class="region-countries"><span>' + T('包含：', 'Includes: ') + '</span>' + countryList + '</div>';
             html += '<div class="scroll-hint">' + T('← 左右滑动查看完整数据 →', '← Scroll sideways for the full table →') + '</div><div class="table-scroll"><table class="data-table" data-region="' + ridx + '"><thead><tr>';
             html += '<th>' + T('国家/地区', 'Country/region') + '</th>';
@@ -131,8 +134,8 @@
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'totalStalls\')' + (ss.col === 'totalStalls' ? ' sort-active' : '') + '">' + T('全部充电桩', 'Total stalls') + (ss.col === 'totalStalls' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'open\')' + (ss.col === 'open' ? ' sort-active' : '') + '">' + T('开放站点', 'Open sites') + (ss.col === 'open' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '<th class="sortable" style="text-align:right" onclick="handleSort(' + ridx + ',\'openStalls\')' + (ss.col === 'openStalls' ? ' sort-active' : '') + '">' + T('开放充电桩', 'Open stalls') + (ss.col === 'openStalls' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
-            html += '<th class="sortable pct-cell" title="' + T('开放充电桩 ÷ 全部超充桩', 'Open stalls ÷ all Supercharger stalls') + '" onclick="handleSort(' + ridx + ',\'stallRate\')' + (ss.col === 'stallRate' ? ' sort-active' : '') + '">' + T('开放桩占超充桩比例', 'Stall open rate') + (ss.col === 'stallRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
-            html += '<th class="sortable pct-cell dc-share" title="' + T('开放充电桩 ÷ 当地公共直流充电桩数量', 'Open stalls ÷ public DC chargers in this market') + '" onclick="handleSort(' + ridx + ',\'dcRate\')' + (ss.col === 'dcRate' ? ' sort-active' : '') + '">' + T('开放桩占公共直流桩比例', 'Share of public DC') + (ss.col === 'dcRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
+            html += '<th class="sortable pct-cell" title="' + T('开放充电桩 ÷ 全部超充桩', 'Open stalls ÷ total Supercharger stalls') + '" onclick="handleSort(' + ridx + ',\'stallRate\')' + (ss.col === 'stallRate' ? ' sort-active' : '') + '">' + T('开放桩占超充桩比例', 'Stall open rate') + (ss.col === 'stallRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
+            html += '<th class="sortable pct-cell dc-share" title="' + T('开放充电桩 ÷ 当地公共直流充电桩数量', 'Open stalls ÷ public DC chargers in this country/region') + '" onclick="handleSort(' + ridx + ',\'dcRate\')' + (ss.col === 'dcRate' ? ' sort-active' : '') + '">' + T('开放桩占公共直流桩比例', 'Share of public DC chargers') + (ss.col === 'dcRate' ? '<span class="sort-arrow">' + (ss.asc ? '↑' : '↓') + '</span>' : '') + '</th>';
             html += '</tr></thead><tbody>';
             var countries = region.countries.slice();
             if (ss.col) {
@@ -208,12 +211,12 @@
                 if (dcInfo) {
                     var qmap = { official: T('官方数据', 'Official statistics'), industry: T('行业/第三方', 'Industry / third-party statistics'), estimate: T('估算', 'Estimate') };
                     var qlabel = qmap[dcInfo.quality] || T('数据', 'Data');
-                    html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this market') + '</div>';
-                    html += '<div class="plug-chips"><span class="plug-chip"><span class="pc-name">' + T('公共直流桩', 'Public DC') + '</span><b>' + fmt(dcInfo.dc) + '</b><span class="pc-open">' + T('单位：', 'Unit: ') + (dcInfo.unit || '') + '</span></span></div>';
-                    html += '<div class="dc-meta">' + T('数据来源：', 'Source: ') + '<a href="' + dcInfo.url + '" target="_blank" rel="noopener">' + dcInfo.source + '</a> <span class="dc-badge ' + (dcInfo.quality || '') + '">' + qlabel + '</span> ｜ ' + T('数据截至：', 'Data as of ') + dcInfo.asOf + '</div>';
-                    html += '<div class="dc-note">“' + (dcInfo.note || '') + '”</div></div>';
+                    html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this country/region') + '</div>';
+                    html += '<div class="plug-chips"><span class="plug-chip"><span class="pc-name">' + T('公共直流桩', 'Public DC') + '</span><b>' + fmt(dcInfo.dc) + '</b><span class="pc-open">' + T('单位：', 'Unit: ') + esc(T(dcInfo.unit || '', dcInfo.unitLabelEn || dcInfo.unit || '')) + '</span></span></div>';
+                    html += '<div class="dc-meta">' + T('数据来源：', 'Source: ') + '<a href="' + dcInfo.url + '" target="_blank" rel="noopener">' + esc(T(dcInfo.source || '', dcInfo.sourceEn || dcInfo.source || '')) + '</a> <span class="dc-badge ' + (dcInfo.quality || '') + '">' + qlabel + '</span>' + T(' ｜ ', ' · ') + T('数据截至：', 'Data as of ') + dcInfo.asOf + '</div>';
+                    html += '<div class="dc-note">' + T('“', '') + esc(T(dcInfo.note || '', dcInfo.noteEn || dcInfo.note || '')) + T('”', '') + '</div></div>';
                 } else {
-                    html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this market') + '</div><div class="dc-meta">' + T('暂无数据', 'No data') + '</div></div>';
+                    html += '<div class="dsec dc-sec"><div class="dsec-hd">' + T('当地公共直流充电桩数量', 'Public DC chargers in this country/region') + '</div><div class="dc-meta">' + T('暂无数据', 'No data') + '</div></div>';
                 }
                 html += '</div></td></tr>';
             });

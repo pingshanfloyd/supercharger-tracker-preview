@@ -51,12 +51,15 @@
 
         <section class="section" id="method">
             <h2>How the numbers are counted</h2>
-            <p>We do not re-judge station status. We aggregate public fields from <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a>. The definitions are:</p>
+            <p>We only restate what the source data says; we do not decide for ourselves whether a site is open. Every number on this site is aggregated from public fields in <a href="https://supercharge.info/" target="_blank" rel="noopener noreferrer">supercharge.info</a>. The definitions are:</p>
             <ul>
+                <li><strong>Site:</strong> one Supercharger location, which may hold one or more stalls.</li>
+                <li><strong>Stall:</strong> one charging bay. A site holds several stalls, so the stall count is always larger than the site count.</li>
                 <li><strong>All sites:</strong> every site whose Status is Open, Expanding, Construction, Permit or Plan.</li>
-                <li><strong>Open sites:</strong> those sites flagged <code>otherEVs = True</code>, meaning supercharge.info marks them as open to other-brand electric vehicles.</li>
-                <li><strong>Site open rate:</strong> open sites ÷ all sites × 100%.</li>
-                <li><strong>Open stalls:</strong> the open stalls inside open sites; <strong>stall open rate</strong> = open stalls ÷ all Supercharger stalls × 100%.</li>
+                <li><strong>Open sites:</strong> sites the source data marks as open to other brands (the <code>otherEVs</code> flag in supercharge.info).</li>
+                <li><strong>Site open rate (ref.):</strong> open sites ÷ all sites × 100%. Shown for reference only; the headline measure of this site is the stall open rate.</li>
+                <li><strong>Stall open rate:</strong> open stalls ÷ total Supercharger stalls × 100%.</li>
+                <li><strong>pp:</strong> percentage points, the arithmetic difference between two percentages (73.3% &rarr; 73.5% is +0.2 pp).</li>
                 <li><strong>Regions:</strong> aggregated into Americas, Europe, Asia-Pacific, and Middle East &amp; Africa; Mainland China, Hong Kong China, Taiwan China and Macao China are listed separately.</li>
                 <li><strong>Month-over-month change:</strong> compares the same field with the previous month. When countries or regions are added to coverage this month, the total change includes them; we flag that separately and also give a comparable figure excluding the additions.</li>
                 <li><strong>Data updates:</strong> we sync supercharge.info's data for the previous month at the start of each month. Because of how the source updates, figures may lag behind.</li>

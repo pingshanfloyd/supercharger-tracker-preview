@@ -50,7 +50,7 @@
         },
         stallOpenPct: {
             label: T('桩开放率', 'Stall open rate'),
-            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total supercharger stalls'),
+            desc: T('开放桩 ÷ 超充桩总数', 'Open stalls ÷ total Supercharger stalls'),
             type: 'pct',
             get: (r) => r.stallOpenPct
         },
@@ -624,7 +624,7 @@
         const headers = [
             'ISO2',
             T('国家/地区', 'Country/region'),
-            T('市场', 'Market'),
+            T('市场', 'Region'),
             T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
@@ -696,7 +696,7 @@
             ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = text;
             ctx.font = '700 34px ' + FONT;
-            ctx.fillText(T('超充站开放地图 · ', 'Open supercharger map · ') + reportLabel, 64, 82);
+            ctx.fillText(T('超充站开放地图 · ', 'Open Supercharger map · ') + reportLabel, 64, 82);
 
             ctx.fillStyle = muted;
             ctx.font = '500 20px ' + FONT;

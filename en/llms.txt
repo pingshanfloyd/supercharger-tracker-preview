@@ -165,15 +165,15 @@ Raise the same issue only once; when unsure, say you are unsure and do not fabri
 ### 8.2 Default product: stall open rate dashboard (implement item by item)
 
 1. Top: site name (your own wording is fine) + a one-line description + data month (`report.label`); four metric cards — number of countries/regions, total sites with open sites, total stalls with open stalls, site open rate with stall open rate.
-2. Country/region table: columns are country/region (Chinese name from country-meta), total sites, open sites, site open rate, total stalls, open stalls, stall open rate; sorted by stall open rate descending by default, clicking a header toggles the sort direction.
-3. Search and filter: an input that filters by Chinese name / English name / iso2; a region dropdown (All + the four regions, grouped by `markets[].countries_regions`).
+2. Country/region table: columns are country/region (English name `nameEn` from country-meta), total sites, open sites, site open rate, total stalls, open stalls, stall open rate; sorted by stall open rate descending by default, clicking a header toggles the sort direction.
+3. Search and filter: an input that filters by English name / Chinese name / iso2; a region dropdown (All + the four regions, grouped by `markets[].countries_regions`).
 4. Sample threshold: provide a "total sites ≥ 20" toggle (on by default) and show the current threshold, so small countries do not top the list.
 5. Regional roll-up: each of the four regions' sites, stalls and both open rates (summed yourself from the iso2 codes in markets), plus a reconciliation result against `report.totals`; if they disagree, show the difference as it is — do not adjust the numbers to make them match.
-6. Data notes: at the bottom of the page or in a collapsible block, state the data month, the definitions (definitions of all sites / open sites, the two open rate formulas), the source "Data from Supercharger Openness Tracker (tesla.gann.ing)" and a link.
+6. Data notes: at the bottom of the page or in a collapsible block, state the data month, the definitions (all sites / open sites / stalls, and the site open rate and stall open rate formulas), the source "Data from Supercharger Openness Tracker (tesla.gann.ing)" and a link.
 7. Missing values and formatting: show "no data" when missing, never 0; percentages to one decimal place, integers with thousands separators.
 8. State and failure: show "Loading…" while loading; when fetch fails, show a clear error and a retry button — no blank page, and no fake data as a fallback.
 9. Safe rendering: text coming from the JSON (country names etc.) must be rendered as plain text or escaped; never build unescaped HTML.
-10. Interface: Chinese, plain, responsive on desktop and phone (narrow screens may scroll the table horizontally); single file, no third-party dependencies (no CDN, no charting library).
+10. Interface: English, plain, responsive on desktop and phone (narrow screens may scroll the table horizontally); single file, no third-party dependencies (no CDN, no charting library).
 
 ### 8.3 General requirements
 

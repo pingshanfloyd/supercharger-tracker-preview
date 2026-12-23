@@ -55,7 +55,7 @@
             get: (r) => r.stallOpenPct
         },
         publicDcSharePct: {
-            label: T('开放桩占公共直流桩比例', 'Share of public DC'),
+            label: T('开放桩占公共直流桩比例', 'Share of public DC chargers'),
             desc: T('开放桩 ÷ 当地公共直流桩数量（含全部品牌）', 'Open stalls ÷ local public DC chargers (all brands)'),
             type: 'pct',
             get: (r) => r.publicDcSharePct
@@ -87,7 +87,7 @@
             tip: '#countryRateTooltip'
         },
         publicDcSharePct: {
-            label: T('开放桩占公共直流桩比例', 'Share of public DC'),
+            label: T('开放桩占公共直流桩比例', 'Share of public DC chargers'),
             type: 'pct',
             svg: '#countryShareChart',
             stage: '#countryShareStage',
@@ -554,7 +554,7 @@
                 `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${r.color}"></span>${r.label}</span>` +
                 `<span class="tt-val">${r.value}${r.delta ? `<span class="tt-delta">${r.delta}</span>` : ''}</span></div>`
             )).join('') +
-            `<div class="tt-sub">${T('超充桩月度快照', 'Monthly supercharger snapshot')}</div>`;
+            `<div class="tt-sub">${T('超充桩月度快照', 'Monthly Supercharger snapshot')}</div>`;
         tip.hidden = false;
 
         const [px, py] = d3.pointer(event, stage);
@@ -604,7 +604,7 @@
         $('#rankSub').textContent = `${metric.label} · ${marketLabel}` +
             `${state.search ? T(` · 搜索“${state.search}”`, ` · search "${state.search}"`) : ''}` +
             T(` · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`,
-                ` · ${total} in total${rows.length < total ? `, showing top ${rows.length}` : ''}`);
+                ` · ${total} in total${rows.length < total ? `, showing the top ${rows.length}` : ''}`);
         $('#rankLegend').innerHTML = `<span class="legend-note">${metric.desc}${metric.type === 'pct' ? T('（单位：%）', ' (unit: %)') : T('（单位：桩）', ' (unit: stalls)')}</span>`;
         $('#rankFoot').textContent = T(`数据截至 ${reportLabelText()} · 悬停条形查看四项指标与公共直流桩数量`,
             `Data as of ${reportLabelText()} · hover a bar to see all four metrics and the public DC charger count`);
@@ -1289,7 +1289,7 @@
         const marketLabel = state.market === 'all' ? T('全部市场', 'All regions') : marketText(state.market);
         const subtitle = T(
             `${metric.label} · 数据截至 ${reportLabelText()} · ${marketLabel}${state.search ? ` · 搜索“${state.search}”` : ''} · 共 ${total} 个${rows.length < total ? `，显示前 ${rows.length} 个` : ''}`,
-            `${metric.label} · data as of ${reportLabelText()} · ${marketLabel}${state.search ? ` · search "${state.search}"` : ''} · ${total} in total${rows.length < total ? `, showing top ${rows.length}` : ''}`
+            `${metric.label} · data as of ${reportLabelText()} · ${marketLabel}${state.search ? ` · search "${state.search}"` : ''} · ${total} in total${rows.length < total ? `, showing the top ${rows.length}` : ''}`
         );
 
         svgToPng(svgEl, canvas, (img) => {
@@ -1319,7 +1319,7 @@
             T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
-            T('开放桩占公共直流桩比例(%)', 'Share of public DC (%)'),
+            T('开放桩占公共直流桩比例(%)', 'Share of public DC chargers (%)'),
             T('公共直流桩数量', 'Public DC chargers'),
             T('公共直流桩单位', 'Public DC charger unit'),
             T('公共直流桩更新日期', 'Public DC chargers updated'),
@@ -1458,7 +1458,7 @@
             T('超充桩总数', 'Total stalls'),
             T('开放桩数量', 'Open stalls'),
             T('桩开放率(%)', 'Stall open rate (%)'),
-            T('开放桩占公共直流桩比例(%)', 'Share of public DC (%)')
+            T('开放桩占公共直流桩比例(%)', 'Share of public DC chargers (%)')
         ]];
         state.countryMonths.forEach((m) => {
             state.countrySelected.forEach((iso) => {

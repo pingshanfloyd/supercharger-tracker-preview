@@ -12,7 +12,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/austria",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 9,451；AC 充电点 21,896（EAFO 2026年10月口径）"
+      "note": "DC 充电点 9,451；AC 充电点 21,896（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 9,451; AC charging points 21,896 (EAFO, Oct 2026)."
     },
     "比利时": {
       "dc": 9142,
@@ -21,7 +24,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/belgium",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 9,142；AC 充电点 112,750（EAFO 2026年10月口径）"
+      "note": "DC 充电点 9,142；AC 充电点 112,750（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 9,142; AC charging points 112,750 (EAFO, Oct 2026)."
     },
     "保加利亚": {
       "dc": 2166,
@@ -30,7 +36,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/bulgaria",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 2,166；AC 充电点 2,420（EAFO 2026年10月口径）"
+      "note": "DC 充电点 2,166；AC 充电点 2,420（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 2,166; AC charging points 2,420 (EAFO, Oct 2026)."
     },
     "克罗地亚": {
       "dc": 1134,
@@ -39,7 +48,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/croatia",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,134；AC 充电点 1,508（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,134；AC 充电点 1,508（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,134; AC charging points 1,508 (EAFO, Oct 2026)."
     },
     "捷克": {
       "dc": 2882,
@@ -48,7 +60,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/czech-republic",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 2,882；AC 充电点 4,849（EAFO 2026年10月口径）"
+      "note": "DC 充电点 2,882；AC 充电点 4,849（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 2,882; AC charging points 4,849 (EAFO, Oct 2026)."
     },
     "丹麦": {
       "dc": 10259,
@@ -57,7 +72,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/denmark",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 10,259；AC 充电点 43,824（EAFO 2026年10月口径）"
+      "note": "DC 充电点 10,259；AC 充电点 43,824（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 10,259; AC charging points 43,824 (EAFO, Oct 2026)."
     },
     "爱沙尼亚": {
       "dc": 1437,
@@ -66,7 +84,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/estonia",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,437；AC 充电点 934（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,437；AC 充电点 934（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,437; AC charging points 934 (EAFO, Oct 2026)."
     },
     "芬兰": {
       "dc": 5465,
@@ -75,7 +96,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/finland",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 5,465；AC 充电点 12,223（EAFO 2026年10月口径）"
+      "note": "DC 充电点 5,465；AC 充电点 12,223（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 5,465; AC charging points 12,223 (EAFO, Oct 2026)."
     },
     "法国": {
       "dc": 47981,
@@ -84,7 +108,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/france",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 47,981；AC 充电点 161,190（EAFO 2026年10月口径）"
+      "note": "DC 充电点 47,981；AC 充电点 161,190（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 47,981; AC charging points 161,190 (EAFO, Oct 2026)."
     },
     "德国": {
       "dc": 60292,
@@ -93,7 +120,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/germany",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 60,292；AC 充电点 166,405（EAFO 2026年10月口径）"
+      "note": "DC 充电点 60,292；AC 充电点 166,405（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 60,292; AC charging points 166,405 (EAFO, Oct 2026)."
     },
     "希腊": {
       "dc": 2025,
@@ -102,7 +132,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/greece",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 2,025；AC 充电点 6,212（EAFO 2026年10月口径）"
+      "note": "DC 充电点 2,025；AC 充电点 6,212（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 2,025; AC charging points 6,212 (EAFO, Oct 2026)."
     },
     "匈牙利": {
       "dc": 1706,
@@ -111,7 +144,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/hungary",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,706；AC 充电点 3,162（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,706；AC 充电点 3,162（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,706; AC charging points 3,162 (EAFO, Oct 2026)."
     },
     "爱尔兰": {
       "dc": 1708,
@@ -120,7 +156,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/ireland",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,708；AC 充电点 2,829（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,708；AC 充电点 2,829（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,708; AC charging points 2,829 (EAFO, Oct 2026)."
     },
     "意大利": {
       "dc": 19332,
@@ -129,7 +168,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/italy",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 19,332；AC 充电点 58,978（EAFO 2026年10月口径）"
+      "note": "DC 充电点 19,332；AC 充电点 58,978（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 19,332; AC charging points 58,978 (EAFO, Oct 2026)."
     },
     "拉脱维亚": {
       "dc": 1434,
@@ -138,7 +180,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/latvia",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,434；AC 充电点 955（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,434；AC 充电点 955（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,434; AC charging points 955 (EAFO, Oct 2026)."
     },
     "立陶宛": {
       "dc": 2519,
@@ -147,7 +192,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/lithuania",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 2,519；AC 充电点 4,139（EAFO 2026年10月口径）"
+      "note": "DC 充电点 2,519；AC 充电点 4,139（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 2,519; AC charging points 4,139 (EAFO, Oct 2026)."
     },
     "卢森堡": {
       "dc": 626,
@@ -156,7 +204,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/luxembourg",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 626；AC 充电点 3,487（EAFO 2026年10月口径）"
+      "note": "DC 充电点 626；AC 充电点 3,487（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 626; AC charging points 3,487 (EAFO, Oct 2026)."
     },
     "荷兰": {
       "dc": 8261,
@@ -165,7 +216,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/netherlands",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 8,261；AC 充电点 243,991（EAFO 2026年10月口径）"
+      "note": "DC 充电点 8,261；AC 充电点 243,991（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 8,261; AC charging points 243,991 (EAFO, Oct 2026)."
     },
     "波兰": {
       "dc": 7345,
@@ -174,7 +228,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/poland",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 7,345；AC 充电点 8,317（EAFO 2026年10月口径）"
+      "note": "DC 充电点 7,345；AC 充电点 8,317（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 7,345; AC charging points 8,317 (EAFO, Oct 2026)."
     },
     "葡萄牙": {
       "dc": 6513,
@@ -183,7 +240,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/portugal",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 6,513；AC 充电点 11,440（EAFO 2026年10月口径）"
+      "note": "DC 充电点 6,513；AC 充电点 11,440（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 6,513; AC charging points 11,440 (EAFO, Oct 2026)."
     },
     "罗马尼亚": {
       "dc": 5607,
@@ -192,7 +252,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/romania",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 5,607；AC 充电点 5,965（EAFO 2026年10月口径）"
+      "note": "DC 充电点 5,607；AC 充电点 5,965（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 5,607; AC charging points 5,965 (EAFO, Oct 2026)."
     },
     "斯洛伐克": {
       "dc": 1825,
@@ -201,7 +264,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/slovakia",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 1,825；AC 充电点 2,567（EAFO 2026年10月口径）"
+      "note": "DC 充电点 1,825；AC 充电点 2,567（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 1,825; AC charging points 2,567 (EAFO, Oct 2026)."
     },
     "斯洛文尼亚": {
       "dc": 664,
@@ -210,7 +276,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/slovenia",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 664；AC 充电点 2,534（EAFO 2026年10月口径）"
+      "note": "DC 充电点 664；AC 充电点 2,534（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 664; AC charging points 2,534 (EAFO, Oct 2026)."
     },
     "西班牙": {
       "dc": 14166,
@@ -219,7 +288,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/spain",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 14,166；AC 充电点 36,372（EAFO 2026年10月口径）"
+      "note": "DC 充电点 14,166；AC 充电点 36,372（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 14,166; AC charging points 36,372 (EAFO, Oct 2026)."
     },
     "瑞典": {
       "dc": 12096,
@@ -228,7 +300,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/sweden",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 12,096；AC 充电点 55,001（EAFO 2026年10月口径）"
+      "note": "DC 充电点 12,096；AC 充电点 55,001（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 12,096; AC charging points 55,001 (EAFO, Oct 2026)."
     },
     "冰岛": {
       "dc": 887,
@@ -237,7 +312,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/iceland",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 887；AC 充电点 2,623（EAFO 2026年10月口径）"
+      "note": "DC 充电点 887；AC 充电点 2,623（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 887; AC charging points 2,623 (EAFO, Oct 2026)."
     },
     "挪威": {
       "dc": 12573,
@@ -246,7 +324,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/norway",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 12,573；AC 充电点 15,625（EAFO 2026年10月口径）"
+      "note": "DC 充电点 12,573；AC 充电点 15,625（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 12,573; AC charging points 15,625 (EAFO, Oct 2026)."
     },
     "瑞士": {
       "dc": 5219,
@@ -255,7 +336,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/switzerland",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 5,219；AC 充电点 15,811（EAFO 2026年10月口径）"
+      "note": "DC 充电点 5,219；AC 充电点 15,811（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 5,219; AC charging points 15,811 (EAFO, Oct 2026)."
     },
     "土耳其": {
       "dc": 19024,
@@ -264,7 +348,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/turkey",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 19,024；AC 充电点 22,658（EAFO 2026年10月口径）"
+      "note": "DC 充电点 19,024；AC 充电点 22,658（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 19,024; AC charging points 22,658 (EAFO, Oct 2026)."
     },
     "英国": {
       "dc": 25594,
@@ -273,7 +360,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/united-kingdom",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 25,594；AC 充电点 89,095（EAFO 2026年10月口径）"
+      "note": "DC 充电点 25,594；AC 充电点 89,095（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 25,594; AC charging points 89,095 (EAFO, Oct 2026)."
     },
     "列支敦士登": {
       "dc": 33,
@@ -282,7 +372,10 @@ window.PUBLIC_DC = {
       "url": "https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/liechtenstein",
       "asOf": "2026-10",
       "quality": "official",
-      "note": "DC 充电点 33；AC 充电点 96（EAFO 2026年10月口径）"
+      "note": "DC 充电点 33；AC 充电点 96（EAFO 2026年10月口径）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "EAFO (European Alternative Fuels Observatory)",
+      "noteEn": "DC charging points 33; AC charging points 96 (EAFO, Oct 2026)."
     },
     "美国": {
       "dc": 82110,
@@ -291,7 +384,10 @@ window.PUBLIC_DC = {
       "url": "https://afdc.energy.gov/stations/states",
       "asOf": "2026-12-16",
       "quality": "official",
-      "note": "DC Fast 端口 82,110；Level 2 185,685；Level 1 643；总端口 268,450（84,905 个站点，不含住宅充电；AFDC 页面 2026-12-16）"
+      "note": "DC Fast 端口 82,110；Level 2 185,685；Level 1 643；总端口 268,450（84,905 个站点，不含住宅充电；AFDC 页面 2026-12-16）",
+      "unitLabelEn": "ports",
+      "sourceEn": "U.S. DOE Alternative Fuels Data Center (AFDC)",
+      "noteEn": "DC Fast ports 82,110; Level 2 185,685; Level 1 643; 268,450 ports in total (84,905 stations, excluding residential charging; AFDC page, 2026-12-16)."
     },
     "加拿大": {
       "dc": 9615,
@@ -300,7 +396,10 @@ window.PUBLIC_DC = {
       "url": "https://parenapp.webflow.io/reports/canadian-ev-fast-charging-q3-2026",
       "asOf": "2026-09-30",
       "quality": "industry",
-      "note": "公共直流快充端口 9,615，2,740 站；官方 NRCan 充电站定位器截至 2025 年底为 8,431 个 DCFC 端口"
+      "note": "公共直流快充端口 9,615，2,740 站；官方 NRCan 充电站定位器截至 2025 年底为 8,431 个 DCFC 端口",
+      "unitLabelEn": "ports",
+      "sourceEn": "Paren, Canadian EV Fast Charging Q3 2026",
+      "noteEn": "9,615 public DC fast-charging ports at 2,740 sites; the official NRCan charging station locator counted 8,431 DCFC ports at the end of 2025."
     },
     "墨西哥": {
       "dc": 1733,
@@ -309,7 +408,10 @@ window.PUBLIC_DC = {
       "url": "https://evdancepoint.com/2026/10/26/mexico-62883-charging-connections-q3-2026/",
       "asOf": "2026-09-30",
       "quality": "industry",
-      "note": "公共 DC 1,733（497 个站点）；公共 AC 3,150；公共合计 4,883 连接位"
+      "note": "公共 DC 1,733（497 个站点）；公共 AC 3,150；公共合计 4,883 连接位",
+      "unitLabelEn": "connectors",
+      "sourceEn": "EMA, Electromobility Barometer Q3 2026",
+      "noteEn": "1,733 public DC connectors (497 sites); 3,150 public AC; 4,883 public connectors in total."
     },
     "智利": {
       "dc": 423,
@@ -318,7 +420,10 @@ window.PUBLIC_DC = {
       "url": "https://www.cargadorespublicos.cl/",
       "asOf": "2026-12-03",
       "quality": "industry",
-      "note": "SEC 公共平台口径：DC 423 个连接器（快充 289 + 超快 134）；全国公共连接器 2,366；ANAC 2026-07 申报口径为 2,257 点中 DC 766，统计对象不同"
+      "note": "SEC 公共平台口径：DC 423 个连接器（快充 289 + 超快 134）；全国公共连接器 2,366；ANAC 2026-07 申报口径为 2,257 点中 DC 766，统计对象不同",
+      "unitLabelEn": "connectors",
+      "sourceEn": "SEC public charging platform / InfoByData",
+      "noteEn": "SEC public platform: 423 DC connectors (289 fast + 134 ultra-fast); 2,366 public connectors nationwide; ANAC's July 2026 filing reports 766 DC out of 2,257 points, a different unit of count."
     },
     "哥伦比亚": {
       "dc": 130,
@@ -327,7 +432,10 @@ window.PUBLIC_DC = {
       "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
       "asOf": "2025-12-31",
       "quality": "industry",
-      "note": "IEA 2025 年底：fast 130，ultra-fast 无；全国公共充电点 1,330（slow 1,200）"
+      "note": "IEA 2025 年底：fast 130，ultra-fast 无；全国公共充电点 1,330（slow 1,200）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "IEA, Global EV Outlook 2026",
+      "noteEn": "IEA, end-2025: 130 fast, no ultra-fast; 1,330 public charging points nationwide (1,200 slow)."
     },
     "乌拉圭": {
       "dc": 367,
@@ -336,7 +444,10 @@ window.PUBLIC_DC = {
       "url": "https://www.gub.uy/presidencia/comunicacion/noticias/cargadores-ute-malvin-movilidad-sanchez-cabrera",
       "asOf": "2026-09",
       "quality": "official",
-      "note": "UTE 网络活跃公共充电点 531 = DC 367 + AC 164（覆盖 19 省 180 地）；仅 UTE 网络口径，不含私营公共网络"
+      "note": "UTE 网络活跃公共充电点 531 = DC 367 + AC 164（覆盖 19 省 180 地）；仅 UTE 网络口径，不含私营公共网络",
+      "unitLabelEn": "charging points",
+      "sourceEn": "UTE (Uruguay's state electricity utility)",
+      "noteEn": "531 active public charging points on the UTE network = 367 DC + 164 AC (19 departments, 180 locations); UTE network only, excluding private public-access networks."
     },
     "新西兰": {
       "dc": 1180,
@@ -345,7 +456,10 @@ window.PUBLIC_DC = {
       "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
       "asOf": "2025-12-31",
       "quality": "industry",
-      "note": "IEA 2025 年底：fast 910 + ultra-fast 270 = 1,180；公共充电点合计 1,470（slow 290）"
+      "note": "IEA 2025 年底：fast 910 + ultra-fast 270 = 1,180；公共充电点合计 1,470（slow 290）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "IEA, Global EV Outlook 2026",
+      "noteEn": "IEA, end-2025: 910 fast + 270 ultra-fast = 1,180; 1,470 public charging points in total (290 slow)."
     },
     "韩国": {
       "dc": 56599,
@@ -354,7 +468,10 @@ window.PUBLIC_DC = {
       "url": "https://m.etnews.com/20261110000317",
       "asOf": "2026-11",
       "quality": "official",
-      "note": "全国已安装快充（≥50kW）56,599 台，含少量非公共；充电器总数 543,037 台；公共快充约 53,153 台（evplace 2026-08 第三方）"
+      "note": "全国已安装快充（≥50kW）56,599 台，含少量非公共；充电器总数 543,037 台；公共快充约 53,153 台（evplace 2026-08 第三方）",
+      "unitLabelEn": "units",
+      "sourceEn": "Korea Ministry of Climate, Energy and Environment / Clean Car Portal (via etnews, 2026-11-10)",
+      "noteEn": "56,599 fast chargers (50 kW or above) installed nationwide, including a small number of non-public ones; 543,037 chargers in total; about 53,153 public fast chargers (evplace, Aug 2026, third-party)."
     },
     "澳大利亚": {
       "dc": 5417,
@@ -363,7 +480,10 @@ window.PUBLIC_DC = {
       "url": "https://electricvehiclecouncil.com.au/wp-content/uploads/2026/09/1-Summary_FINAL.pdf",
       "asOf": "2026-06-30",
       "quality": "industry",
-      "note": "公共 DC 连接器 5,417，DC 地点 1,562；全国公共连接器 11,602"
+      "note": "公共 DC 连接器 5,417，DC 地点 1,562；全国公共连接器 11,602",
+      "unitLabelEn": "connectors",
+      "sourceEn": "Electric Vehicle Council, Australia's EV Transition at a Glance",
+      "noteEn": "5,417 public DC connectors at 1,562 DC locations; 11,602 public connectors nationwide."
     },
     "印度": {
       "dc": 33000,
@@ -372,7 +492,10 @@ window.PUBLIC_DC = {
       "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
       "asOf": "2025-12-31",
       "quality": "industry",
-      "note": "IEA 2025 年底：fast 3.1 万 + ultra-fast 0.2 万 = 3.3 万充电点；印度重工业部 2026-07 另称 52,718 个公共站中 16,561 个配快充（单位为站）"
+      "note": "IEA 2025 年底：fast 3.1 万 + ultra-fast 0.2 万 = 3.3 万充电点；印度重工业部 2026-07 另称 52,718 个公共站中 16,561 个配快充（单位为站）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "IEA, Global EV Outlook 2026",
+      "noteEn": "IEA, end-2025: 31,000 fast + 2,000 ultra-fast = 33,000 charging points; India's Ministry of Heavy Industries said in July 2026 that 16,561 of 52,718 public stations have fast charging (counted in stations)."
     },
     "中国内地": {
       "dc": 2377350,
@@ -381,7 +504,10 @@ window.PUBLIC_DC = {
       "url": "http://www.nea.gov.cn/20261120/b5c5d572988c4171982367855f9a1b26/c.html",
       "asOf": "2026-10-31",
       "quality": "estimate",
-      "note": "公共充电枪 528.3 万（NEA 2026-10），官方未拆分交直流；按约 45% 为公共直流枪估算 DC≈237.7 万"
+      "note": "公共充电枪 528.3 万（NEA 2026-10），官方未拆分交直流；按约 45% 为公共直流枪估算 DC≈237.7 万",
+      "unitLabelEn": "guns",
+      "sourceEn": "National Energy Administration (NEA), national charging infrastructure data, Oct 2026",
+      "noteEn": "5.283 million public charging guns (NEA, Oct 2026); the official data does not split AC and DC, so DC is estimated at about 2.377 million assuming roughly 45% are DC guns."
     },
     "中国香港": {
       "dc": 3590,
@@ -390,7 +516,10 @@ window.PUBLIC_DC = {
       "url": "https://www.info.gov.hk/gia/general/202610/28/P2026102800312.htm",
       "asOf": "2026-09-30",
       "quality": "official",
-      "note": "快速 3,291 + 高速 299 = 3,590；公共充电桩共 18,090（含中速 11,666）"
+      "note": "快速 3,291 + 高速 299 = 3,590；公共充电桩共 18,090（含中速 11,666）",
+      "unitLabelEn": "units",
+      "sourceEn": "Hong Kong Environment and Ecology Bureau / EPD (Legislative Council reply)",
+      "noteEn": "3,291 quick + 299 fast = 3,590; 18,090 public charging points in total (including 11,666 medium-speed)."
     },
     "马来西亚": {
       "dc": 2349,
@@ -399,7 +528,10 @@ window.PUBLIC_DC = {
       "url": "https://www.thestar.com.my/business/business-news/2026/11/16/govt-looking-at-various-ways-to-expedite-ev-charging-infrastructure-development",
       "asOf": "2026-09-30",
       "quality": "official",
-      "note": "公共充电站 7,341 个 = AC 4,992 + DC 2,349"
+      "note": "公共充电站 7,341 个 = AC 4,992 + DC 2,349",
+      "unitLabelEn": "guns",
+      "sourceEn": "MITI (via The Star / Bernama, 2026-11-16)",
+      "noteEn": "7,341 public charging points = 4,992 AC + 2,349 DC."
     },
     "中国台湾": {
       "dc": 4188,
@@ -408,7 +540,10 @@ window.PUBLIC_DC = {
       "url": "https://cars.tvbs.com.tw/car-news/341830",
       "asOf": "2026-07-31",
       "quality": "official",
-      "note": "公共充电枪 16,280 = AC 12,092 + DC 4,188"
+      "note": "公共充电枪 16,280 = AC 12,092 + DC 4,188",
+      "unitLabelEn": "guns",
+      "sourceEn": "Taiwan Ministry of Transportation and Communications statistics (via TVBS)",
+      "noteEn": "16,280 public charging guns = 12,092 AC + 4,188 DC."
     },
     "新加坡": {
       "dc": 3200,
@@ -417,7 +552,10 @@ window.PUBLIC_DC = {
       "url": "https://www.mot.gov.sg/news-resources/newsroom/electric-vehicle-charger-breakdown-by-ac-versus-dc-type-and-kilowatt-rating/",
       "asOf": "2026-02-03",
       "quality": "official",
-      "note": "约 28,300 个充电点 = AC 24,900 + DC 3,200 + 换电 200；90%+ 的 DC 为 50kW 及以上"
+      "note": "约 28,300 个充电点 = AC 24,900 + DC 3,200 + 换电 200；90%+ 的 DC 为 50kW 及以上",
+      "unitLabelEn": "charging points",
+      "sourceEn": "Singapore Ministry of Transport (MOT) written parliamentary reply",
+      "noteEn": "About 28,300 charging points = 24,900 AC + 3,200 DC + 200 battery-swap; 90%+ of DC is 50 kW or above."
     },
     "日本": {
       "dc": 12000,
@@ -426,7 +564,10 @@ window.PUBLIC_DC = {
       "url": "https://ev.isep.or.jp/wp-content/uploads/2026/10/LGEVGuideline2026.pdf",
       "asOf": "2025-03-31",
       "quality": "official",
-      "note": "2024 年度末急速充电器约 1.2 万口；普通充电器约 5.6 万口（含基础/目的地充电）；IEA 2025 年底 fast 11,000"
+      "note": "2024 年度末急速充电器约 1.2 万口；普通充电器约 5.6 万口（含基础/目的地充电）；IEA 2025 年底 fast 11,000",
+      "unitLabelEn": "outlets",
+      "sourceEn": "Japan Ministry of Economy, Trade and Industry statistics (cited in ISEP 2026 guide)",
+      "noteEn": "About 12,000 fast chargers at the end of FY2024; about 56,000 standard chargers (including base/destination charging); IEA reports 11,000 fast chargers at end-2025."
     },
     "泰国": {
       "dc": 9753,
@@ -435,7 +576,10 @@ window.PUBLIC_DC = {
       "url": "https://thai.news/news/economy/evat-20-partners-ev-charging-roaming",
       "asOf": "2026-09-30",
       "quality": "industry",
-      "note": "公共充电 15,290 枪，其中 DC 9,753 枪；共 5,021 个站点"
+      "note": "公共充电 15,290 枪，其中 DC 9,753 枪；共 5,021 个站点",
+      "unitLabelEn": "guns",
+      "sourceEn": "EVAT (Electric Vehicle Association of Thailand), via thai.news",
+      "noteEn": "15,290 public charging guns, of which 9,753 are DC; 5,021 sites in total."
     },
     "中国澳门": {
       "dc": 246,
@@ -444,7 +588,10 @@ window.PUBLIC_DC = {
       "url": "https://ev.cem-macau.com/en/News",
       "asOf": "2026-11-25",
       "quality": "official",
-      "note": "公共停车场及街道 1,622 桩 = 快充 246 + 中充 10 + 慢充 1,366（CEM 英文页面 2026-11-25；中文页 2026-08-05 为 1,578/217）"
+      "note": "公共停车场及街道 1,622 桩 = 快充 246 + 中充 10 + 慢充 1,366（CEM 英文页面 2026-11-25；中文页 2026-08-05 为 1,578/217）",
+      "unitLabelEn": "chargers",
+      "sourceEn": "CEM (Macao electricity utility) website FAQ",
+      "noteEn": "1,622 chargers in public car parks and on streets = 246 fast + 10 medium + 1,366 slow (CEM English page, 2026-11-25; the Chinese page of 2026-08-05 shows 1,578 / 217)."
     },
     "菲律宾": {
       "dc": 340,
@@ -453,7 +600,10 @@ window.PUBLIC_DC = {
       "url": "https://ridenetwork.ph/ridenetwork-ph-expands-national-ev-directory/",
       "asOf": "2026-12-14",
       "quality": "industry",
-      "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）"
+      "note": "340 个 DC 快充点（153 个地点）；DOE 2026-03 官方口径为 260 DC（1,569 点含换电）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "RideNetwork.ph (based on the DOE registry)",
+      "noteEn": "340 DC fast-charging points (153 locations); the DOE's official March 2026 figure is 260 DC (1,569 points including battery swap)."
     },
     "阿联酋": {
       "dc": 1250,
@@ -462,7 +612,10 @@ window.PUBLIC_DC = {
       "url": "https://www.wam.ae/en/article/c2epfg5-uae-tops-gcc-electric-mobility-readiness-report",
       "asOf": "2026-09",
       "quality": "industry",
-      "note": "约 2,800 个公共充电点，其中约 1,250 个 DC；DEWA 迪拜 1,860+ 个（2026-01）"
+      "note": "约 2,800 个公共充电点，其中约 1,250 个 DC；DEWA 迪拜 1,860+ 个（2026-01）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "Arthur D. Little, GEMRIX 2026 (via WAM)",
+      "noteEn": "About 2,800 public charging points, of which about 1,250 are DC; DEWA in Dubai reports 1,860+ (Jan 2026)."
     },
     "沙特阿拉伯": {
       "dc": 260,
@@ -471,7 +624,10 @@ window.PUBLIC_DC = {
       "url": "https://eviq.sa/en",
       "asOf": "2026-12",
       "quality": "industry",
-      "note": "EVIQ 网络 11 城市/56 地点/134 充电器/260 枪；仅为 EVIQ 单一运营商口径，沙特全国公共点第三方估计约 2,800"
+      "note": "EVIQ 网络 11 城市/56 地点/134 充电器/260 枪；仅为 EVIQ 单一运营商口径，沙特全国公共点第三方估计约 2,800",
+      "unitLabelEn": "guns",
+      "sourceEn": "EVIQ website",
+      "noteEn": "EVIQ network: 11 cities / 56 locations / 134 chargers / 260 guns; this is EVIQ alone, while third-party estimates put Saudi Arabia's total public points at about 2,800."
     },
     "摩洛哥": {
       "dc": 100,
@@ -480,7 +636,10 @@ window.PUBLIC_DC = {
       "url": "https://atlasrecharge.com/bornes/recharge-rapide",
       "asOf": "2026-12-07",
       "quality": "industry",
-      "note": "在运营 297 桩中 100 个为 ≥50kW（DC）"
+      "note": "在运营 297 桩中 100 个为 ≥50kW（DC）",
+      "unitLabelEn": "chargers",
+      "sourceEn": "Atlas Recharge (Morocco charging map)",
+      "noteEn": "100 of the 297 chargers in operation are 50 kW or above (DC)."
     },
     "约旦": {
       "dc": 242,
@@ -489,7 +648,10 @@ window.PUBLIC_DC = {
       "url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
       "asOf": "2025-12-31",
       "quality": "industry",
-      "note": "IEA 2025 年底：fast 230 + ultra-fast 12 = 242；公共充电点合计 892（slow 650）"
+      "note": "IEA 2025 年底：fast 230 + ultra-fast 12 = 242；公共充电点合计 892（slow 650）",
+      "unitLabelEn": "charging points",
+      "sourceEn": "IEA, Global EV Outlook 2026",
+      "noteEn": "IEA, end-2025: 230 fast + 12 ultra-fast = 242; 892 public charging points in total (650 slow)."
     },
     "卡塔尔": {
       "dc": 300,
@@ -498,7 +660,10 @@ window.PUBLIC_DC = {
       "url": "https://qatarsteps.com/en/guides/ev-charging",
       "asOf": "2025-08",
       "quality": "official",
-      "note": "2025-08 已超过 300 个快充桩；2030 年目标 1,000"
+      "note": "2025-08 已超过 300 个快充桩；2030 年目标 1,000",
+      "unitLabelEn": "fast chargers",
+      "sourceEn": "KAHRAMAA / Tarsheed (Qatar), cited by QatarSteps",
+      "noteEn": "More than 300 fast chargers as of August 2025; target of 1,000 by 2030."
     },
     "塞尔维亚": {
       "dc": 120,
@@ -507,7 +672,10 @@ window.PUBLIC_DC = {
       "url": "https://www.blokvolt.rs/mapa/",
       "asOf": "2026",
       "quality": "estimate",
-      "note": "约 400 个公共充电桩，未拆分交直流；按 30% 估算 DC≈120"
+      "note": "约 400 个公共充电桩，未拆分交直流；按 30% 估算 DC≈120",
+      "unitLabelEn": "chargers",
+      "sourceEn": "BlokVolt charging map (Serbia)",
+      "noteEn": "About 400 public chargers with no AC/DC split; DC estimated at about 120 assuming 30%."
     },
     "哈萨克斯坦": {
       "dc": 62,
@@ -516,7 +684,10 @@ window.PUBLIC_DC = {
       "url": "https://ortcom.kz/ru/novosti/1788844825",
       "asOf": "2026-09",
       "quality": "official",
-      "note": "主要公路沿线 62 座 EV 充电站（13 地区，60–320kW）；仅国道/干线口径，不含城市公共站；第三方地图 eDrive.kz 约 295 站"
+      "note": "主要公路沿线 62 座 EV 充电站（13 地区，60–320kW）；仅国道/干线口径，不含城市公共站；第三方地图 eDrive.kz 约 295 站",
+      "unitLabelEn": "sites",
+      "sourceEn": "Kazakhstan Ministry of Transport",
+      "noteEn": "62 EV charging stations along major highways (13 regions, 60-320 kW); trunk-road stations only, excluding urban public stations; the third-party map eDrive.kz lists about 295 stations."
     },
     "以色列": {
       "dc": 1600,
@@ -525,7 +696,10 @@ window.PUBLIC_DC = {
       "url": "https://govil.ai/datasets/%D7%A2%D7%9E%D7%93%D7%95%D7%AA-%D7%98%D7%A2%D7%99%D7%A0%D7%94-%D7%9C%D7%A8%D7%9B%D7%91-%D7%97%D7%A9%D7%9E%D7%9C%D7%99-6910f861/",
       "asOf": "2026",
       "quality": "official",
-      "note": "公共站点 2,261 个；充电点 8,460 = 快充 1,600 + 常规 6,860"
+      "note": "公共站点 2,261 个；充电点 8,460 = 快充 1,600 + 常规 6,860",
+      "unitLabelEn": "charging points",
+      "sourceEn": "Israel Ministry of Transport open dataset (compiled by GovIL)",
+      "noteEn": "2,261 public stations; 8,460 charging points = 1,600 fast + 6,860 standard."
     }
   }
 };
