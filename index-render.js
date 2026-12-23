@@ -139,7 +139,7 @@
                 countries.sort(function (a, b) {
                     var va, vb;
                     if (ss.col === 'stallRate') { va = a.totalStalls > 0 ? a.openStalls / a.totalStalls : 0; vb = b.totalStalls > 0 ? b.openStalls / b.totalStalls : 0; }
-                    else if (ss.col === 'dcRate') { var da = pdc(a.cnName), db = pdc(b.cnName); va = (da && da.dc > 0) ? a.openStalls / da.dc : 0; vb = (db && db.dc > 0) ? b.openStalls / db.dc : 0; }
+                    else if (ss.col === 'dcRate') { var da = pdc(a.cnName || a.name), db = pdc(b.cnName || b.name); va = (da && da.dc > 0) ? a.openStalls / da.dc : 0; vb = (db && db.dc > 0) ? b.openStalls / db.dc : 0; }
                     else { va = a[ss.col]; vb = b[ss.col]; }
                     return ss.asc ? va - vb : vb - va;
                 });
